@@ -437,6 +437,16 @@
 ::-webkit-scrollbar-thumb{background:#111;border-radius:99px;border:2px solid #eceef1}
 ::-webkit-scrollbar-thumb:hover{background:#333}
 ::-webkit-scrollbar-corner{background:#eceef1}
+
+  /* App error popup (replaces native alert) */
+  .error-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:470;padding:18px;overscroll-behavior:contain}
+  .error-overlay.open{display:flex}
+  .error-card{position:relative;background:#f2f2f2;border-radius:26px;padding:36px 30px 30px;width:min(430px,94vw);text-align:center;box-shadow:16px 16px 34px rgba(0,0,0,.28),-10px -10px 26px rgba(255,255,255,.55);box-sizing:border-box}
+  .error-icon{width:104px;height:104px;margin:2px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f2f2f2;box-shadow:inset 9px 9px 18px #d9d9d9,inset -9px -9px 18px #ffffff;animation:otpPop .4s ease}
+  .error-icon svg{width:52px;height:52px;stroke:#111}
+  .error-card h3{margin:0 0 10px;font-size:23px;letter-spacing:.5px}
+  .error-card p{margin:0 0 22px;opacity:.78;font-size:15px;line-height:1.6}
+  .error-ok{width:100%;height:54px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -908,6 +918,17 @@
     <div class="dl-path" id="downloadDonePath">Downloads/D-Cam/</div>
     <button class="primary dl-open" id="downloadOpenFolder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Open D-Cam Folder</button>
     <p class="dl-note" id="downloadDoneNote"></p>
+  </div>
+</div>
+
+<div class="error-overlay" id="appErrorOverlay" role="alertdialog" aria-modal="true" aria-labelledby="appErrorTitle">
+  <div class="error-card">
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="#111"/></svg>
+    </div>
+    <h3 id="appErrorTitle">Something Went Wrong</h3>
+    <p id="appErrorText">Please try again.</p>
+    <button class="primary error-ok" id="appErrorOk">OK</button>
   </div>
 </div>
 <div class="offline-overlay" id="offlineOverlay">
@@ -3261,7 +3282,7 @@ var qrcode = function() {
   // --- D-Cam server wiring (visual design unchanged) ---
   const API='https://script.google.com/macros/s/AKfycbxC_g1x1uTIAYOV5LOs7_mGEGSeJpHRzX1WPn4DF0cG6CeRQvVt9LJxKkMfLGpSEj9v/exec'; // Apps Script Web App (dtechnologies.co@gmail.com)
   let token=localStorage.getItem('dcam_token')||'', originalFile=null, reliefBase=null;
-  async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(d.error); return d; }
+  async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(safeErrorMessage(d.error,'Something went wrong. Please try again.')); return d; }
   function setCredits(w){ if(!w) return; credits=w.available; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
@@ -3569,7 +3590,7 @@ var qrcode = function() {
         toggles:{mirror:!!toggles['Exact mirror symmetry'],removeBackground:!!toggles['Background removal'],
           hdRestoration:!!toggles['HD restoration'],optimalSize:!!toggles['Optimal size'],
           backgroundCleanup:!!toggles['Background cleanup']}});
-      if(job.status==='failed') throw new Error(job.error||'Generation failed — no credits charged');
+      if(job.status==='failed') throw new Error(safeErrorMessage(job.error,'Relief generation failed. Credits refunded. Please try again.'));
       setCredits(job.wallet);
       let st=null;
       for(let i=0;i<240;i++){
@@ -3578,7 +3599,7 @@ var qrcode = function() {
         if(st.status==='succeeded'||st.status==='failed') break;
         await new Promise(r=>setTimeout(r,1500));
       }
-      if(!st||st.status!=='succeeded') throw new Error((st&&st.error)||'Generation failed — no credits charged');
+      if(!st||st.status!=='succeeded') throw new Error(safeErrorMessage(st&&st.error,'Relief generation failed. Credits refunded. Please try again.'));
       bumpProgress(90);
       if(!st.resultUrl) throw new Error('Could not download relief');
       const res=await fetch(st.resultUrl);
@@ -3595,7 +3616,7 @@ var qrcode = function() {
       $('#dims').textContent='Relief ready '+c.width+' x '+c.height+' px. Tune sliders live, then download.';
       await finishProgress();
     }catch(e){
-      alert(e.message);
+      showAppError('Relief Generation Failed', safeErrorMessage(e,'Relief generation failed. Credits refunded. Please try again.'));
       try{ const me=await api('me'); setCredits(me.wallet); }catch{}
     }finally{
       stopProgress(); $('#generate').disabled=false;
@@ -3787,6 +3808,42 @@ var qrcode = function() {
   document.addEventListener('touchmove', e=>{
     if(e.touches && e.touches.length>1) e.preventDefault();
   }, {passive:false});
+
+
+// ---------- App error popup (never native alert / raw engine errors) ----------
+  function safeErrorMessage(message, fallback){
+    const m=String((message&&message.message)||message||'').trim();
+    if(/token verification failed/i.test(m)) return 'Token verification failed. Please check the token and try again.';
+    if(/token[^.]{0,40}(empty|missing|cannot be empty|required)|\u4e0d\u80fd\u4e3a\u7a7a/i.test(m))
+      return 'Relief service is not ready yet. Please try again later.';
+    if(/sculptok|oss upload|\/image\/|\/draw\/|https?:\/\//i.test(m) || /[^\x00-\x7F]/.test(m))
+      return fallback||'Relief generation failed. Credits refunded. Please try again.';
+    return m||fallback||'Something went wrong. Please try again.';
+  }
+  function showAppError(title, message){
+    const overlay=$('#appErrorOverlay'); if(!overlay) return;
+    $('#appErrorTitle').textContent=title||'Something Went Wrong';
+    $('#appErrorText').textContent=safeErrorMessage(message);
+    overlay.classList.add('open');
+    document.body.classList.add('popup-open');
+    document.documentElement.classList.add('popup-open');
+    setTimeout(()=>$('#appErrorOk').focus(),60);
+  }
+  $('#appErrorOk').onclick=async()=>{
+    const btn=$('#appErrorOk'), original=btn.innerHTML;
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Closing...';
+    await new Promise(r=>setTimeout(r,280));
+    btn.innerHTML='<span class="btn-tick">&#10003;</span> OK';
+    await new Promise(r=>setTimeout(r,320));
+    $('#appErrorOverlay').classList.remove('open');
+    if(!document.querySelector('[class*="overlay"].open')){
+      document.body.classList.remove('popup-open');
+      document.documentElement.classList.remove('popup-open');
+    }
+    btn.disabled=false; btn.innerHTML=original;
+  };
+  // Outside click does not close the error popup.
+  $('#appErrorOverlay').addEventListener('click',e=>{ e.stopPropagation(); });
 
 // ---------- Download completed popup (all downloads -> Downloads/D-Cam) ----------
   function showDownloadCompleted(filename, realPath){
@@ -4333,9 +4390,9 @@ var qrcode = function() {
   ['jaliWidth','jaliHeight','jaliCell','jaliBorder','jaliGapX','jaliGapY'].forEach(id=>$('#'+id).addEventListener('input',renderJali));
   $$('#jaliPattern button').forEach(b=>b.onclick=()=>{ $$('#jaliPattern button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderJali(); });
   async function chargeDownload(kind,amount){
-    if(credits<amount){ alert('Not enough credits. Please recharge.'); return false; }
+    if(credits<amount){ showAppError('Not Enough Credits','Not enough credits. Please recharge.'); return false; }
     try{ await ensureLogin(); const r=await api('chargeDownload',{kind}); setCredits(r.wallet); return true; }
-    catch(e){ alert(e.message); return false; }
+    catch(e){ showAppError('Relief Generation Failed', safeErrorMessage(e,'Relief generation failed. Credits refunded. Please try again.')); return false; }
   }
   async function doJaliDownload(){
     if($('#jaliDownloadDxf').dataset.locked) return;
@@ -4750,7 +4807,7 @@ let hindiAlign='center';
   function downloadBlob(blob,name){ triggerDownload(blob,name); }
   async function doHindiDownload(){
     if($('#hindiDownloadDxf').dataset.locked) return;
-    if(!hindiPathsMm.length){ alert('Select Single Line style first.'); return; }
+    if(!hindiPathsMm.length){ showAppError('Select Style','Select Single Line style first.'); return; }
     if(!await chargeDownload('hindi',50)) return false;
     lockDownload($('#hindiDownloadDxf'));
     recordOrder('Hindi Single Line DXF','D-Font-'+hindiFont,-50,'downloads');
