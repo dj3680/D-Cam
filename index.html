@@ -3203,11 +3203,17 @@ var qrcode = function() {
   function hideLogin(){ loginOverlay.classList.remove('open'); document.body.classList.remove('login-open'); document.documentElement.classList.remove('login-open'); }
   document.querySelector('.account-btn').onclick=e=>{ e.stopPropagation(); showAccountEmail(); accountMenu.classList.toggle('open'); };
   document.addEventListener('click',e=>{ if(!accountMenu.contains(e.target)) accountMenu.classList.remove('open'); });
-  $('#helpBtn').addEventListener('click',()=>{
+  // Help opens OUTSIDE the app (Telegram app / system browser) so D-Cam
+  // always stays on its home page — never navigate this window away.
+  function openHelpExternal(){
+    const text=encodeURIComponent("Hi, I've have some queries regarding D-Cam.");
+    const w=window.open('tg://resolve?domain=dj3680&text='+text,'_blank');
+    setTimeout(()=>{ if(!document.hidden) window.open('https://t.me/dj3680?text='+text,'_blank'); },1200);
+  }
+  $('#helpBtn').addEventListener('click',e=>{
+    e.preventDefault();
     accountMenu.classList.remove('open');
-    // tg:// opens the Telegram app DM directly; if the app is not there,
-    // fall back to the web link after a short wait.
-    setTimeout(()=>{ if(!document.hidden) window.location.href='https://t.me/dj3680?text=Hi%2C%20I%27ve%20have%20some%20queries%20regarding%20D-Cam.'; },1200);
+    openHelpExternal();
   });
   function showAccountEmail(){ const e=localStorage.getItem('dcam_email'); $('#accountEmail').textContent=e||'Not logged in'; }
   showAccountEmail();
@@ -3669,7 +3675,7 @@ var qrcode = function() {
       const close=document.createElement('button'); close.className='primary'; close.textContent='Close';
       close.onclick=()=>overlay.classList.remove('open'); btns.appendChild(close);
       const help=document.createElement('button'); help.textContent='Help';
-      help.onclick=()=>{ window.location.href='tg://resolve?domain=dj3680&text='+encodeURIComponent("Hi, I've have some queries regarding D-Cam."); };
+      help.onclick=()=>{ openHelpExternal(); };
       btns.appendChild(help);
     }
     overlay.classList.add('open');
