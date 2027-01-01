@@ -797,6 +797,15 @@
   </div>
 </div>
 
+<div class="recharge-overlay" id="mobileOverlay" style="z-index:120">
+  <div class="recharge-card" style="max-width:380px">
+    <h3>Mobile Number</h3>
+    <p class="recharge-note" style="margin:8px 0 4px">Enter your mobile number once. It will be bonded with this account for payment receipts and support.</p>
+    <label class="recharge-mobile-label">Mobile number<input class="recharge-mobile" id="bindMobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></label>
+    <p class="recharge-note" id="bindMobileNote" style="color:#c0392b;min-height:16px"></p>
+    <button class="recharge-btn" id="bindMobileBtn">Bond Mobile Number</button>
+  </div>
+</div>
 <div class="splash-overlay" id="splashOverlay">
   <div class="splash-inner">
     <div class="splash-logo" id="splashLogo"></div>
@@ -3181,7 +3190,7 @@ var qrcode = function() {
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
-    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
+    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileBonded(me.user&&me.user.mobile); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
     showLogin();
     return new Promise((res,rej)=>{ loginResolver={res,rej}; });
   }
@@ -3203,7 +3212,7 @@ var qrcode = function() {
   // login gate: no home screen without logging in
   if(!localStorage.getItem('dcam_email')) showLogin();
 
-  $('#logoutBtn').onclick=()=>{ accountMenu.classList.remove('open'); token=''; localStorage.removeItem('dcam_token'); localStorage.removeItem('dcam_email'); loginStep='email'; $('#otpCode').value=''; $('#otpOverlay').classList.remove('open'); $('#loginNote').textContent='You have been logged out. Login to continue.'; showLogin(); };
+  $('#logoutBtn').onclick=()=>{ accountMenu.classList.remove('open'); token=''; localStorage.removeItem('dcam_token'); localStorage.removeItem('dcam_email'); localStorage.removeItem('dcam_mobile'); loginStep='email'; $('#otpCode').value=''; $('#otpOverlay').classList.remove('open'); $('#loginNote').textContent='You have been logged out. Login to continue.'; showLogin(); };
   $('#loginBtn').onclick=async()=>{
     const email=$('#loginEmail').value.trim(), note=$('#loginNote'), loginBtn=$('#loginBtn');
     if(!/^[^@\s]+@gmail\.com$/i.test(email)||email.toLowerCase()==='dtechnologies.co@gmail.com'){
@@ -3257,7 +3266,7 @@ var qrcode = function() {
       await new Promise(r=>setTimeout(r,650));
       confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal;
       $('#otpOverlay').classList.remove('open');
-      hideLogin();
+      hideLogin(); ensureMobileBonded(login.user&&login.user.mobile);
       if(loginResolver){ loginResolver.res(); loginResolver=null; }
     }catch(e){ confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal; showWrongOtp('Wrong OTP. Please try again.'); }
   };
@@ -3603,6 +3612,29 @@ var qrcode = function() {
         modal:{ondismiss:async()=>{ try{ const s=await api('paymentStatus',{orderId:order.orderId}); setCredits(s.wallet); }catch{} }}});
       rzp.open();
     }catch(e){ note.textContent=e.message; }
+  };
+
+// ---------- Mobile number bonded with account (asked once) ----------
+  let accountMobile=localStorage.getItem('dcam_mobile')||'';
+  function ensureMobileBonded(mobile){
+    if(mobile){ accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile); const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; } return; }
+    $('#mobileOverlay').classList.add('open');
+    setTimeout(()=>$('#bindMobileInput').focus(),150);
+  }
+  $('#bindMobileBtn').onclick=async()=>{
+    const mobile=($('#bindMobileInput').value||'').replace(/\D/g,'').slice(-10);
+    const note=$('#bindMobileNote'), btn=$('#bindMobileBtn'), original=btn.innerHTML;
+    if(!/^[6-9]\d{9}$/.test(mobile)){ note.textContent='Enter a valid 10-digit mobile number.'; return; }
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Bonding...';
+    try{
+      if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile});
+      accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile);
+      const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; }
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Bonded';
+      await new Promise(r=>setTimeout(r,700));
+      $('#mobileOverlay').classList.remove('open');
+    }catch(e){ note.textContent=e.message; }
+    btn.disabled=false; btn.innerHTML=original;
   };
 // ---------- Payment result popup + Admin ----------
   const ADMIN_EMAIL='dineshjangradjsp@gmail.com';
