@@ -646,7 +646,7 @@
           <button class="primary plan-buy" data-pack="1000">Buy Pack &#8377;1000</button>
         </div>
       </div>
-      <p class="note" style="text-align:center;margin-top:20px">Pay by UPI QR. Credits are added to your account balance and stay saved with your login.</p>
+      <p class="note" style="text-align:center;margin-top:20px">Pay securely by Razorpay. Scan the Razorpay QR or use UPI, card or netbanking — payment is detected automatically and credits are added to your account.</p>
     </div>
   </section>
 </main>
@@ -781,11 +781,6 @@
       <button class="pack" data-pack="500" data-amount="500"><svg class="ic"><use href="#i-pro"/></svg>Pack<span class="price">&#8377;500</span><small>500 credits</small></button>
     </div>
     
-    <div class="qr-box" id="qrBox">
-      <div class="qr-frame" id="qrFrame"></div>
-      <p class="qr-amount">Scan with any UPI app to pay <b id="qrAmount">&#8377;200</b></p>
-      <p class="qr-note" id="qrNote"></p>
-    </div>
     <div class="close-confirm" id="closeConfirm">
       <div class="close-confirm-card">
         <p>Close recharge?</p>
@@ -796,7 +791,7 @@
       </div>
     </div>
     <button class="recharge-btn" id="rechargeBtn"><svg class="ic"><use href="#i-coin"/></svg> Recharge Now</button>
-    <p class="recharge-note" id="rechargeNote">Pay securely with UPI, card or netbanking. Credits are added automatically after payment.</p>
+    <p class="recharge-note" id="rechargeNote">Razorpay QR will open here. Payment is detected automatically and credits are added to your account.</p>
   </div>
 </div>
 
@@ -3248,15 +3243,21 @@ var qrcode = function() {
   $('#otpConfirmBtn').onclick=async()=>{
     const email=$('#loginEmail').value.trim(), code=$('#otpCode').value.trim(), note=$('#otpNote');
     if(code.length!==6){ showWrongOtp('Enter the 6-digit OTP.'); return; }
+    const confirmBtn=$('#otpConfirmBtn'), confirmOriginal=confirmBtn.innerHTML;
+    confirmBtn.disabled=true;
+    confirmBtn.innerHTML='<span class="btn-spinner"></span> Verifying OTP...';
     try{
       let dev=localStorage.getItem('dcam_device'); if(!dev){ dev='dev-'+Math.random().toString(36).slice(2); localStorage.setItem('dcam_device',dev); }
       const login=await api('otpVerify',{email,code,deviceId:dev});
       token=login.token; localStorage.setItem('dcam_token',token); localStorage.setItem('dcam_email',email); showAccountEmail();
       localStorage.setItem('dcam_email',email); setCredits(login.wallet); if(typeof refreshAdmin==='function') refreshAdmin(); // balance saved in the user account on the server
+      confirmBtn.innerHTML='<span class="btn-tick">&#10003;</span> Verified';
+      await new Promise(r=>setTimeout(r,650));
+      confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal;
       $('#otpOverlay').classList.remove('open');
       hideLogin();
       if(loginResolver){ loginResolver.res(); loginResolver=null; }
-    }catch(e){ showWrongOtp('Wrong OTP. Please try again.'); }
+    }catch(e){ confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal; showWrongOtp('Wrong OTP. Please try again.'); }
   };
   ensureLogin().catch(e=>{ $('#dims').textContent='Login needed: '+e.message; });
   let srcCanvas=null, relief=null; // relief: {w,h,data:Float32Array 0..1}
@@ -3554,23 +3555,9 @@ var qrcode = function() {
   };
 
 // ---------- Credits recharge popup ----------
-  const UPI_ID='dineshjangirdjsp-1@oksbi';
-  const UPI_NAME='Dinesh';
   let selectedPack='200', selectedAmount=200;
   const rechargeOverlay=$('#rechargeOverlay');
-  function showQR(){
-    $('#qrAmount').innerHTML='&#8377;'+selectedAmount;
-    const frame=$('#qrFrame');
-    if(!UPI_ID){
-      frame.innerHTML='<div class="qr-placeholder">UPI QR code<br>for &#8377;'+selectedAmount+'<br>will appear here</div>';
-      $('#qrNote').textContent='UPI ID is not added yet.';
-      return;
-    }
-    const upi='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+selectedAmount+'&cu=INR&tn='+encodeURIComponent('D-Cam Pack '+selectedAmount);
-    const qr=qrcode(0,'M'); qr.addData(upi); qr.make();
-    frame.innerHTML=qr.createImgTag(5,8);
-    $('#qrNote').textContent='Pay exactly \u20B9'+selectedAmount+' for '+selectedAmount+' credits.';
-  }
+  function showQR(){ /* Razorpay checkout shows its own QR; no created UPI QR. */ }
   function openRecharge(){
     $('#rechargeBalance').textContent=$('#credits').textContent+' credits';
     $('#closeConfirm').classList.remove('show');
@@ -3692,7 +3679,11 @@ var qrcode = function() {
   let pendingDownload=null;
   function askDownloadConfirm(title,cost,action){
     pendingDownload=action;
-    $('#downloadConfirmTitle').textContent=title;
+    const insufficient=credits<cost;
+    $('#downloadConfirmTitle').textContent=insufficient?'Not enough credits':title;
+    const yesBtn=$('#downloadConfirmYes');
+    yesBtn.textContent=insufficient?'Recharge':'Download';
+    yesBtn.dataset.insufficient=insufficient?'1':'';
     $('#downloadConfirmText').innerHTML='<div class="confirm-rows"><div class="confirm-row"><span>Download cost</span><b>'+cost+' credits</b></div><div class="confirm-row"><span>Current balance</span><b>'+credits+' credits</b></div><div class="confirm-row total"><span>Balance after</span><b>'+(credits-cost)+' credits</b></div></div>';
     $('#downloadConfirmOverlay').classList.add('open');
   }
@@ -3700,19 +3691,20 @@ var qrcode = function() {
     $('#downloadConfirmOverlay').classList.remove('open');
     pendingDownload=null;
   };
-  $('#downloadConfirmYes').onclick=()=>{
+  $('#downloadConfirmYes').onclick=async()=>{
+    const insufficient=$('#downloadConfirmYes').dataset.insufficient;
     $('#downloadConfirmOverlay').classList.remove('open');
     const action=pendingDownload; pendingDownload=null;
+    if(insufficient){ openRecharge(); return; }
     if(action){
       const btn=action===doJaliDownload?$('#jaliDownloadDxf'):$('#hindiDownloadDxf');
       const original=btn.innerHTML;
       btn.classList.add('btn-busy');
       btn.innerHTML='<span class="btn-spinner"></span>Preparing Download...';
-      action();
-      setTimeout(()=>{
-        btn.innerHTML='<span class="btn-tick">&#10003;</span>Downloaded';
-        btn.classList.remove('btn-busy');
-      },900);
+      const ok=await action();
+      btn.classList.remove('btn-busy');
+      if(ok===false){ btn.innerHTML=original; btn.disabled=false; delete btn.dataset.locked; }
+      else btn.innerHTML='<span class="btn-tick">&#10003;</span>Downloaded';
     }
   };
   $('#downloadConfirmOverlay').addEventListener('click',e=>{
@@ -4020,7 +4012,7 @@ var qrcode = function() {
   }
   async function doJaliDownload(){
     if($('#jaliDownloadDxf').dataset.locked) return;
-    if(!await chargeDownload('jali',20)) return;
+    if(!await chargeDownload('jali',20)) return false;
     lockDownload($('#jaliDownloadDxf'));
     recordOrder('Jali Panel DXF',document.querySelector('#jaliPattern button.active').textContent.trim()+' · '+jaliSize.w+' x '+jaliSize.h+' mm',-20,'downloads');
     const H=jaliSize.h;
@@ -4434,7 +4426,7 @@ let hindiAlign='center';
   async function doHindiDownload(){
     if($('#hindiDownloadDxf').dataset.locked) return;
     if(!hindiPathsMm.length){ alert('Select Single Line style first.'); return; }
-    if(!await chargeDownload('hindi',50)) return;
+    if(!await chargeDownload('hindi',50)) return false;
     lockDownload($('#hindiDownloadDxf'));
     recordOrder('Hindi Single Line DXF','D-Font-'+hindiFont,-50,'downloads');
     const H=hindiSizeMm.h; let dxf='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
