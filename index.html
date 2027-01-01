@@ -3620,13 +3620,24 @@ var qrcode = function() {
   async function recoverPendingRelief(){
     let jobId=null;
     try{ jobId=localStorage.getItem('dcam_pending_job'); }catch(e){}
-    if(!jobId||!token) return;
+    if(!token) return;
+    if(!jobId){
+      // Fallback for jobs created before pending-job storage existed:
+      // ask server for latest running/succeeded job (24h), once each.
+      try{
+        const latest=await api('jobLatest');
+        if(latest&&latest.job&&latest.job.jobId&&
+           localStorage.getItem('dcam_recovered_job')!==latest.job.jobId)
+          jobId=latest.job.jobId;
+      }catch(e){}
+    }
+    if(!jobId) return;
     try{
       for(let i=0;i<240;i++){
         const st=await api('jobStatus',{jobId});
         if(st.status==='succeeded'&&st.resultUrl){
           await loadReliefResult(st.resultUrl,st.wallet);
-          try{ localStorage.removeItem('dcam_pending_job'); }catch(e){}
+          try{ localStorage.removeItem('dcam_pending_job'); localStorage.setItem('dcam_recovered_job',jobId); }catch(e){}
           return;
         }
         if(st.status==='failed'){ try{ localStorage.removeItem('dcam_pending_job'); }catch(e){} return; }
@@ -3681,7 +3692,7 @@ var qrcode = function() {
       setProgressStage('Finishing relief',70,99);
       if(!st.resultUrl) throw new Error('Could not download relief');
       await loadReliefResult(st.resultUrl,st.wallet);
-      try{ localStorage.removeItem('dcam_pending_job'); }catch(e){}
+      try{ localStorage.removeItem('dcam_pending_job'); localStorage.setItem('dcam_recovered_job',job.jobId); }catch(e){}
       await finishProgress();
     }catch(e){
       showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
