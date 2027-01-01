@@ -3695,7 +3695,8 @@ var qrcode = function() {
   let appConfig=null;
   function renderConfig(cfg){
     if(!cfg||!cfg.packs) return; appConfig=cfg;
-    const packs=[...cfg.packs].sort((a,b)=>a.pricePaise-b.pricePaise);
+    const creditsList=[100,200,500,1000];
+    const packs=[...cfg.packs].sort((a,b)=>a.pricePaise-b.pricePaise).map((pk,i)=>({...pk,id:String(creditsList[i]||pk.id),credits:creditsList[i]||pk.credits,popular:i===2}));
     // Plans page cards
     $$('.plan-card').forEach((card,i)=>{
       const pk=packs[i]; if(!pk) return;
