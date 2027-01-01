@@ -3742,8 +3742,10 @@ var qrcode = function() {
   $('#download').onclick=()=>{
     if(!relief) return;
     const blob=fmt==='png'?png16():fmt==='tiff'?tiff16():stl();
-    triggerDownload(blob,'dcam_relief.'+(fmt==='tiff'?'tiff':fmt));
-    setStatus('Downloaded dcam_relief.'+(fmt==='tiff'?'tiff':fmt)+' — '+(blob.size/1024).toFixed(0)+' KB.');
+    const _d=new Date(),_p=n=>String(n).padStart(2,'0');
+    const reliefName='D-Cam 3D '+_p(_d.getDate())+'-'+_p(_d.getMonth()+1)+'-'+_d.getFullYear()+' '+_p(_d.getHours())+'-'+_p(_d.getMinutes())+'.'+(fmt==='tiff'?'tiff':fmt);
+    triggerDownload(blob,reliefName);
+    setStatus('Downloaded '+reliefName+' — '+(blob.size/1024).toFixed(0)+' KB.');
   };
 
 // ---------- Credits recharge popup ----------
@@ -4507,7 +4509,7 @@ var qrcode = function() {
       }
     }
     dxf+='0\nENDSEC\n0\nEOF\n';
-    triggerDownload(new Blob([dxf],{type:'application/dxf'}),'jali-panel.dxf');
+    triggerDownload(new Blob([dxf],{type:'application/dxf'}),'D-Cam '+document.querySelector('#jaliPattern button.active').textContent.trim()+' '+jaliSize.h+'_'+jaliSize.w+'.dxf');
   };
 // ---------- Hindi Single Line Text page ----------
   const hindiPage=$('#hindiPage'), mainPage=document.querySelector('main:not(#hindiPage):not(#jaliPage)');
