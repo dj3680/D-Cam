@@ -3294,12 +3294,12 @@ var qrcode = function() {
 <script>
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const drop=$('#drop'), file=$('#file'), img=$('#preview'), empty=$('#empty');
-  let credits=0, cost=50, workType='General Work', fmt='png';
+  let credits=0, creditsKnown=false, cost=50, workType='General Work', fmt='png';
   // --- D-Cam server wiring (visual design unchanged) ---
   const API='https://script.google.com/macros/s/AKfycbxC_g1x1uTIAYOV5LOs7_mGEGSeJpHRzX1WPn4DF0cG6CeRQvVt9LJxKkMfLGpSEj9v/exec'; // Apps Script Web App (dtechnologies.co@gmail.com)
   let token=localStorage.getItem('dcam_token')||'', originalFile=null, reliefBase=null;
   async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(safeErrorMessage(d.error,'Something went wrong. Please try again.')); return d; }
-  function setCredits(w){ if(!w) return; credits=w.available; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
+  function setCredits(w){ if(!w) return; credits=w.available; creditsKnown=true; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
@@ -3661,11 +3661,36 @@ var qrcode = function() {
   }
   setTimeout(()=>{ recoverPendingRelief(); },1500);
 
+  // Insufficient credits: immediate popup with Recharge, never maintenance.
+  function isInsufficientCredits(e){ return /not enough credits|insufficient credits/i.test(String((e&&e.message)||e||'')); }
+  function showInsufficientCredits(costAmount,label){
+    stopProgress();
+    pendingDownload=null;
+    $('#downloadConfirmTitle').textContent='Not enough credits';
+    const yesBtn=$('#downloadConfirmYes');
+    yesBtn.textContent='Recharge'; yesBtn.dataset.insufficient='1';
+    $('#downloadConfirmCancel').textContent='Close';
+    $('#downloadConfirmText').innerHTML='<div class="confirm-rows"><div class="confirm-row"><span>'+(label||'Generate Relief cost')+'</span><b>'+costAmount+' credits</b></div><div class="confirm-row"><span>Current balance</span><b>'+credits+' credits</b></div><div class="confirm-row total"><span>You need</span><b>'+Math.max(0,costAmount-credits)+' more credits</b></div></div>';
+    $('#downloadConfirmOverlay').classList.add('open');
+    document.body.classList.add('popup-open');
+    document.documentElement.classList.add('popup-open');
+  }
   $('#generate').onclick=async()=>{
     if(!srcCanvas) return;
-    startProgress(); setProgressStage('Uploading image',0,35); $('#generate').disabled=true; $('#stage').classList.add('expanded');
+    const genBtn=$('#generate'), genOriginal=genBtn.innerHTML;
+    genBtn.disabled=true; genBtn.innerHTML='<span class="btn-spinner"></span> Checking credits...';
     try{
       await ensureLogin();
+      // Refresh current balance + relief cost BEFORE any progress/upload.
+      try{ const me=await api('me'); setCredits(me.wallet); cacheAccountUser(me.user); }catch(e){}
+      try{ await loadConfig(); }catch(e){}
+      if(creditsKnown && credits<cost){
+        genBtn.disabled=false; genBtn.innerHTML=genOriginal;
+        showInsufficientCredits(cost);
+        return;
+      }
+      genBtn.innerHTML='<span class="btn-spinner"></span> Generating Relief...';
+      startProgress(); setProgressStage('Uploading image',0,35); $('#stage').classList.add('expanded');
       // Engine expects PNG bytes (reference client always uploads
       // temp_<timestamp>.png); convert the selected image to PNG via
       // canvas at full resolution before sending, whatever its type.
@@ -3709,10 +3734,12 @@ var qrcode = function() {
       try{ localStorage.removeItem('dcam_pending_job'); localStorage.setItem('dcam_recovered_job',job.jobId); }catch(e){}
       await finishProgress();
     }catch(e){
-      showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
+      stopProgress();
       try{ const me=await api('me'); setCredits(me.wallet); }catch{}
+      if(isInsufficientCredits(e)) showInsufficientCredits(cost);
+      else showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
     }finally{
-      stopProgress(); $('#generate').disabled=false;
+      stopProgress(); genBtn.disabled=false; genBtn.innerHTML=genOriginal;
     }
   };
 
@@ -4216,6 +4243,7 @@ var qrcode = function() {
     pendingDownload=action;
     const insufficient=credits<cost;
     $('#downloadConfirmTitle').textContent=insufficient?'Not enough credits':title;
+    $('#downloadConfirmCancel').textContent='Cancel';
     const yesBtn=$('#downloadConfirmYes');
     yesBtn.textContent=insufficient?'Recharge':'Download';
     yesBtn.dataset.insufficient=insufficient?'1':'';
@@ -4543,7 +4571,7 @@ var qrcode = function() {
   async function chargeDownload(kind,amount){
     if(credits<amount){ showAppError('Not Enough Credits','Not enough credits. Please recharge.'); return false; }
     try{ await ensureLogin(); const r=await api('chargeDownload',{kind}); setCredits(r.wallet); return true; }
-    catch(e){ showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.')); return false; }
+    catch(e){ if(isInsufficientCredits(e)) showInsufficientCredits(amount,'Download cost'); else showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.')); return false; }
   }
   async function doJaliDownload(){
     if($('#jaliDownloadDxf').dataset.locked) return;
