@@ -3718,7 +3718,8 @@ var qrcode = function() {
     }).join('');
     $$('.plan-buy').forEach(b=>b.onclick=()=>{ openRecharge(); setTimeout(()=>{ const pb=document.querySelector('.pack[data-pack="'+b.dataset.pack+'"]'); if(pb) pb.click(); },200); });
     const pg=$('#packGrid');
-    if(pg){
+    const packSig=packs.map(pk=>pk.id+':'+pk.pricePaise+':'+pk.credits).join('|');
+    if(pg&&pg.dataset.sig!==packSig){ pg.dataset.sig=packSig;
       pg.innerHTML=packs.map((pk,i)=>{
         const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
         const off=mrp>price?Math.round((1-price/mrp)*100):0;
