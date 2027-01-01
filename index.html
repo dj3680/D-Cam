@@ -3563,27 +3563,35 @@ var qrcode = function() {
   }
 
   // ---------- Relief progress: continuous stripes/shimmer + % counting ----------
-  let progressTimer=null, progressValue=0;
+  let progressTimer=null, progressValue=0, progressStage='Uploading image', progressCap=35;
   function renderProgress(){
     const bar=$('#progress');
     bar.querySelector('i').style.width=progressValue+'%';
-    $('#progressPct').textContent=Math.round(progressValue)+'%';
+    $('#progressPct').textContent=progressStage+' \u00b7 '+Math.round(progressValue)+'%';
+  }
+  // Exact 35-35-30 split: Uploading 0-35%, Creating 35-70%,
+  // Finishing 70-100%. Value caps at the range end until the next
+  // process is confirmed (job created / step 3 / result downloaded).
+  function setProgressStage(stage,floor,cap){
+    progressStage=stage; progressCap=cap;
+    progressValue=Math.max(progressValue,Math.min(cap,floor));
+    renderProgress();
   }
   function startProgress(){
-    const bar=$('#progress'); bar.style.display='block'; progressValue=0; renderProgress();
+    const bar=$('#progress'); bar.style.display='block'; progressValue=0; progressStage='Uploading image'; progressCap=35; renderProgress();
     clearInterval(progressTimer);
     progressTimer=setInterval(()=>{
-      // Estimated progress: counts up smoothly, slows near the cap,
-      // never passes 95% until the real result arrives.
-      progressValue=Math.min(95,progressValue+Math.max(.15,(95-progressValue)*.018));
+      // Counts up smoothly within the current process range and
+      // caps at its end until the next process is confirmed.
+      progressValue=Math.min(progressCap,progressValue+Math.max(.15,(progressCap-progressValue)*.03));
       renderProgress();
     },120);
   }
-  function bumpProgress(target){ progressValue=Math.max(progressValue,Math.min(95,target)); renderProgress(); }
+  function bumpProgress(target){ progressValue=Math.max(progressValue,Math.min(progressCap,target)); renderProgress(); }
   async function finishProgress(){
     clearInterval(progressTimer); progressTimer=null; progressValue=100;
     const bar=$('#progress'); bar.querySelector('i').style.width='100%';
-    $('#progressPct').innerHTML='&#10003; 100%';
+    $('#progressPct').innerHTML='&#10003; Completed \u00b7 100%';
     await new Promise(r=>setTimeout(r,800));
     bar.style.display='none'; progressValue=0; renderProgress();
   }
@@ -3594,29 +3602,46 @@ var qrcode = function() {
 
   $('#generate').onclick=async()=>{
     if(!srcCanvas) return;
-    startProgress(); bumpProgress(8); $('#generate').disabled=true; $('#stage').classList.add('expanded');
+    startProgress(); setProgressStage('Uploading image',0,35); $('#generate').disabled=true; $('#stage').classList.add('expanded');
     try{
       await ensureLogin();
-      const fileToSend=originalFile||await new Promise(r=>srcCanvas.toBlob(r,'image/png'));
-      const buf=await fileToSend.arrayBuffer();
+      // Engine expects PNG bytes (reference client always uploads
+      // temp_<timestamp>.png); convert the selected image to PNG via
+      // canvas at full resolution before sending, whatever its type.
+      const pngBlob=await (async()=>{
+        if(originalFile){
+          try{
+            const bmp=await createImageBitmap(originalFile);
+            const c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height;
+            c.getContext('2d').drawImage(bmp,0,0);
+            if(bmp.close) bmp.close();
+            const b=await new Promise(r=>c.toBlob(r,'image/png'));
+            if(b) return b;
+          }catch(e){}
+        }
+        return await new Promise(r=>srcCanvas.toBlob(r,'image/png'));
+      })();
+      const buf=await pngBlob.arrayBuffer();
       let bin=''; const bytes=new Uint8Array(buf);
       for(let i=0;i<bytes.length;i+=32768) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
       const model=(document.querySelector('[data-model].active')||{}).dataset?.model||'pro15';
-      const job=await api('jobCreate',{model,mime:fileToSend.type||'image/png',imageBase64:btoa(bin),
+      const job=await api('jobCreate',{model,mime:'image/png',imageBase64:btoa(bin),
         toggles:{mirror:!!toggles['Exact mirror symmetry'],removeBackground:!!toggles['Background removal'],
           hdRestoration:!!toggles['HD restoration'],optimalSize:!!toggles['Optimal size'],
           backgroundCleanup:!!toggles['Background cleanup']}});
       if(job.status==='failed') throw new Error(safeErrorMessage(job.error,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
+      setProgressStage('Creating relief',35,70);
       setCredits(job.wallet);
       let st=null;
       for(let i=0;i<240;i++){
         st=await api('jobStatus',{jobId:job.jobId});
-        bumpProgress(st.status==='running'?55:25);
+        if(st.status==='succeeded'||+st.step>=3) setProgressStage('Finishing relief',70,99);
+        else setProgressStage('Creating relief',35,70);
         if(st.status==='succeeded'||st.status==='failed') break;
         await new Promise(r=>setTimeout(r,1500));
       }
       if(!st||st.status!=='succeeded') throw new Error(safeErrorMessage(st&&st.error,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
-      bumpProgress(90);
+      setProgressStage('Finishing relief',70,99);
       if(!st.resultUrl) throw new Error('Could not download relief');
       const res=await fetch(st.resultUrl);
       if(!res.ok) throw new Error('Could not download relief');
