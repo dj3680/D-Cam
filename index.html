@@ -466,6 +466,48 @@
   .admin-alert .alert-meta{font-size:12px;opacity:.65;margin-bottom:5px}
   .admin-alert .alert-detail{font-size:13px;line-height:1.5;word-break:break-word;user-select:text}
   .admin-alert button{margin-top:10px;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#toolpathPage *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }#toolpathPage{
+    --bg:#e8e8e8; --card:#ebebeb; --well:#e4e4e4; --paper:#f5f5f5;
+    --ink:#111111; --muted:#6a6a6a; --faint:#9a9a9a;
+    --raise: 9px 9px 20px #c6c6c6, -9px -9px 20px #ffffff;
+    --raise-sm: 5px 5px 12px #c9c9c9, -5px -5px 12px #ffffff;
+    --inset: inset 5px 5px 11px #c9c9c9, inset -5px -5px 11px #ffffff;
+    --inset-sm: inset 3px 3px 7px #cbcbcb, inset -3px -3px 7px #ffffff;
+  }#toolpathPage{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    user-select:none; -webkit-user-select:none;
+  }body.locked #toolpathPage .overlay{ overflow:hidden; }#toolpathPage button{ font:inherit; cursor:pointer; color:inherit; background:none; border:0; min-height:36px; }#toolpathPage input{ font:inherit; }#toolpathPage .wrap{ max-width:1460px; margin:0 auto; padding:18px 20px 34px; }#toolpathPage .brandbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:2px 4px 16px; flex-wrap:wrap; }#toolpathPage .brand{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }#toolpathPage .brand .name{ font-size:30px; font-weight:800; letter-spacing:.14em; }#toolpathPage .brand .sub{ font-size:11px; font-weight:700; letter-spacing:.34em; color:var(--muted); text-transform:uppercase; }#toolpathPage .brandpills{ display:flex; gap:10px; flex-wrap:wrap; }#toolpathPage .bpill{ padding:9px 18px; border-radius:999px; background:var(--card); box-shadow:var(--raise-sm);
+    font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; }#toolpathPage .bpill.black{ background:#111; color:#fff; box-shadow:6px 6px 14px #bdbdbd, -6px -6px 14px #ffffff; }#toolpathPage .bpill svg{ width:15px; height:15px; }#toolpathPage .grid{ display:grid; gap:20px; align-items:start;
+    grid-template-columns: 318px minmax(0,1fr) 318px;
+    grid-template-areas: "left center right"; }#toolpathPage .col-left{ grid-area:left; display:flex; flex-direction:column; gap:20px; min-width:0; }#toolpathPage .col-center{ grid-area:center; display:flex; flex-direction:column; gap:20px; min-width:0; }#toolpathPage .col-right{ grid-area:right; display:flex; flex-direction:column; gap:20px; min-width:0; }#toolpathPage .card{ background:var(--card); border-radius:26px; box-shadow:var(--raise); padding:20px; }#toolpathPage .cardhead{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }#toolpathPage .num{ width:30px; height:30px; flex:0 0 30px; border-radius:50%; background:var(--card); box-shadow:var(--raise-sm);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }#toolpathPage .cardhead h2{ margin:0; font-size:13px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; }#toolpathPage .hint{ font-size:12.5px; line-height:1.55; color:var(--muted); margin:10px 2px 0; }#toolpathPage .hint b{ color:var(--ink); }#toolpathPage .btn-black{ width:100%; background:#111; color:#fff; border-radius:999px; padding:15px 18px;
+    font-size:12.5px; font-weight:800; letter-spacing:.24em; text-transform:uppercase;
+    box-shadow:7px 7px 16px #bcbcbc, -7px -7px 16px #ffffff;
+    display:flex; align-items:center; justify-content:center; gap:10px; transition:transform .12s ease, opacity .12s ease; }#toolpathPage .btn-black:active{ transform:scale(.985); }#toolpathPage .btn-black:disabled{ opacity:.38; cursor:not-allowed; }#toolpathPage .btn-black svg{ width:17px; height:17px; flex:0 0 auto; }#toolpathPage .btn-soft{ width:100%; background:var(--card); border-radius:999px; padding:13px 16px;
+    font-size:11.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; box-shadow:var(--raise-sm);
+    display:flex; align-items:center; justify-content:center; gap:9px; transition:transform .12s ease, opacity .12s ease; }#toolpathPage .btn-soft:active{ transform:scale(.985); box-shadow:var(--inset-sm); }#toolpathPage .btn-soft:disabled{ opacity:.38; cursor:not-allowed; }#toolpathPage .btn-soft svg{ width:16px; height:16px; flex:0 0 auto; }#toolpathPage .btn-row{ display:flex; gap:12px; }#toolpathPage .btn-row > *{ flex:1; }#toolpathPage .spinner{ width:17px; height:17px; border-radius:50%; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff;
+    animation:spin .7s linear infinite; flex:0 0 auto; }#toolpathPage .btn-soft .spinner{ border-color:rgba(0,0,0,.18); border-top-color:#111; }@keyframes spin{ to{ transform:rotate(360deg); } }@media (prefers-reduced-motion: reduce){#toolpathPage .spinner{ animation-duration:1.6s; }#toolpathPage *{ transition:none !important; }}#toolpathPage .shake{ animation:shake .4s ease; }@keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 55%{transform:translateX(5px)} 80%{transform:translateX(-3px)} }#toolpathPage .dropwell{ border-radius:20px; background:var(--well); box-shadow:var(--inset); padding:22px 16px; text-align:center;
+    cursor:pointer; transition:box-shadow .15s ease; }#toolpathPage .dropwell.drag{ box-shadow:var(--inset), 0 0 0 2px #111 inset; }#toolpathPage .dropwell svg{ width:34px; height:34px; margin:0 auto 8px; display:block; }#toolpathPage .dropwell .big{ font-size:15px; font-weight:800; }#toolpathPage .dropwell .small{ font-size:12px; color:var(--muted); margin-top:4px; line-height:1.5; }#toolpathPage .fileline{ display:flex; align-items:center; gap:9px; margin-top:14px; padding:11px 14px; border-radius:14px;
+    background:var(--card); box-shadow:var(--raise-sm); font-size:12.5px; font-weight:700; min-height:42px; }#toolpathPage .fileline svg{ width:16px; height:16px; flex:0 0 auto; }#toolpathPage .fileline span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }#toolpathPage .stack{ display:flex; flex-direction:column; gap:12px; margin-top:14px; }#toolpathPage .linkline{ text-align:center; }#toolpathPage .linkline button{ font-size:12px; font-weight:700; color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:6px 10px; }#toolpathPage .toolwell{ border-radius:20px; background:var(--well); box-shadow:var(--inset); padding:14px 10px 10px; text-align:center; }#toolpathPage .toolwell svg{ display:block; margin:0 auto; }#toolpathPage .toolname{ font-size:15px; font-weight:800; letter-spacing:.06em; margin-top:6px; }#toolpathPage .toolname small{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.26em; color:var(--muted); text-transform:uppercase; margin-top:3px; }#toolpathPage .label{ font-size:10.5px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin:18px 2px 10px; }#toolpathPage .label:first-child{ margin-top:0; }#toolpathPage .sizegrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }#toolpathPage .sizebtn{ border-radius:16px; background:var(--card); box-shadow:var(--raise-sm); padding:10px 2px 8px; text-align:center; min-height:52px; }#toolpathPage .sizebtn b{ display:block; font-size:16px; font-weight:800; }#toolpathPage .sizebtn span{ font-size:9.5px; font-weight:700; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }#toolpathPage .sizebtn.active{ background:#111; color:#fff; box-shadow:var(--inset-sm); }#toolpathPage .sizebtn.active span{ color:#bbb; }#toolpathPage .seg{ display:flex; gap:10px; }#toolpathPage .seg button{ flex:1; border-radius:999px; background:var(--card); box-shadow:var(--raise-sm);
+    padding:12px 4px; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; min-height:44px; }#toolpathPage .seg button.active{ background:#111; color:#fff; box-shadow:var(--inset-sm); }#toolpathPage .fieldgrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; }#toolpathPage .field{ min-width:0; }#toolpathPage .field label{ display:block; font-size:10px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 2px 8px; }#toolpathPage .inputwrap{ position:relative; }#toolpathPage .inputwrap input{ width:100%; border:0; outline:0; border-radius:15px; background:var(--well); box-shadow:var(--inset-sm);
+    padding:13px 52px 13px 15px; font-size:16px; font-weight:800; color:var(--ink); min-height:48px;
+    -moz-appearance:textfield; appearance:textfield; }#toolpathPage .inputwrap input::-webkit-outer-spin-button,#toolpathPage .inputwrap input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }#toolpathPage .inputwrap input:focus{ box-shadow:var(--inset-sm), 0 0 0 2px #111; }#toolpathPage .inputwrap .unit{ position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:11px; font-weight:700; color:var(--faint); pointer-events:none; }#toolpathPage .field.wide{ grid-column:1 / -1; }#toolpathPage .inputwrap input:disabled{ opacity:.45; }#toolpathPage .lockbtn{ margin-top:14px; }#toolpathPage .lockbtn.active{ background:#111; color:#fff; box-shadow:var(--inset-sm); }#toolpathPage .divider{ height:2px; border-radius:2px; background:var(--well); box-shadow:0 1px 0 #fff inset, 0 -1px 0 #cfcfcf inset; margin:20px 0 4px; }#toolpathPage .originwrap{ display:flex; gap:16px; align-items:center; }#toolpathPage .originbox{ position:relative; flex:0 0 132px; width:132px; height:96px; border-radius:16px; background:var(--well); box-shadow:var(--inset); }#toolpathPage .originbox .rect{ position:absolute; inset:16px; border:2px solid #111; border-radius:4px; pointer-events:none; }#toolpathPage .odot{ position:absolute; width:38px; height:38px; margin:-19px 0 0 -19px; border-radius:50%; display:flex; align-items:center; justify-content:center; }#toolpathPage .odot i{ width:13px; height:13px; border-radius:50%; background:#fff; border:2.5px solid #111; display:block; transition:transform .12s ease, background .12s ease; }#toolpathPage .odot.active i{ background:#111; transform:scale(1.35); box-shadow:0 0 0 4px rgba(0,0,0,.14); }#toolpathPage .origininfo{ min-width:0; }#toolpathPage .origininfo .oname{ font-size:16px; font-weight:800; }#toolpathPage .origininfo .orange{ font-size:12px; color:var(--muted); line-height:1.6; margin-top:4px; font-variant-numeric:tabular-nums; }#toolpathPage .previewcard{ padding:16px; }#toolpathPage .canvaswell{ position:relative; border-radius:20px; background:#c6c6c6; box-shadow:var(--inset); overflow:hidden; }#toolpathPage #cv{ display:block; width:100%; height:560px; touch-action:none; cursor:grab; }#toolpathPage #cv:active{ cursor:grabbing; }#toolpathPage .chip{ position:absolute; padding:7px 13px; border-radius:999px; background:rgba(245,245,245,.92);
+    box-shadow:var(--raise-sm); font-size:10.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; pointer-events:none; }#toolpathPage .chip.tl{ top:12px; left:12px; }#toolpathPage .chip.bl{ bottom:12px; left:12px; letter-spacing:.08em; text-transform:none; font-size:12px; }#toolpathPage .zoombar{ position:absolute; top:12px; right:12px; display:flex; gap:8px; }#toolpathPage .zoombar button{ width:40px; height:40px; border-radius:50%; background:var(--card); box-shadow:var(--raise-sm);
+    display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }#toolpathPage .zoombar button svg{ width:17px; height:17px; }#toolpathPage .legend{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; padding:0 4px; font-size:12px; font-weight:700; color:var(--muted); }#toolpathPage .legend span{ display:inline-flex; align-items:center; gap:8px; }#toolpathPage .sw{ width:26px; height:0; border-top:3px solid #111; border-radius:2px; display:inline-block; }#toolpathPage .sw.grey{ border-top-color:#b5b5b5; }#toolpathPage .sw.dash{ border-top-style:dashed; }#toolpathPage .sw.dot{ width:11px; height:11px; border:2.5px solid #111; border-radius:50%; background:#fff; }#toolpathPage .previewtools{ display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }#toolpathPage .previewtools .btn-soft{ width:auto; flex:1 1 140px; }#toolpathPage .selinfo{ margin-top:12px; font-size:12.5px; color:var(--muted); padding:0 4px; line-height:1.55; }#toolpathPage .selinfo b{ color:var(--ink); }#toolpathPage .shapelist{ display:flex; flex-direction:column; gap:10px; }#toolpathPage .shapecount{ display:flex; align-items:center; justify-content:space-between; border-radius:16px; background:var(--card); box-shadow:var(--raise-sm); padding:13px 16px; font-size:14px; font-weight:800; }#toolpathPage .shapecount b{ font-size:16px; font-variant-numeric:tabular-nums; }#toolpathPage .shaperow{ display:flex; align-items:center; gap:12px; border-radius:16px; background:var(--card); box-shadow:var(--raise-sm);
+    padding:10px 10px 10px 16px; text-align:left; width:100%; min-height:54px; }#toolpathPage .shaperow.active{ box-shadow:var(--inset-sm), 0 0 0 2px #111; }#toolpathPage .shaperow .sicon{ width:22px; height:22px; flex:0 0 22px; }#toolpathPage .shaperow .smeta{ flex:1; min-width:0; }#toolpathPage .shaperow .sname{ font-size:13.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }#toolpathPage .shaperow .ssub{ font-size:11.5px; color:var(--muted); margin-top:1px; font-variant-numeric:tabular-nums; }#toolpathPage .shaperow .del{ width:40px; height:40px; flex:0 0 40px; border-radius:50%; background:var(--card); box-shadow:var(--raise-sm);
+    display:flex; align-items:center; justify-content:center; }#toolpathPage .shaperow .del svg{ width:16px; height:16px; }#toolpathPage .shapegroup{ font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:8px 4px 0; }#toolpathPage .shapegroup:first-child{ margin-top:0; }#toolpathPage .sw.layout{ width:18px; height:13px; border:2px solid #111; border-radius:3px; background:#fff; }#toolpathPage .emptyline{ text-align:center; color:var(--muted); font-size:13px; padding:18px 8px; line-height:1.6; }#toolpathPage .statgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }#toolpathPage .stat{ border-radius:16px; background:var(--well); box-shadow:var(--inset-sm); padding:13px 15px; }#toolpathPage .stat .k{ font-size:9.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }#toolpathPage .stat .v{ font-size:18px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }#toolpathPage .stat .v small{ font-size:11px; color:var(--muted); font-weight:700; }#toolpathPage .warnbox{ margin-top:14px; border-radius:16px; background:var(--card); box-shadow:var(--inset-sm); padding:13px 15px;
+    font-size:12.5px; line-height:1.6; color:var(--ink); display:none; }#toolpathPage .warnbox.show{ display:block; }#toolpathPage .statusline{ text-align:center; font-size:12.5px; color:var(--muted); margin-top:12px; min-height:18px; line-height:1.5; }#toolpathPage .statusline b{ color:var(--ink); }#toolpathPage .overlay{ position:fixed; inset:0; background:rgba(30,30,30,.45); display:none; align-items:center; justify-content:center;
+    padding:22px; z-index:50; }#toolpathPage .overlay.show{ display:flex; }#toolpathPage .modal{ background:#f2f2f2; border-radius:28px; box-shadow:14px 14px 34px rgba(0,0,0,.35), -8px -8px 24px rgba(255,255,255,.5);
+    max-width:420px; width:100%; padding:30px 28px 26px; text-align:center; }#toolpathPage .modal .mic{ width:76px; height:76px; margin:0 auto 16px; border-radius:50%; background:#f2f2f2; box-shadow:var(--inset);
+    display:flex; align-items:center; justify-content:center; }#toolpathPage .modal .mic svg{ width:36px; height:36px; }#toolpathPage .modal h3{ margin:0 0 8px; font-size:20px; font-weight:800; }#toolpathPage .modal p{ margin:0 0 22px; font-size:13.5px; line-height:1.65; color:var(--muted); white-space:pre-line; }@media (max-width:1180px){#toolpathPage .grid{ grid-template-columns:290px minmax(0,1fr); grid-template-areas:"left center" "right center"; }#toolpathPage #cv{ height:520px; }}@media (max-width:820px){#toolpathPage .wrap{ padding:14px 13px 30px; }#toolpathPage .brand .name{ font-size:24px; }#toolpathPage .grid{ grid-template-columns:minmax(0,1fr); grid-template-areas:"left" "center" "right"; gap:16px; }#toolpathPage .col-left,#toolpathPage .col-right,#toolpathPage .col-center{ gap:16px; }#toolpathPage #cv{ height:400px; }#toolpathPage .card{ padding:17px; border-radius:22px; }#toolpathPage .previewcard{ padding:12px; }}
+#toolpathPage{display:none}
+#toolpathPage.open{display:block}
+#toolpathPage{grid-template-columns:none}
+#toolpathPage .wrap{max-width:none;padding:0}
+#toolpathPage{background:transparent;padding-bottom:0}
+
 </style>
 </head>
 <body>
@@ -477,6 +519,7 @@
     <symbol id="i-convert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 16H7M11 12l-4 4 4 4"/></g></symbol>
     <symbol id="i-jali" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="3.2"/><path d="M4 12h4.8M15.2 12H20M12 4v4.8M12 15.2V20"/></g></symbol>
     <symbol id="i-library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></g></symbol>
+    <symbol id="i-toolpath" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"/><path d="M7 17V7h7a3 3 0 0 1 0 6H7"/><circle cx="17" cy="17" r="1.4"/></g></symbol>
     <symbol id="i-orders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></g></symbol>
     <symbol id="i-plans" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></g></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></g></symbol>
@@ -536,6 +579,7 @@
   <button class="active"><svg class="ic"><use href="#i-create"/></svg> Create Relief</button>
   <button id="jaliNavBtn"><svg class="ic"><use href="#i-jali"/></svg> Jali Panel</button>
   <button id="hindiNavBtn"><span class="ka-logo">क</span> Hindi Single Line Text</button>
+  <button id="toolpathNavBtn"><svg class="ic"><use href="#i-toolpath"/></svg> Create 2D Toolpath</button>
   <button id="ordersNavBtn"><svg class="ic"><use href="#i-orders"/></svg> My Orders</button>
   <button id="plansNavBtn"><svg class="ic"><use href="#i-plans"/></svg> Plans</button>
 </nav>
@@ -639,6 +683,215 @@
     </section>
   </div>
 </main>
+<main id="toolpathPage">
+<div class="grid">
+    <!-- LEFT : 1, 2, 3 -->
+    <div class="col-left">
+      <section class="card">
+        <div class="cardhead"><span class="num">1</span><h2>Layout &amp; Origin</h2></div>
+        <div class="label" style="margin-top:0">Layout Size</div>
+        <div class="fieldgrid">
+          <div class="field">
+            <label for="layoutWIn">Layout Width</label>
+            <div class="inputwrap"><input id="layoutWIn" type="number" inputmode="decimal" step="10" min="1" value="300"><span class="unit">mm</span></div>
+          </div>
+          <div class="field">
+            <label for="layoutHIn">Layout Height</label>
+            <div class="inputwrap"><input id="layoutHIn" type="number" inputmode="decimal" step="10" min="1" value="200"><span class="unit">mm</span></div>
+          </div>
+        </div>
+        <p class="hint">This layout always stays in the preview. Imported shapes are placed on it as drawn in the DXF (mm).</p>
+        <div class="divider"></div>
+        <div class="label">Set Origin on Layout</div>
+        <div class="originwrap">
+          <div class="originbox" id="originBox">
+            <div class="rect"></div>
+          </div>
+          <div class="origininfo">
+            <div class="oname" id="originName">Bottom Left</div>
+            <div class="orange" id="originRange">—</div>
+          </div>
+        </div>
+        <p class="hint">Tap a dot to place machine zero (0,0) at that corner or the centre of the layout. Origin is set on the layout only, not on the design.</p>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">2</span><h2>Import DXF</h2></div>
+        <div class="dropwell" id="dropWell" role="button" tabindex="0" aria-label="Import DXF file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16 V4"/><path d="M6 10 L12 4 L18 10"/><path d="M4 20 H20"/></svg>
+          <div class="big">Drop DXF file here</div>
+          <div class="small">or tap to browse · units fixed in mm<br>Line · Polyline · Circle · Arc · Spline</div>
+        </div>
+        <input type="file" id="fileInput" accept=".dxf" hidden>
+        <div class="fileline" id="fileLine">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 H15 L20 7 V22 H6 Z"/><path d="M15 2 V7 H20"/></svg>
+          <span id="fileName">No DXF imported</span>
+        </div>
+        <p class="hint">Connected lines are joined into one shape. Tap shapes or lines in the preview to select them. Tap empty space to deselect all.</p>
+        <div class="divider"></div>
+        <div class="label">Shapes in Design</div>
+        <div class="shapelist">
+          <div class="shapecount"><span>Open Shapes</span><b id="openCount">0</b></div>
+          <div class="shapecount"><span>Closed Shapes</span><b id="closedCount">0</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">3</span><h2>DXF Size</h2></div>
+        <div class="fieldgrid">
+          <div class="field">
+            <label for="dxfWIn">Design Width</label>
+            <div class="inputwrap"><input id="dxfWIn" type="number" inputmode="decimal" step="1" min="0" placeholder="—" disabled><span class="unit">mm</span></div>
+          </div>
+          <div class="field">
+            <label for="dxfHIn">Design Height</label>
+            <div class="inputwrap"><input id="dxfHIn" type="number" inputmode="decimal" step="1" min="0" placeholder="—" disabled><span class="unit">mm</span></div>
+          </div>
+        </div>
+        <button class="btn-soft lockbtn" id="aspectLockBtn" type="button" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockShackle" d="M8 11 V7 A4 4 0 0 1 15.5 5"/></svg>
+          <span id="aspectLockLabel">Aspect Ratio Unlocked</span>
+        </button>
+        <p class="hint" id="dxfSizeHint">Import a DXF file first. Then change width or height to resize the full design.</p>
+      </section>
+    </div>
+
+    <!-- CENTER : preview -->
+    <div class="col-center">
+      <section class="card previewcard">
+        <div class="canvaswell" id="canvasWell">
+          <canvas id="cv"></canvas>
+          <span class="chip tl" id="viewChip">Design Preview</span>
+          <span class="chip bl" id="dimChip">—</span>
+          <div class="zoombar">
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <button type="button" id="zoomFit" aria-label="Fit to view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 V4 H9"/><path d="M20 9 V4 H15"/><path d="M4 15 V20 H9"/><path d="M20 15 V20 H15"/></svg>
+            </button>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="sw layout"></i>Layout</span>
+          <span><i class="sw"></i>Design</span>
+          <span><i class="sw dash"></i>Toolpath</span>
+          <span><i class="sw dash"></i>Selected</span>
+          <span><i class="sw dot" style="background:#d40000"></i>Origin 0,0</span>
+        </div>
+        <div class="selinfo" id="selInfo">Tap shapes to select more than one. Tap empty space to deselect all.</div>
+        <div class="previewtools">
+          <button class="btn-soft" id="selectAllBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3"/><path d="M8 12.5 L11 15.5 L16.5 9"/></svg>
+            Select All
+          </button>
+          <button class="btn-soft" id="alignBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 V21 M3 12 H21"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            Align Centre
+          </button>
+          <button class="btn-soft" id="deleteBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H20"/><path d="M9 7 V4 H15 V7"/><path d="M6 7 L7 21 H17 L18 7"/><path d="M10 11 V17 M14 11 V17"/></svg>
+            Delete Selected
+          </button>
+          <button class="btn-soft" id="undoBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 L3 10 L8 15"/><path d="M3 10 H15 A6 6 0 0 1 15 22 H11"/></svg>
+            Undo
+          </button>
+          <button class="btn-soft" id="clearBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>
+            Clear All
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT : 4, 5, 6 -->
+    <div class="col-right">
+      <section class="card">
+        <div class="cardhead"><span class="num">4</span><h2>Tool &amp; Cut Mode</h2></div>
+        <div class="toolwell">
+          <svg id="toolSvg" width="150" height="168" viewBox="0 0 150 168" aria-label="Ball nose end mill"></svg>
+          <div class="toolname"><span id="toolName">Ball Nose Ø 6 mm</span><small>Offset 3.0 mm from line</small></div>
+        </div>
+        <div class="label">Ball Nose Tool Size</div>
+        <div class="sizegrid" id="sizeGrid"></div>
+        <div class="label">Cut Mode</div>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-mode="inside">Inside</button>
+          <button type="button" data-mode="outside" class="active">Outside</button>
+          <button type="button" data-mode="online">On Line</button>
+        </div>
+        <p class="hint" id="modeHint"></p>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">5</span><h2>Cutting Setting</h2></div>
+        <div class="fieldgrid">
+          <div class="field">
+            <label for="depthIn">Total Depth</label>
+            <div class="inputwrap"><input id="depthIn" type="number" inputmode="decimal" step="0.1" min="0" value="6"><span class="unit">mm</span></div>
+          </div>
+          <div class="field">
+            <label for="stepIn">Stepdown / Pass</label>
+            <div class="inputwrap"><input id="stepIn" type="number" inputmode="decimal" step="0.1" min="0" value="1"><span class="unit">mm</span></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Machine Settings · Safe Defaults</div>
+        <div class="fieldgrid">
+          <div class="field">
+            <label for="feedIn">Feed Rate</label>
+            <div class="inputwrap"><input id="feedIn" type="number" inputmode="numeric" step="50" min="0" value="1500"><span class="unit">mm/min</span></div>
+          </div>
+          <div class="field">
+            <label for="plungeIn">Plunge Rate</label>
+            <div class="inputwrap"><input id="plungeIn" type="number" inputmode="numeric" step="10" min="0" value="240"><span class="unit">mm/min</span></div>
+          </div>
+          <div class="field">
+            <label for="rpmIn">Spindle Speed</label>
+            <div class="inputwrap"><input id="rpmIn" type="number" inputmode="numeric" step="500" min="0" value="12000"><span class="unit">RPM</span></div>
+          </div>
+          <div class="field">
+            <label for="safeIn">Safe Z Height</label>
+            <div class="inputwrap"><input id="safeIn" type="number" inputmode="decimal" step="1" min="0" value="20"><span class="unit">mm</span></div>
+          </div>
+        </div>
+        <p class="hint">Same tool and settings apply to all shapes. Z0 is the top surface of the material.</p>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">6</span><h2>Toolpath &amp; Download</h2></div>
+        <div class="stack" style="margin-top:0">
+          <button class="btn-black" id="calcBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2 V6 M12 18 V22 M2 12 H6 M18 12 H22"/><path d="M5 5 L8 8 M16 16 L19 19 M19 5 L16 8 M8 16 L5 19"/></svg>
+            <span>Calculate Toolpath</span>
+          </button>
+          <button class="btn-black" id="dlBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V16"/><path d="M6 11 L12 17 L18 11"/><path d="M4 21 H20"/></svg>
+            <span>Download TAP File · 5 Credits</span>
+          </button>
+        </div>
+        <div class="statgrid" id="statGrid" style="display:none">
+          <div class="stat"><div class="k">Passes</div><div class="v" id="stPasses">—</div></div>
+          <div class="stat"><div class="k">Est. Time</div><div class="v" id="stTime">—</div></div>
+          <div class="stat"><div class="k">Cut Length / Pass</div><div class="v" id="stLength">—</div></div>
+          <div class="stat"><div class="k">Shapes Cutting</div><div class="v" id="stShapes">—</div></div>
+        </div>
+        <div class="warnbox" id="warnBox"></div>
+        <div class="statusline" id="statusLine">Import a DXF file to begin.</div>
+      </section>
+    </div>
+  </div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="mic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14"/><circle cx="12" cy="17.2" r="0.4" fill="#111"/></svg>
+    </div>
+    <h3 id="modalTitle">Check Settings</h3>
+    <p id="modalMsg"></p>
+    <button class="btn-black" id="modalOk" type="button"><span>OK</span></button>
+  </div>
+</div>
+</main>
 <main id="ordersPage">
   <section class="panel">
     <h2><span class="num"><svg class="ic"><use href="#i-orders"/></svg></span> My Orders</h2>
@@ -669,6 +922,7 @@
             <li>Create Relief — 50 credits</li>
             <li>Jali Panel DXF — 20 credits</li>
             <li>Hindi Single Line DXF — 50 credits</li>
+            <li>Create 2D Toolpath TAP — 5 credits</li>
             <li>Credits valid 30 days</li>
           </ul>
           <button class="primary plan-buy" data-pack="100">Buy Pack &#8377;100</button>
@@ -683,6 +937,7 @@
             <li>Create Relief — 50 credits</li>
             <li>Jali Panel DXF — 20 credits</li>
             <li>Hindi Single Line DXF — 50 credits</li>
+            <li>Create 2D Toolpath TAP — 5 credits</li>
             <li>Credits valid 30 days</li>
           </ul>
           <button class="primary plan-buy" data-pack="200">Buy Pack &#8377;200</button>
@@ -697,6 +952,7 @@
             <li>Create Relief — 50 credits</li>
             <li>Jali Panel DXF — 20 credits</li>
             <li>Hindi Single Line DXF — 50 credits</li>
+            <li>Create 2D Toolpath TAP — 5 credits</li>
             <li>Credits valid 30 days</li>
           </ul>
           <button class="primary plan-buy" data-pack="500">Buy Pack &#8377;500</button>
@@ -711,6 +967,7 @@
             <li>Create Relief — 50 credits</li>
             <li>Jali Panel DXF — 20 credits</li>
             <li>Hindi Single Line DXF — 50 credits</li>
+            <li>Create 2D Toolpath TAP — 5 credits</li>
             <li>Credits valid 30 days</li>
           </ul>
           <button class="primary plan-buy" data-pack="1000">Buy Pack &#8377;1000</button>
@@ -733,6 +990,7 @@
           <div><label>Create Relief Credits</label><input id="admRelief" type="number" value="50"></div>
           <div><label>Jali DXF Credits</label><input id="admJali" type="number" value="20"></div>
           <div><label>Hindi DXF Credits</label><input id="admHindi" type="number" value="50"></div>
+          <div><label>2D Toolpath TAP Credits</label><input id="admToolpath" type="number" value="5"></div>
         </div>
         <button class="primary" id="adminSave" style="margin-top:16px;width:100%">Save Admin Settings</button>
         <p class="note" id="adminNote"></p>
@@ -3467,13 +3725,15 @@ var qrcode = function() {
   seg('#bitDepth',b=>{ window._bitDepth=b.dataset.bit; });
   cost=50;
   $$('nav button').forEach(b=>b.onclick=()=>{ $$('nav button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
-    const isHindi=b.id==='hindiNavBtn', isJali=b.id==='jaliNavBtn', isPlans=b.id==='plansNavBtn', isOrders=b.id==='ordersNavBtn';
+    const isHindi=b.id==='hindiNavBtn', isJali=b.id==='jaliNavBtn', isPlans=b.id==='plansNavBtn', isOrders=b.id==='ordersNavBtn', isToolpath=b.id==='toolpathNavBtn';
     $('#hindiPage').classList.toggle('open',isHindi);
     $('#jaliPage').classList.toggle('open',isJali);
     $('#plansPage').classList.toggle('open',isPlans);
     $('#ordersPage').classList.toggle('open',isOrders);
+    $('#toolpathPage').classList.toggle('open',isToolpath);
     $('#adminPage').classList.remove('open');
-    document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage)').style.display=(isHindi||isJali||isPlans||isOrders)?'none':'';
+    document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage):not(#toolpathPage)').style.display=(isHindi||isJali||isPlans||isOrders||isToolpath)?'none':'';
+    if(isToolpath&&window.__dcam2dResize)window.__dcam2dResize();
     if(isHindi) renderHindi();
     if(isJali) renderJali();
     if(isOrders){ serverOrders=null; renderOrders(); }
@@ -4146,7 +4406,7 @@ var qrcode = function() {
     if(!cfg||!cfg.packs) return; appConfig=cfg;
     const packs=[...cfg.packs].sort((a,b)=>a.pricePaise-b.pricePaise);
     renderAdminPacks(packs);
-    const pricing=cfg.pricing||{relief:50,jali:20,hindi:50};
+    const pricing=Object.assign({relief:50,jali:20,hindi:50,toolpath:5},cfg.pricing||{}); window.__dcamToolpathCost=pricing.toolpath;
     const grid=document.querySelector('.plans-grid');
     if(grid) grid.innerHTML=packs.map(pk=>{
       const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
@@ -4169,6 +4429,8 @@ var qrcode = function() {
       if($('#admRelief')) $('#admRelief').value=pricing.relief;
       if($('#admJali')) $('#admJali').value=pricing.jali;
       if($('#admHindi')) $('#admHindi').value=pricing.hindi;
+      if($('#admToolpath')) $('#admToolpath').value=pricing.toolpath;
+      const tb=$('#dlBtn'); if(tb&&!tb.disabled||tb) { const sp=tb.querySelector('span'); if(sp&&/Download TAP/.test(sp.textContent)) sp.textContent='Download TAP File · '+pricing.toolpath+' Credits'; }
       cost=pricing.relief;
       const gb=$('#generateBtn'); if(gb) gb.innerHTML='<svg class="ic"><use href="#i-spark"/></svg> Generate Relief · '+cost+' Credits';
       const jb=$('#jaliDownloadDxf'); if(jb&&!jb.dataset.locked) jb.innerHTML='<svg class="ic"><use href="#i-download"/></svg> Download DXF · '+pricing.jali+' Credits';
@@ -4182,7 +4444,7 @@ var qrcode = function() {
       }
     }catch(e){}
     try{ const local=JSON.parse(localStorage.getItem('dcam_admin_config')||'null');
-      if(local&&local.packs) renderConfig({packs:local.packs.map((pk,i)=>typeof pk==='object'?pk:{id:String([100,200,500,1000][i]),pricePaise:pk*100,mrpPaise:((local.mrp||[])[i]||pk*2)*100,credits:[100,200,500,1000][i],popular:i===2}),pricing:{relief:local.relief,jali:local.jali,hindi:local.hindi}});
+      if(local&&local.packs) renderConfig({packs:local.packs.map((pk,i)=>typeof pk==='object'?pk:{id:String([100,200,500,1000][i]),pricePaise:pk*100,mrpPaise:((local.mrp||[])[i]||pk*2)*100,credits:[100,200,500,1000][i],popular:i===2}),pricing:{relief:local.relief,jali:local.jali,hindi:local.hindi,toolpath:(local.toolpath==null?5:local.toolpath)}});
     }catch(e){}
   }
   function refreshAdmin(){
@@ -4191,8 +4453,8 @@ var qrcode = function() {
     if(email!==ADMIN_EMAIL) $('#adminPage').classList.remove('open');
   }
   $('#adminNavBtn').onclick=()=>{
-    ['#hindiPage','#jaliPage','#plansPage','#ordersPage'].forEach(s=>$(s).classList.remove('open'));
-    document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage)').style.display='none';
+    ['#hindiPage','#jaliPage','#plansPage','#ordersPage','#toolpathPage'].forEach(s=>$(s).classList.remove('open'));
+    document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage):not(#toolpathPage)').style.display='none';
     $$('nav button').forEach(x=>x.classList.remove('active'));
     $('#adminPage').classList.add('open');
     loadAdminAlerts();
@@ -4214,10 +4476,10 @@ var qrcode = function() {
     const packData=rows.map(r=>({mrp:+r.querySelector('.adm-mrp').value,price:+r.querySelector('.adm-price').value,credits:+r.querySelector('.adm-credits').value})).filter(x=>x.price>0&&x.credits>0);
     if(!packData.length){ $('#adminNote').textContent='Add at least one pack with price and credits.'; return; }
     const cfg={packs:packData.map((x,i)=>({id:String(x.credits),name:'Pack',pricePaise:x.price*100,mrpPaise:Math.max(x.mrp,x.price)*100,credits:x.credits,validityDays:30,popular:i===2})),
-      pricing:{relief:+$('#admRelief').value,jali:+$('#admJali').value,hindi:+$('#admHindi').value}};
+      pricing:{relief:+$('#admRelief').value,jali:+$('#admJali').value,hindi:+$('#admHindi').value,toolpath:+($('#admToolpath')?$('#admToolpath').value:5)}};
     btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Saving...';
     try{ await ensureLogin(); const r=await api('adminConfig',{config:cfg});
-      localStorage.setItem('dcam_admin_config',JSON.stringify({packs:cfg.packs,relief:cfg.pricing.relief,jali:cfg.pricing.jali,hindi:cfg.pricing.hindi}));
+      localStorage.setItem('dcam_admin_config',JSON.stringify({packs:cfg.packs,relief:cfg.pricing.relief,jali:cfg.pricing.jali,hindi:cfg.pricing.hindi,toolpath:cfg.pricing.toolpath}));
       renderConfig((r&&r.config)||cfg);
       btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
       $('#adminNote').textContent='Saved. New prices and discount now apply for all users.';
@@ -4351,14 +4613,15 @@ var qrcode = function() {
     const action=pendingDownload; pendingDownload=null;
     if(insufficient){ openRecharge(); return; }
     if(action){
-      const btn=action===doJaliDownload?$('#jaliDownloadDxf'):$('#hindiDownloadDxf');
+      const btn=action===doJaliDownload?$('#jaliDownloadDxf'):(action&&action.__tap?$('#dlBtn'):$('#hindiDownloadDxf'));
+      const btnOriginal=btn?btn.innerHTML:'';
       const original=btn.innerHTML;
       btn.classList.add('btn-busy');
       btn.innerHTML='<span class="btn-spinner"></span>Preparing Download...';
       const ok=await action();
       btn.classList.remove('btn-busy');
       if(ok===false){ btn.innerHTML=original; btn.disabled=false; delete btn.dataset.locked; }
-      else btn.innerHTML='<span class="btn-tick">&#10003;</span>Downloaded';
+      else { btn.innerHTML='<span class="btn-tick">&#10003;</span>Downloaded'; if(action.__tap) setTimeout(()=>{ btn.innerHTML=original; btn.disabled=false; },2300); }
     }
   };
   $('#downloadConfirmOverlay').addEventListener('click',e=>{
@@ -4721,6 +4984,19 @@ var qrcode = function() {
     try{ await ensureLogin(); const r=await api('chargeDownload',{kind}); setCredits(r.wallet); return true; }
     catch(e){ if(isInsufficientCredits(e)) showInsufficientCredits(amount,'Download cost'); else showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.')); return false; }
   }
+
+  window.__dcamToolpathCost=5;
+  window.__dcamTapDownload=function(name,doDownload){
+    const cost=(window.__dcamToolpathCost==null?5:window.__dcamToolpathCost);
+    const action=async()=>{
+      if(!await chargeDownload('toolpath',cost)) return false;
+      try{ doDownload(); }catch(e){ return false; }
+      recordOrder('Create 2D Toolpath TAP',name,-cost,'downloads');
+      return true;
+    };
+    action.__tap=true;
+    askDownloadConfirm('Download TAP File?',cost,action);
+  };
   async function doJaliDownload(){
     if($('#jaliDownloadDxf').dataset.locked) return;
     if(!await chargeDownload('jali',20)) return false;
@@ -4740,7 +5016,7 @@ var qrcode = function() {
     triggerDownload(new Blob([dxf],{type:'application/dxf'}),'D-Cam '+document.querySelector('#jaliPattern button.active').textContent.trim()+' '+jaliSize.h+'_'+jaliSize.w+'.dxf');
   };
 // ---------- Hindi Single Line Text page ----------
-  const hindiPage=$('#hindiPage'), mainPage=document.querySelector('main:not(#hindiPage):not(#jaliPage)');
+  const hindiPage=$('#hindiPage'), mainPage=document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#toolpathPage):not(#ordersPage):not(#plansPage):not(#adminPage)');
 // ---------- Hindi Single Line Text: Kruti D-Fonts + centreline engine ----------
   let hindiFont=1, hindiPathsMm=[], hindiSizeMm={w:0,h:0};
   const KR_FULL={'क':'d','ख':'[k','ग':'x','घ':'?k','ङ':'M','च':'p','छ':'N','ज':'t','झ':'>','ञ':'¥','ट':'V','ठ':'Bk','ड':'Mk','ढ':'<','ण':'.k','त':'r','थ':'Fk','द':'n','ध':'/k','न':'u','प':'i','फ':'Q','ब':'c','भ':'Hk','म':'e','य':';','र':'j','ल':'y','व':'o','श':"'k",'ष':'"k','स':'l','ह':'g','ळ':'G','ॐ':'vksE'};
@@ -5159,5 +5435,1232 @@ let hindiAlign='center';
 
 <script>/* dcam-ui-version auto-update check */
 (function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{var cur=localStorage.getItem('dcam_ui_version');if(cur&&v.version&&cur!==v.version){localStorage.setItem('dcam_ui_version',v.version);location.reload();}else if(v.version)localStorage.setItem('dcam_ui_version',v.version);}).catch(()=>{});}catch(e){}})();
-</script></body>
+</script>
+<script>
+/* Create 2D Toolpath */
+(function(){
+
+"use strict";
+/* ================= GEOMETRY START (pure, testable) ================= */
+function signedArea(pts){
+  var a=0;
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i], q=pts[(i+1)%pts.length];
+    a += p.x*q.y - q.x*p.y;
+  }
+  return a/2;
+}
+function bboxOf(pts){
+  var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].x<minX)minX=pts[i].x; if(pts[i].x>maxX)maxX=pts[i].x;
+    if(pts[i].y<minY)minY=pts[i].y; if(pts[i].y>maxY)maxY=pts[i].y;
+  }
+  return {minX:minX,minY:minY,maxX:maxX,maxY:maxY,w:maxX-minX,h:maxY-minY};
+}
+function distPtSeg(p,a,b){
+  var dx=b.x-a.x, dy=b.y-a.y, L2=dx*dx+dy*dy;
+  var t = L2>0 ? ((p.x-a.x)*dx+(p.y-a.y)*dy)/L2 : 0;
+  t=Math.max(0,Math.min(1,t));
+  var cx=a.x+t*dx, cy=a.y+t*dy;
+  return Math.hypot(p.x-cx,p.y-cy);
+}
+function polyLength(pts,closed){
+  var L=0, n=pts.length, last=closed?n:n-1;
+  for(var i=0;i<last;i++){ var a=pts[i],b=pts[(i+1)%n]; L+=Math.hypot(b.x-a.x,b.y-a.y); }
+  return L;
+}
+function dedupePts(pts,eps){
+  eps=eps||1e-7; var out=[];
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    if(!out.length || Math.hypot(p.x-out[out.length-1].x,p.y-out[out.length-1].y)>eps) out.push({x:p.x,y:p.y});
+  }
+  if(out.length>1){
+    var f=out[0],l=out[out.length-1];
+    if(Math.hypot(f.x-l.x,f.y-l.y)<=eps) out.pop();
+  }
+  return out;
+}
+function simplifyDP(pts,tol,closed){
+  if(pts.length<3) return pts.slice();
+  var keep=new Array(pts.length).fill(false);
+  keep[0]=true; keep[pts.length-1]=true;
+  function rec(a,b){
+    var maxD=0,idx=-1;
+    for(var i=a+1;i<b;i++){ var d=distPtSeg(pts[i],pts[a],pts[b]); if(d>maxD){maxD=d;idx=i;} }
+    if(idx>0 && maxD>tol){ keep[idx]=true; rec(a,idx); rec(idx,b); }
+  }
+  rec(0,pts.length-1);
+  var out=pts.filter(function(_,i){return keep[i];});
+  return out.length>=2?out:pts.slice();
+}
+function segIntersect(a,b,c,d){
+  var r={x:b.x-a.x,y:b.y-a.y}, s={x:d.x-c.x,y:d.y-c.y};
+  var den=r.x*s.y-r.y*s.x;
+  if(Math.abs(den)<1e-12) return null;
+  var t=((c.x-a.x)*s.y-(c.y-a.y)*s.x)/den;
+  var u=((c.x-a.x)*r.y-(c.y-a.y)*r.x)/den;
+  if(t>1e-9&&t<1-1e-9&&u>1e-9&&u<1-1e-9) return {x:a.x+t*r.x,y:a.y+t*r.y};
+  return null;
+}
+/* Split a self-intersecting offset ring into valid loops (same winding as original). */
+function cleanOffsetLoops(pts,origSign,depth){
+  depth=depth||0;
+  pts=dedupePts(pts,1e-7);
+  if(pts.length<3||depth>24) return [];
+  var n=pts.length;
+  for(var i=0;i<n;i++){
+    for(var j=i+2;j<n;j++){
+      if(i===0&&j===n-1) continue;
+      var hit=segIntersect(pts[i],pts[(i+1)%n],pts[j],pts[(j+1)%n]);
+      if(hit){
+        var loopA=[hit], loopB=[hit], k;
+        for(k=i+1;k<=j;k++) loopA.push(pts[k]);
+        for(k=j+1;k<n;k++) loopB.push(pts[k]);
+        for(k=0;k<=i;k++) loopB.push(pts[k]);
+        var out=[];
+        [loopA,loopB].forEach(function(lp){
+          lp=dedupePts(lp,1e-7);
+          if(lp.length>=3 && Math.sign(signedArea(lp))===origSign && Math.abs(signedArea(lp))>1e-6){
+            out=out.concat(cleanOffsetLoops(lp,origSign,depth+1));
+          }
+        });
+        return out;
+      }
+    }
+  }
+  if(Math.sign(signedArea(pts))!==origSign || Math.abs(signedArea(pts))<=1e-6) return [];
+  return [pts];
+}
+/* Offset a simple closed polygon. d>0 outward, d<0 inward.
+   Returns array of loops (usually one), [] if the offset collapses. */
+function offsetPolygon(input,d){
+  var pts=dedupePts(input,1e-7);
+  if(pts.length<3||d===0) return pts.length>=3?[pts]:[];
+  var area=signedArea(pts);
+  if(Math.abs(area)<1e-9) return [];
+  if(area<0) pts=pts.slice().reverse(); /* normalise CCW */
+  var n=pts.length, out=[];
+  function edgeNormal(a,b){
+    var dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;
+    return {x:dy/L, y:-dx/L}; /* outward for CCW polygon */
+  }
+  for(var i=0;i<n;i++){
+    var prev=pts[(i-1+n)%n], cur=pts[i], next=pts[(i+1)%n];
+    var n1=edgeNormal(prev,cur), n2=edgeNormal(cur,next);
+    var p1={x:cur.x+n1.x*d, y:cur.y+n1.y*d};
+    var p2={x:cur.x+n2.x*d, y:cur.y+n2.y*d};
+    var e1={x:cur.x-prev.x,y:cur.y-prev.y}, e2={x:next.x-cur.x,y:next.y-cur.y};
+    var cross=e1.x*e2.y-e1.y*e2.x;
+    var e1L=Math.hypot(e1.x,e1.y)||1, e2L=Math.hypot(e2.x,e2.y)||1;
+    var sinTurn=cross/(e1L*e2L);
+    if(Math.abs(sinTurn)<1e-9){ out.push(p1); continue; }
+    if(cross*d>0){
+      /* round join: arc around the vertex */
+      var a1=Math.atan2(p1.y-cur.y,p1.x-cur.x), a2=Math.atan2(p2.y-cur.y,p2.x-cur.x);
+      var sweep=a2-a1;
+      while(sweep>Math.PI)sweep-=2*Math.PI;
+      while(sweep<-Math.PI)sweep+=2*Math.PI;
+      var steps=Math.max(2,Math.ceil(Math.abs(sweep)/(Math.PI/18)));
+      for(var s=0;s<=steps;s++){
+        var a=a1+sweep*s/steps;
+        out.push({x:cur.x+Math.abs(d)*Math.cos(a), y:cur.y+Math.abs(d)*Math.sin(a)});
+      }
+    }else{
+      /* trim join: intersect the two offset lines */
+      var den=e1.x*e2.y-e1.y*e2.x;
+      var t=((p2.x-p1.x)*e2.y-(p2.y-p1.y)*e2.x)/den;
+      out.push({x:p1.x+t*e1.x, y:p1.y+t*e1.y});
+    }
+  }
+  return cleanOffsetLoops(out,1,0);
+}
+function arcPoints(cx,cy,r,a1,a2,ccw){
+  var sweep=a2-a1;
+  if(ccw){ while(sweep<=0)sweep+=2*Math.PI; }
+  else{ while(sweep>=0)sweep-=2*Math.PI; }
+  var steps=Math.max(2,Math.ceil(Math.abs(sweep)/(Math.PI/36)));
+  var pts=[];
+  for(var i=0;i<=steps;i++){
+    var a=a1+sweep*i/steps;
+    pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});
+  }
+  return pts;
+}
+function bulgePoints(p1,p2,bulge){
+  if(!bulge||Math.abs(bulge)<1e-9) return [p2];
+  var chord=Math.hypot(p2.x-p1.x,p2.y-p1.y);
+  if(chord<1e-9) return [p2];
+  var mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
+  var ux=(p2.x-p1.x)/chord, uy=(p2.y-p1.y)/chord;
+  var off=(chord/2)*(1-bulge*bulge)/(2*bulge);
+  var cx=mx-uy*off, cy=my+ux*off; /* left of travel direction */
+  var r=Math.hypot(p1.x-cx,p1.y-cy);
+  var a1=Math.atan2(p1.y-cy,p1.x-cx);
+  var sweep=4*Math.atan(bulge); /* + CCW, - CW */
+  var steps=Math.max(2,Math.ceil(Math.abs(sweep)/(Math.PI/36)));
+  var pts=[];
+  for(var i=1;i<=steps;i++){
+    var a=a1+sweep*i/steps;
+    pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});
+  }
+  pts[pts.length-1]={x:p2.x,y:p2.y};
+  return pts;
+}
+function catmullPoints(ctrl,closed){
+  if(ctrl.length<3) return ctrl.slice();
+  var pts=[], n=ctrl.length;
+  var segs=closed?n:n-1;
+  for(var i=0;i<segs;i++){
+    var p0=ctrl[(i-1+n)%n], p1=ctrl[i], p2=ctrl[(i+1)%n], p3=ctrl[(i+2)%n];
+    if(!closed){ if(i===0)p0=p1; if(i===segs-1)p3=p2; }
+    var steps=16;
+    for(var s=(i===0?0:1);s<=steps;s++){
+      var t=s/steps,t2=t*t,t3=t2*t;
+      pts.push({
+        x:0.5*((2*p1.x)+(-p0.x+p2.x)*t+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
+        y:0.5*((2*p1.y)+(-p0.y+p2.y)*t+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3)
+      });
+    }
+  }
+  return pts;
+}
+/* Join open chains whose endpoints meet (within tol mm) into shapes / closed loops. */
+function joinChains(shapes,tol){
+  tol=tol||0.05;
+  var fixed=[], chains=[];
+  shapes.forEach(function(s){
+    if(s.kind==="poly"&&!s.closed&&s.points.length>=2) chains.push({kind:"poly",points:s.points.slice(),closed:false,label:s.label});
+    else fixed.push(s);
+  });
+  function endDist(a,b,ae,be){
+    var pa=ae?a.points[a.points.length-1]:a.points[0];
+    var pb=be?b.points[b.points.length-1]:b.points[0];
+    return Math.hypot(pa.x-pb.x,pa.y-pb.y);
+  }
+  var merged=true, guard=0;
+  while(merged&&guard++<4000){
+    merged=false;
+    var best=null;
+    for(var i=0;i<chains.length;i++){
+      for(var j=0;j<chains.length;j++){
+        if(i===j)continue;
+        for(var ae=0;ae<2;ae++)for(var be=0;be<2;be++){
+          var d=endDist(chains[i],chains[j],ae,be);
+          if(d<=tol&&(!best||d<best.d)) best={i:i,j:j,ae:ae,be:be,d:d};
+        }
+      }
+    }
+    if(best){
+      var A=chains[best.i], B=chains[best.j];
+      var ap=best.ae?A.points.slice():A.points.slice().reverse();
+      var bp=best.be?B.points.slice().reverse():B.points.slice();
+      A.points=ap.concat(bp.slice(1));
+      chains.splice(best.j,1);
+      merged=true;
+    }
+  }
+  chains.forEach(function(c){
+    var f=c.points[0], l=c.points[c.points.length-1];
+    if(c.points.length>2&&Math.hypot(f.x-l.x,f.y-l.y)<=tol){
+      c.points=c.points.slice(0,-1); c.closed=true;
+    }
+    c.points=dedupePts(c.points,1e-7);
+    if(c.closed&&(c.label==="Line"||c.label==="Arc"||c.label==="Polyline")) c.label="Closed shape";
+    if(c.points.length>=2) fixed.push(c);
+  });
+  return fixed;
+}
+/* ---------- DXF parser (ASCII, mm assumed) ---------- */
+function parseDXF(text){
+  var lines=text.split(/\r\n|\r|\n/);
+  var pairs=[];
+  for(var i=0;i+1<lines.length;i+=2){
+    var code=parseInt(lines[i].trim(),10);
+    if(isNaN(code)) continue;
+    pairs.push({code:code,value:lines[i+1].trim()});
+  }
+  var shapes=[], ignored=0, inEntities=false, idx=0;
+  function num(v){ var n=parseFloat(v); return isNaN(n)?0:n; }
+  while(idx<pairs.length){
+    var p=pairs[idx];
+    if(p.code===2&&p.value==="ENTITIES"){ inEntities=true; idx++; continue; }
+    if(p.code===0&&p.value==="ENDSEC"){ inEntities=false; idx++; continue; }
+    if(!inEntities||p.code!==0){ idx++; continue; }
+    var type=p.value; idx++;
+    var data=[];
+    while(idx<pairs.length&&pairs[idx].code!==0){ data.push(pairs[idx]); idx++; }
+    function get(code,def){ for(var k=0;k<data.length;k++) if(data[k].code===code) return num(data[k].value); return def||0; }
+    if(type==="LINE"){
+      shapes.push({kind:"poly",closed:false,label:"Line",points:[{x:get(10),y:get(20)},{x:get(11),y:get(21)}]});
+    }else if(type==="CIRCLE"){
+      shapes.push({kind:"circle",closed:true,label:"Circle",cx:get(10),cy:get(20),r:Math.abs(get(40))});
+    }else if(type==="ARC"){
+      var cx=get(10),cy=get(20),r=Math.abs(get(40));
+      var a1=get(50)*Math.PI/180, a2=get(51)*Math.PI/180;
+      shapes.push({kind:"poly",closed:false,label:"Arc",points:arcPoints(cx,cy,r,a1,a2,true)});
+    }else if(type==="ELLIPSE"){
+      var ecx=get(10),ecy=get(20),mx=get(11),my=get(21),ratio=get(40,1);
+      var major=Math.hypot(mx,my), rot=Math.atan2(my,mx);
+      var t1=get(41),t2=get(42);
+      var full=Math.abs(Math.abs(t2-t1)-2*Math.PI)<0.01||(t1===0&&t2===0);
+      var steps=72, epts=[];
+      var sweep=full?2*Math.PI:((t2-t1)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      for(var e=0;e<=steps;e++){
+        var t=t1+sweep*e/steps;
+        var lx=major*Math.cos(t), ly=major*ratio*Math.sin(t);
+        epts.push({x:ecx+lx*Math.cos(rot)-ly*Math.sin(rot), y:ecy+lx*Math.sin(rot)+ly*Math.cos(rot)});
+      }
+      if(full)epts.pop();
+      shapes.push({kind:"poly",closed:full,label:"Ellipse",points:epts});
+    }else if(type==="LWPOLYLINE"){
+      var flags=get(70), closed=(flags&1)===1;
+      var verts=[], cur=null;
+      data.forEach(function(d){
+        if(d.code===10){ cur={x:num(d.value),y:0,bulge:0}; verts.push(cur); }
+        else if(d.code===20&&cur) cur.y=num(d.value);
+        else if(d.code===42&&cur) cur.bulge=num(d.value);
+      });
+      if(verts.length>=2){
+        var pts=[{x:verts[0].x,y:verts[0].y}];
+        var segCount=closed?verts.length:verts.length-1;
+        for(var v=0;v<segCount;v++){
+          var va=verts[v], vb=verts[(v+1)%verts.length];
+          pts=pts.concat(bulgePoints(va,vb,va.bulge));
+        }
+        if(closed)pts.pop();
+        shapes.push({kind:"poly",closed:closed,label:closed?"Closed shape":"Polyline",points:pts});
+      }
+    }else if(type==="POLYLINE"){
+      var pflags=get(70), pclosed=(pflags&1)===1, pverts=[];
+      while(idx<pairs.length){
+        if(pairs[idx].code===0&&pairs[idx].value==="VERTEX"){
+          idx++; var vd=[];
+          while(idx<pairs.length&&pairs[idx].code!==0){ vd.push(pairs[idx]); idx++; }
+          var vx=0,vy=0,vb2=0;
+          vd.forEach(function(d){ if(d.code===10)vx=num(d.value); if(d.code===20)vy=num(d.value); if(d.code===42)vb2=num(d.value); });
+          pverts.push({x:vx,y:vy,bulge:vb2});
+        }else if(pairs[idx].code===0&&pairs[idx].value==="SEQEND"){
+          idx++;
+          while(idx<pairs.length&&pairs[idx].code!==0)idx++;
+          break;
+        }else break;
+      }
+      if(pverts.length>=2){
+        var ppts=[{x:pverts[0].x,y:pverts[0].y}];
+        var pseg=pclosed?pverts.length:pverts.length-1;
+        for(var pv=0;pv<pseg;pv++) ppts=ppts.concat(bulgePoints(pverts[pv],pverts[(pv+1)%pverts.length],pverts[pv].bulge));
+        if(pclosed)ppts.pop();
+        shapes.push({kind:"poly",closed:pclosed,label:pclosed?"Closed shape":"Polyline",points:ppts});
+      }
+    }else if(type==="SPLINE"){
+      var sflags=get(70), sclosed=(sflags&1)===1, ctrl=[], scur=null;
+      data.forEach(function(d){
+        if(d.code===10){ scur={x:num(d.value),y:0}; ctrl.push(scur); }
+        else if(d.code===20&&scur) scur.y=num(d.value);
+      });
+      if(ctrl.length>=2){
+        var spts=catmullPoints(ctrl,sclosed);
+        var sf=spts[0], sl=spts[spts.length-1];
+        var endsMeet=Math.hypot(sf.x-sl.x,sf.y-sl.y)<0.05;
+        if(sclosed||endsMeet){ if(endsMeet)spts.pop(); }
+        shapes.push({kind:"poly",closed:!!(sclosed||endsMeet),label:"Spline",points:spts});
+      }
+    }else if(type==="POINT"){
+      /* ignore silently */
+    }else{
+      ignored++;
+    }
+  }
+  return {shapes:joinChains(shapes,0.05), ignored:ignored};
+}
+/* ================= GEOMETRY END ================= */
+
+/* ================= APP ================= */
+var TOOL_SIZES=[3,4,5,6,8,10,12,15];
+var savedLayout=null;
+try{ savedLayout=JSON.parse(localStorage.getItem("dcam2d_layout")||"null"); }catch(e){}
+var state={
+  shapes:[], selectedIds:[], nextId:1,
+  tool:6, mode:"outside", origin:"bl",
+  layoutW:(savedLayout&&savedLayout.w>0)?savedLayout.w:300,
+  layoutH:(savedLayout&&savedLayout.h>0)?savedLayout.h:200,
+  calc:null, undoStack:[], fileLabel:"No DXF imported", aspectLock:false
+};
+function layoutBBox(){ return {minX:0,minY:0,maxX:state.layoutW,maxY:state.layoutH,w:state.layoutW,h:state.layoutH}; }
+var ORIGINS={
+  tl:{name:"Top Left",fx:0,fy:1}, tr:{name:"Top Right",fx:1,fy:1},
+  bl:{name:"Bottom Left",fx:0,fy:0}, br:{name:"Bottom Right",fx:1,fy:0},
+  c:{name:"Centre",fx:0.5,fy:0.5}
+};
+var MODE_HINTS={
+  inside:"Tool moves inside the line by tool radius. Closed shapes only — open lines are skipped.",
+  outside:"Tool moves outside the line by tool radius. Closed shapes only — open lines are skipped.",
+  online:"Tool centre follows the line exactly. Works on every shape and open line."
+};
+function $(id){ return document.getElementById(id); }
+function fmt(n,d){ d=(d===undefined?1:d); return Number(n).toFixed(d); }
+function fmtTrim(n,d){
+  var s=Number(n).toFixed(d===undefined?3:d);
+  if(s.indexOf(".")>=0) s=s.replace(/0+$/,"").replace(/\.$/,"");
+  if(s==="-0")s="0";
+  return s;
+}
+function shapePoints(s){
+  if(s.kind==="circle"){
+    var pts=[],steps=96;
+    for(var i=0;i<steps;i++){ var a=i/steps*2*Math.PI; pts.push({x:s.cx+s.r*Math.cos(a),y:s.cy+s.r*Math.sin(a)}); }
+    return pts;
+  }
+  return s.points;
+}
+function shapeBBox(s){
+  if(s.kind==="circle") return {minX:s.cx-s.r,minY:s.cy-s.r,maxX:s.cx+s.r,maxY:s.cy+s.r,w:2*s.r,h:2*s.r};
+  return bboxOf(s.points);
+}
+function designBBox(){
+  if(!state.shapes.length) return null;
+  var bb=null;
+  state.shapes.forEach(function(s){
+    var b=shapeBBox(s);
+    if(!bb) bb={minX:b.minX,minY:b.minY,maxX:b.maxX,maxY:b.maxY};
+    else{ bb.minX=Math.min(bb.minX,b.minX);bb.minY=Math.min(bb.minY,b.minY);bb.maxX=Math.max(bb.maxX,b.maxX);bb.maxY=Math.max(bb.maxY,b.maxY); }
+  });
+  bb.w=bb.maxX-bb.minX; bb.h=bb.maxY-bb.minY;
+  return bb;
+}
+function originPoint(){
+  var o=ORIGINS[state.origin];
+  return {x:o.fx*state.layoutW, y:o.fy*state.layoutH};
+}
+function addShapes(list){
+  list.forEach(function(s){ s.id=state.nextId++; state.shapes.push(s); });
+}
+function pushUndo(){
+  state.undoStack.push(JSON.stringify({shapes:state.shapes,selectedIds:state.selectedIds,fileLabel:state.fileLabel}));
+  if(state.undoStack.length>30) state.undoStack.shift();
+  refreshUndo();
+}
+function refreshUndo(){ $("undoBtn").disabled=!state.undoStack.length; }
+
+/* ---------- tool drawing ---------- */
+function drawTool(){
+  var d=state.tool;
+  var w=16+d*3.4; /* drawn width grows with tool size */
+  var cx=75, top=8, shankH=52, fluteH=58, tipY=top+shankH+fluteH;
+  var x0=cx-w/2, x1=cx+w/2;
+  var flutes="";
+  for(var i=0;i<5;i++){
+    var fy=top+shankH+6+i*11;
+    flutes+='<path d="M'+x0+' '+fy+' Q '+cx+' '+(fy+13)+' '+x1+' '+(fy+2)+'" fill="none" stroke="#f5f5f5" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>';
+  }
+  var dimY=tipY+w/2+16;
+  $("toolSvg").innerHTML=
+    '<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="0.32" stop-color="#0d0d0d"/><stop offset="0.55" stop-color="#5a5a5a"/><stop offset="0.78" stop-color="#161616"/><stop offset="1" stop-color="#444"/></linearGradient></defs>'
+    +'<rect x="'+(cx-w*0.62)+'" y="'+(top-2)+'" width="'+(w*1.24)+'" height="10" rx="3" fill="#111"/>'
+    +'<rect x="'+x0+'" y="'+top+'" width="'+w+'" height="'+(shankH+fluteH)+'" fill="url(#tg)"/>'
+    +'<path d="M'+x0+' '+tipY+' A '+(w/2)+' '+(w/2)+' 0 0 0 '+x1+' '+tipY+' Z" fill="url(#tg)"/>'
+    +flutes
+    +'<path d="M'+x0+' '+(tipY-2)+' Q '+cx+' '+(tipY+w*0.42)+' '+x1+' '+(tipY-2)+'" fill="none" stroke="#f5f5f5" stroke-width="2.6" opacity="0.8"/>'
+    +'<line x1="'+x0+'" y1="'+dimY+'" x2="'+x1+'" y2="'+dimY+'" stroke="#111" stroke-width="1.6"/>'
+    +'<path d="M'+x0+' '+dimY+' l7 -3.4 v6.8 Z" fill="#111"/><path d="M'+x1+' '+dimY+' l-7 -3.4 v6.8 Z" fill="#111"/>'
+    +'<line x1="'+x0+'" y1="'+(tipY+w/2+3)+'" x2="'+x0+'" y2="'+(dimY+5)+'" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'
+    +'<line x1="'+x1+'" y1="'+(tipY+w/2+3)+'" x2="'+x1+'" y2="'+(dimY+5)+'" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'
+    +'<text x="'+cx+'" y="'+(dimY+17)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111">Ø '+d+' mm</text>';
+  $("toolName").textContent="Ball Nose Ø "+d+" mm";
+  $("toolName").nextElementSibling.textContent="Offset "+fmt(d/2,1)+" mm from line";
+}
+
+/* ---------- canvas preview ---------- */
+var cv=$("cv"), ctx=cv.getContext("2d");
+var view={scale:3,ox:60,oy:300};
+function fitView(){
+  var bb=layoutBBox(), db=designBBox();
+  if(db){ bb.minX=Math.min(bb.minX,db.minX); bb.minY=Math.min(bb.minY,db.minY);
+    bb.maxX=Math.max(bb.maxX,db.maxX); bb.maxY=Math.max(bb.maxY,db.maxY);
+    bb.w=bb.maxX-bb.minX; bb.h=bb.maxY-bb.minY; }
+  var rect=cv.getBoundingClientRect();
+  if(!bb||rect.width<10){ view={scale:3,ox:rect.width/2,oy:rect.height/2}; draw(); return; }
+  var pad=46;
+  var sx=(rect.width-pad*2)/Math.max(bb.w,1), sy=(rect.height-pad*2)/Math.max(bb.h,1);
+  view.scale=Math.min(sx,sy);
+  view.ox=rect.width/2-(bb.minX+bb.w/2)*view.scale;
+  view.oy=rect.height/2+(bb.minY+bb.h/2)*view.scale;
+  draw();
+}
+function toScreen(p){ return {x:view.ox+p.x*view.scale, y:view.oy-p.y*view.scale}; }
+function toWorld(px,py){ return {x:(px-view.ox)/view.scale, y:(view.oy-py)/view.scale}; }
+function resizeCanvas(){
+  var rect=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+function drawPath(pts,closed){
+  if(pts.length<2)return;
+  ctx.beginPath();
+  var s=toScreen(pts[0]); ctx.moveTo(s.x,s.y);
+  for(var i=1;i<pts.length;i++){ s=toScreen(pts[i]); ctx.lineTo(s.x,s.y); }
+  if(closed)ctx.closePath();
+  ctx.stroke();
+}
+function drawArrow(pts,closed){
+  var n=pts.length, last=closed?n:n-1, best=null,bestL=0;
+  for(var i=0;i<last;i++){
+    var a=pts[i],b=pts[(i+1)%n],L=Math.hypot(b.x-a.x,b.y-a.y);
+    if(L>bestL){bestL=L;best={a:a,b:b};}
+  }
+  if(!best||bestL*view.scale<26)return;
+  var mid={x:(best.a.x+best.b.x)/2,y:(best.a.y+best.b.y)/2};
+  var ang=Math.atan2(-(best.b.y-best.a.y),best.b.x-best.a.x);
+  var s=toScreen(mid), sz=8;
+  ctx.beginPath();
+  ctx.moveTo(s.x+sz*Math.cos(ang),s.y+sz*Math.sin(ang));
+  ctx.lineTo(s.x+sz*0.55*Math.cos(ang+2.55),s.y+sz*0.55*Math.sin(ang+2.55));
+  ctx.lineTo(s.x+sz*0.55*Math.cos(ang-2.55),s.y+sz*0.55*Math.sin(ang-2.55));
+  ctx.closePath(); ctx.fillStyle="#111"; ctx.fill();
+}
+function draw(){
+  var rect=cv.getBoundingClientRect();
+  ctx.fillStyle="#c6c6c6"; ctx.fillRect(0,0,rect.width,rect.height);
+  /* grid */
+  var spacings=[1,2,5,10,20,50,100,200,500], gs=500;
+  for(var i=0;i<spacings.length;i++){ if(spacings[i]*view.scale>=46){gs=spacings[i];break;} }
+  var tl=toWorld(0,0), br=toWorld(rect.width,rect.height);
+  ctx.strokeStyle="#ababab"; ctx.lineWidth=1; ctx.beginPath();
+  for(var gx=Math.floor(tl.x/gs)*gs;gx<=br.x;gx+=gs){ var a=toScreen({x:gx,y:0}); ctx.moveTo(a.x,0); ctx.lineTo(a.x,rect.height); }
+  for(var gy=Math.floor(br.y/gs)*gs;gy<=tl.y;gy+=gs){ var b=toScreen({x:0,y:gy}); ctx.moveTo(0,b.y); ctx.lineTo(rect.width,b.y); }
+  ctx.stroke();
+  ctx.fillStyle="#555"; ctx.font="700 10px 'Segoe UI',system-ui,sans-serif"; ctx.textAlign="right";
+  ctx.fillText(gs+" mm grid",rect.width-12,rect.height-12); ctx.textAlign="left";
+
+  var hasCalc=!!state.calc;
+  /* layout rectangle (0,0 to layoutW x layoutH) */
+  var lc1=toScreen({x:0,y:state.layoutH}), lc2=toScreen({x:state.layoutW,y:0});
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(lc1.x,lc1.y,lc2.x-lc1.x,lc2.y-lc1.y);
+  ctx.strokeStyle="#111"; ctx.lineWidth=2.5; ctx.setLineDash([]);
+  ctx.strokeRect(lc1.x,lc1.y,lc2.x-lc1.x,lc2.y-lc1.y);
+  ctx.fillStyle="#111"; ctx.font="800 11px 'Segoe UI',system-ui,sans-serif"; ctx.textAlign="left";
+  ctx.fillText("LAYOUT "+fmtTrim(state.layoutW,1)+" × "+fmtTrim(state.layoutH,1)+" mm",lc1.x+10,lc1.y+18);
+  /* design shapes */
+  state.shapes.forEach(function(s){
+    var pts=shapePoints(s), sel=state.selectedIds.indexOf(s.id)>=0;
+    ctx.lineJoin="round"; ctx.lineCap="round";
+    if(sel){
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=10; ctx.setLineDash([]);
+      drawPath(pts,s.closed);
+      ctx.strokeStyle="#111"; ctx.lineWidth=5; ctx.setLineDash([]);
+      drawPath(pts,s.closed);
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=2; ctx.setLineDash([6,5]);
+      drawPath(pts,s.closed);
+      ctx.setLineDash([]);
+    }else{
+      ctx.strokeStyle="#111"; ctx.lineWidth=2; ctx.setLineDash([]);
+      drawPath(pts,s.closed);
+    }
+    if(sel&&s.kind!=="circle"&&pts.length<=220){
+      ctx.fillStyle="#fff"; ctx.strokeStyle="#111"; ctx.lineWidth=1.6;
+      pts.forEach(function(p){ var q=toScreen(p); ctx.beginPath(); ctx.arc(q.x,q.y,3.4,0,7); ctx.fill(); ctx.stroke(); });
+    }
+  });
+  /* toolpath */
+  if(hasCalc){
+    state.calc.paths.forEach(function(path){
+      var pts=path.kind==="circle"?shapePoints(path):path.points;
+      ctx.lineJoin="round"; ctx.lineCap="round";
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=5; ctx.setLineDash([]);
+      drawPath(pts,path.closed);
+      ctx.strokeStyle="#111"; ctx.lineWidth=2.4; ctx.setLineDash([7,5]);
+      drawPath(pts,path.closed);
+      ctx.setLineDash([]);
+      drawArrow(pts,path.closed);
+      var start=path.kind==="circle"?{x:path.cx+path.r,y:path.cy}:pts[0];
+      var ss=toScreen(start);
+      ctx.beginPath(); ctx.arc(ss.x,ss.y,4.5,0,7); ctx.fillStyle="#111"; ctx.fill();
+      ctx.beginPath(); ctx.arc(ss.x,ss.y,2,0,7); ctx.fillStyle="#fff"; ctx.fill();
+    });
+    /* tool footprint at first start */
+    if(state.calc.paths.length){
+      var p0=state.calc.paths[0];
+      var st=p0.kind==="circle"?{x:p0.cx+p0.r,y:p0.cy}:p0.points[0];
+      var c=toScreen(st);
+      ctx.beginPath(); ctx.arc(c.x,c.y,state.calc.tool/2*view.scale,0,7);
+      ctx.strokeStyle="rgba(0,0,0,0.45)"; ctx.lineWidth=1.6; ctx.setLineDash([3,4]); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  /* origin marker: red, non-bold, marking placed OUTSIDE the layout area */
+  {
+    var op=originPoint(), o=toScreen(op);
+    var lcA=toScreen({x:0,y:state.layoutH}), lcB=toScreen({x:state.layoutW,y:0});
+    /* label anchor outside layout: beyond nearest edge(s) */
+    var lx=o.x, ly=o.y, align="center";
+    if(op.x<=0){ lx=lcA.x-34; align="right"; } else if(op.x>=state.layoutW){ lx=lcB.x+34; align="left"; }
+    if(state.origin==="c"){ lx=o.x; ly=o.y+4; } /* centre origin: mark sits in centre of layout */
+    else if(op.y<=0){ ly=lcB.y+30; } else if(op.y>=state.layoutH){ ly=lcA.y-24; }
+    ctx.strokeStyle="#d40000"; ctx.fillStyle="#d40000"; ctx.lineWidth=1.2; ctx.setLineDash([]);
+    /* leader from exact origin point to outside marking */
+    ctx.beginPath(); ctx.moveTo(o.x,o.y); ctx.lineTo(lx,ly-4); ctx.stroke();
+    /* origin mark (crosshair) at outside label */
+    ctx.beginPath();
+    ctx.moveTo(lx-9,ly-4);ctx.lineTo(lx+9,ly-4);
+    ctx.moveTo(lx,ly-13);ctx.lineTo(lx,ly+5);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(lx,ly-4,4.5,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(o.x,o.y,2,0,7); ctx.fill();
+    ctx.font="400 12px 'Segoe UI',system-ui,sans-serif"; ctx.textAlign="center";
+    ctx.fillText("0,0",lx,ly+16);
+    ctx.textAlign="left";
+  }
+  if(!state.shapes.length){
+    var ec=toScreen({x:state.layoutW/2,y:state.layoutH/2});
+    ctx.fillStyle="#8a8a8a"; ctx.font="700 15px 'Segoe UI',system-ui,sans-serif"; ctx.textAlign="center";
+    ctx.fillText("No design loaded",ec.x,ec.y-8);
+    ctx.font="400 12.5px 'Segoe UI',system-ui,sans-serif";
+    ctx.fillText("Import a DXF file to place shapes on the layout.",ec.x,ec.y+16);
+    ctx.textAlign="left";
+  }
+}
+
+/* ---------- UI refresh ---------- */
+function shapeKindLabel(s){
+  if(s.kind==="circle") return "Circle · closed";
+  return s.closed?"Closed shape":"Open line";
+}
+function shapeDisplayName(s){
+  var group=state.shapes.filter(function(x){return !!x.closed===!!s.closed;});
+  return (s.closed?"Closed":"Open")+" "+(group.indexOf(s)+1)+". "+(s.label||"Shape");
+}
+function refreshAll(fit){
+  var bb=designBBox();
+  $("fileName").textContent=state.fileLabel;
+  $("dimChip").textContent="Layout "+fmtTrim(state.layoutW,1)+" × "+fmtTrim(state.layoutH,1)+" mm · "+state.shapes.length+" shape"+(state.shapes.length===1?"":"s");
+  $("viewChip").textContent=state.calc?"Toolpath Preview":"Design Preview";
+  /* shapes in design: only open / closed counts */
+  $("openCount").textContent=state.shapes.filter(function(x){return !x.closed;}).length;
+  $("closedCount").textContent=state.shapes.filter(function(x){return !!x.closed;}).length;
+  state.selectedIds=state.selectedIds.filter(function(id){
+    return state.shapes.some(function(x){return x.id===id;});
+  });
+  $("deleteBtn").disabled=!state.selectedIds.length;
+  $("selectAllBtn").disabled=!state.shapes.length;
+  $("alignBtn").disabled=!state.shapes.length;
+  if(state.selectedIds.length){
+    $("selInfo").innerHTML="<b>"+state.selectedIds.length+" shape"+(state.selectedIds.length===1?"":"s")+" selected</b> — tap more shapes to add, tap a selected shape to remove it, tap empty space to deselect all.";
+  }else{
+    $("selInfo").textContent="Tap shapes to select more than one. Tap empty space to deselect all. Drag to pan, scroll or pinch to zoom.";
+  }
+  refreshOrigin();
+  refreshDxfSize();
+  refreshUndo();
+  if(fit) fitView(); else draw();
+}
+function escapeHtml(t){ return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function deleteSelected(){
+  if(!state.selectedIds.length)return;
+  pushUndo();
+  var ids=state.selectedIds.slice();
+  state.shapes=state.shapes.filter(function(s){return ids.indexOf(s.id)<0;});
+  state.selectedIds=[];
+  invalidateCalc("Shape deleted — calculate the toolpath again.");
+  refreshAll(false);
+}
+function alignCentre(){
+  if(!state.shapes.length)return;
+  var targets=state.selectedIds.length
+    ? state.shapes.filter(function(s){return state.selectedIds.indexOf(s.id)>=0;})
+    : state.shapes.slice();
+  if(!targets.length)return;
+  var bb=null;
+  targets.forEach(function(s){
+    var b=shapeBBox(s);
+    if(!bb)bb={minX:b.minX,minY:b.minY,maxX:b.maxX,maxY:b.maxY};
+    else{bb.minX=Math.min(bb.minX,b.minX);bb.minY=Math.min(bb.minY,b.minY);bb.maxX=Math.max(bb.maxX,b.maxX);bb.maxY=Math.max(bb.maxY,b.maxY);}
+  });
+  var dx=state.layoutW/2-(bb.minX+bb.maxX)/2;
+  var dy=state.layoutH/2-(bb.minY+bb.maxY)/2;
+  if(Math.abs(dx)<1e-9&&Math.abs(dy)<1e-9)return;
+  pushUndo();
+  targets.forEach(function(s){
+    if(s.kind==="circle"){ s.cx+=dx; s.cy+=dy; }
+    else s.points.forEach(function(p){ p.x+=dx; p.y+=dy; });
+  });
+  invalidateCalc("Aligned to centre — calculate the toolpath again.");
+  refreshAll(false);
+}
+function invalidateCalc(msg){
+  if(state.calc){
+    state.calc=null;
+    $("dlBtn").disabled=true;
+    $("statGrid").style.display="none";
+    $("warnBox").className="warnbox";
+    if(msg)$("statusLine").textContent=msg;
+  }
+}
+function refreshOrigin(){
+  document.querySelectorAll(".odot").forEach(function(el){
+    el.classList.toggle("active",el.getAttribute("data-origin")===state.origin);
+  });
+  $("originName").textContent=ORIGINS[state.origin].name;
+  var o=originPoint();
+  $("originRange").innerHTML="On layout "+fmtTrim(state.layoutW,1)+" × "+fmtTrim(state.layoutH,1)+" mm<br>"
+    +"X "+fmt(0-o.x,1)+" to "+fmt(state.layoutW-o.x,1)+" mm<br>Y "+fmt(0-o.y,1)+" to "+fmt(state.layoutH-o.y,1)+" mm";
+}
+
+/* ---------- modal & button animation ---------- */
+function showModal(title,msg){
+  $("modalTitle").textContent=title;
+  $("modalMsg").textContent=msg;
+  $("overlay").classList.add("show");
+  document.body.classList.add("locked");
+  $("modalOk").focus();
+}
+function hideModal(){
+  $("overlay").classList.remove("show");
+  document.body.classList.remove("locked");
+}
+$("modalOk").addEventListener("click",hideModal);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")hideModal();
+  if((e.key==="Delete"||e.key==="Backspace")&&state.selectedIds.length&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault(); deleteSelected();
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.preventDefault(); doUndo(); }
+});
+var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg>';
+function animateButton(btn,workingLabel,doneLabel,work){
+  if(btn.disabled)return;
+  var original=btn.innerHTML;
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span><span>'+workingLabel+'</span>';
+  setTimeout(function(){
+    var ok=true;
+    try{ ok=work()!==false; }catch(err){ ok=false; showModal("Something Went Wrong",String(err&&err.message||err)); }
+    if(ok){
+      btn.innerHTML=CHECK_SVG+'<span>'+doneLabel+'</span>';
+      setTimeout(function(){ btn.innerHTML=original; btn.disabled=btn.id==="dlBtn"?!state.calc:false; },950);
+    }else{
+      btn.innerHTML=original;
+      btn.disabled=btn.id==="dlBtn"?!state.calc:false;
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+    }
+  },420);
+}
+
+/* ---------- settings ---------- */
+function readSettings(){
+  var s={
+    depth:parseFloat($("depthIn").value),
+    step:parseFloat($("stepIn").value),
+    feed:parseFloat($("feedIn").value),
+    plunge:parseFloat($("plungeIn").value),
+    rpm:parseFloat($("rpmIn").value),
+    safe:parseFloat($("safeIn").value)
+  };
+  var bad=[];
+  if(!(s.depth>0))bad.push("Total depth must be more than 0 mm.");
+  if(!(s.step>0))bad.push("Stepdown must be more than 0 mm.");
+  if(!(s.feed>0))bad.push("Feed rate must be more than 0.");
+  if(!(s.plunge>0))bad.push("Plunge rate must be more than 0.");
+  if(!(s.rpm>0))bad.push("Spindle speed must be more than 0 RPM.");
+  if(!(s.safe>=0))bad.push("Safe Z height cannot be negative.");
+  if(s.step>s.depth&&s.depth>0)s.step=s.depth;
+  return {values:s,errors:bad};
+}
+["depthIn","stepIn","feedIn","plungeIn","rpmIn","safeIn"].forEach(function(id){
+  $(id).addEventListener("input",function(){ invalidateCalc("Settings changed — calculate the toolpath again."); refreshAll(false); });
+});
+
+/* ---------- layout size (editable) ---------- */
+function applyLayoutInputs(fit){
+  var w=parseFloat($("layoutWIn").value), h=parseFloat($("layoutHIn").value);
+  if(!(w>0)||!(h>0))return;
+  state.layoutW=w; state.layoutH=h;
+  try{ localStorage.setItem("dcam2d_layout",JSON.stringify({w:w,h:h})); }catch(e){}
+  refreshAll(!!fit);
+}
+["layoutWIn","layoutHIn"].forEach(function(id){
+  $(id).addEventListener("input",function(){ applyLayoutInputs(false); });
+  $(id).addEventListener("change",function(){
+    if(!(parseFloat($(id).value)>0)) $(id).value=id==="layoutWIn"?state.layoutW:state.layoutH;
+    applyLayoutInputs(true);
+  });
+});
+
+/* ---------- DXF size (resize whole design together) ---------- */
+var dxfEditUndoPushed=false;
+function refreshDxfSize(){
+  var bb=designBBox(), wIn=$("dxfWIn"), hIn=$("dxfHIn"), btn=$("aspectLockBtn");
+  var has=!!bb;
+  wIn.disabled=!has||!(bb.w>0);
+  hIn.disabled=!has||!(bb.h>0);
+  btn.disabled=!has;
+  btn.setAttribute("aria-pressed",state.aspectLock?"true":"false");
+  btn.classList.toggle("active",state.aspectLock);
+  $("aspectLockLabel").textContent=state.aspectLock?"Aspect Ratio Locked":"Aspect Ratio Unlocked";
+  $("lockShackle").setAttribute("d",state.aspectLock
+    ?"M8 11 V7 A4 4 0 0 1 16 7 V11"
+    :"M8 11 V7 A4 4 0 0 1 15.5 5");
+  if(!has){
+    if(document.activeElement!==wIn)wIn.value="";
+    if(document.activeElement!==hIn)hIn.value="";
+    $("dxfSizeHint").textContent="Import a DXF file first. Then change width or height to resize the full design.";
+    return;
+  }
+  if(document.activeElement!==wIn)wIn.value=fmtTrim(bb.w,2);
+  if(document.activeElement!==hIn)hIn.value=fmtTrim(bb.h,2);
+  $("dxfSizeHint").textContent="Full design is "+fmtTrim(bb.w,2)+" \u00d7 "+fmtTrim(bb.h,2)
+    +" mm. Change width or height to resize it together."
+    +((bb.w>0&&bb.h>0)?"":" A straight-line design can only be resized along its length.");
+}
+/* Scale every vector as one design. Anchor: design bbox bottom-left stays fixed. */
+function resizeDesign(newW,newH){
+  var bb=designBBox();
+  if(!bb)return false;
+  var sx=bb.w>0?newW/bb.w:1, sy=bb.h>0?newH/bb.h:1;
+  if(!(sx>0)||!(sy>0))return false;
+  if(Math.abs(sx-1)<1e-12&&Math.abs(sy-1)<1e-12)return false;
+  function tx(x){ return bb.minX+(x-bb.minX)*sx; }
+  function ty(y){ return bb.minY+(y-bb.minY)*sy; }
+  state.shapes.forEach(function(s){
+    if(s.kind==="circle"){
+      if(Math.abs(sx-sy)<1e-12){
+        s.cx=tx(s.cx); s.cy=ty(s.cy); s.r=s.r*sx;
+      }else{
+        /* non-uniform scale turns a circle into an ellipse: keep as closed polyline */
+        var pts=[], steps=128;
+        for(var i=0;i<steps;i++){
+          var a=i/steps*2*Math.PI;
+          pts.push({x:tx(s.cx+s.r*Math.cos(a)), y:ty(s.cy+s.r*Math.sin(a))});
+        }
+        s.kind="poly"; s.closed=true; s.points=pts;
+        if(s.label==="Circle")s.label="Ellipse";
+        delete s.cx; delete s.cy; delete s.r;
+      }
+    }else{
+      s.points=s.points.map(function(pt){ return {x:tx(pt.x),y:ty(pt.y)}; });
+    }
+  });
+  return true;
+}
+function applyDxfSizeInput(changedId){
+  var bb=designBBox();
+  if(!bb)return;
+  var val=parseFloat($(changedId).value);
+  if(!(val>0))return;
+  var newW=bb.w, newH=bb.h;
+  if(changedId==="dxfWIn"){
+    if(!(bb.w>0))return;
+    newW=val;
+    if(state.aspectLock&&bb.h>0)newH=bb.h*val/bb.w;
+  }else{
+    if(!(bb.h>0))return;
+    newH=val;
+    if(state.aspectLock&&bb.w>0)newW=bb.w*val/bb.h;
+  }
+  if(Math.abs(newW-bb.w)<1e-9&&Math.abs(newH-bb.h)<1e-9)return;
+  if(!dxfEditUndoPushed){ pushUndo(); dxfEditUndoPushed=true; }
+  if(resizeDesign(newW,newH)){
+    invalidateCalc("DXF size changed \u2014 calculate the toolpath again.");
+    $("statusLine").textContent="DXF size changed \u2014 calculate the toolpath again.";
+    refreshAll(false);
+  }
+}
+["dxfWIn","dxfHIn"].forEach(function(id){
+  $(id).addEventListener("focus",function(){ dxfEditUndoPushed=false; });
+  $(id).addEventListener("input",function(){ applyDxfSizeInput(id); });
+  $(id).addEventListener("change",function(){
+    if(!(parseFloat($(id).value)>0)){ refreshDxfSize(); return; }
+    applyDxfSizeInput(id);
+    refreshDxfSize();
+  });
+  $(id).addEventListener("keydown",function(e){ if(e.key==="Enter")$(id).blur(); });
+});
+$("aspectLockBtn").addEventListener("click",function(){
+  state.aspectLock=!state.aspectLock;
+  refreshDxfSize();
+});
+
+/* ---------- calculate ---------- */
+function calculate(){
+  if(!state.shapes.length){ showModal("No Design","Import a DXF file first."); return false; }
+  var rs=readSettings();
+  if(rs.errors.length){ showModal("Check Settings",rs.errors.join("\n")); return false; }
+  var set=rs.values, radius=state.tool/2;
+  var paths=[], warnings=[], skippedOpen=0, collapsed=0;
+  state.shapes.forEach(function(s,i){
+    var name=shapeDisplayName(s);
+    if(state.mode==="online"){
+      if(s.kind==="circle") paths.push({kind:"circle",closed:true,cx:s.cx,cy:s.cy,r:s.r,label:name});
+      else paths.push({kind:"poly",closed:s.closed,points:simplifyDP(s.points,0.02,s.closed),label:name});
+      return;
+    }
+    if(!s.closed){ skippedOpen++; return; }
+    var d=state.mode==="outside"?radius:-radius;
+    if(s.kind==="circle"){
+      var nr=s.r+d;
+      if(nr<=0.01){ collapsed++; warnings.push(name+": circle is smaller than the tool for inside cutting."); return; }
+      paths.push({kind:"circle",closed:true,cx:s.cx,cy:s.cy,r:nr,label:name});
+    }else{
+      var loops=offsetPolygon(simplifyDP(s.points,0.02,true),d);
+      if(!loops.length){
+        collapsed++;
+        warnings.push(name+": shape is too small / narrow for a Ø "+state.tool+" mm tool in "+state.mode+" mode.");
+        return;
+      }
+      loops.forEach(function(lp,k){
+        paths.push({kind:"poly",closed:true,points:lp,label:name+(loops.length>1?" ("+(k+1)+")":"")});
+      });
+    }
+  });
+  var outsideLayout=state.shapes.filter(function(sh){
+    var b=shapeBBox(sh);
+    return b.minX<-0.001||b.minY<-0.001||b.maxX>state.layoutW+0.001||b.maxY>state.layoutH+0.001;
+  }).length;
+  if(outsideLayout) warnings.push(outsideLayout+" shape"+(outsideLayout===1?" is":"s are")
+    +" outside the "+fmtTrim(state.layoutW,1)+" × "+fmtTrim(state.layoutH,1)
+    +" mm layout. Check the layout size and design position before cutting.");
+  if(skippedOpen) warnings.unshift(skippedOpen+" open line"+(skippedOpen===1?"":"s")+" skipped — Inside / Outside works on closed shapes only. Use On Line to cut open lines.");
+  if(!paths.length){
+    showModal("No Toolpath", state.mode==="online"
+      ?"No shapes could be cut. Check the design."
+      :"No closed shape could be offset with a Ø "+state.tool+" mm tool in "+state.mode+" mode.\nTry a smaller tool, On Line mode, or check that shapes are closed.");
+    return false;
+  }
+  var depths=[], z=0;
+  while(z<set.depth-1e-9){ z=Math.min(set.depth,z+set.step); depths.push(Math.round(z*1000)/1000); }
+  var lengthPerPass=0;
+  paths.forEach(function(p){
+    lengthPerPass+=p.kind==="circle"?2*Math.PI*p.r:polyLength(p.points,p.closed);
+  });
+  /* time estimate: cutting + plunging + rapids at 3000 mm/min */
+  var plungeDist=0, rapidDist=0, prevEnd=null;
+  paths.forEach(function(p){
+    var start=p.kind==="circle"?{x:p.cx+p.r,y:p.cy}:p.points[0];
+    var end=p.closed?start:p.points[p.points.length-1];
+    if(prevEnd) rapidDist+=Math.hypot(start.x-prevEnd.x,start.y-prevEnd.y);
+    if(p.closed){
+      plungeDist+=set.safe+depths[0];
+      for(var k=1;k<depths.length;k++) plungeDist+=depths[k]-depths[k-1];
+      rapidDist+=set.safe+set.depth;
+    }else{
+      depths.forEach(function(dz){ plungeDist+=set.safe+dz; rapidDist+=set.safe+dz; });
+      rapidDist+=Math.hypot(start.x-end.x,start.y-end.y)*(depths.length-1);
+    }
+    prevEnd=end;
+  });
+  var minutes=(lengthPerPass*depths.length)/set.feed + plungeDist/set.plunge + rapidDist/3000;
+  state.calc={
+    paths:paths, depths:depths, settings:set, tool:state.tool, mode:state.mode,
+    lengthPerPass:lengthPerPass, minutes:minutes, warnings:warnings,
+    shapesCut:paths.length, skipped:skippedOpen+collapsed
+  };
+  $("stPasses").innerHTML=depths.length+' <small>× '+fmtTrim(set.step,2)+' mm</small>';
+  $("stTime").textContent=formatTime(minutes);
+  $("stLength").innerHTML=(lengthPerPass>=1000?fmt(lengthPerPass/1000,2)+' <small>m</small>':fmt(lengthPerPass,0)+' <small>mm</small>');
+  $("stShapes").innerHTML=paths.length+(state.calc.skipped?' <small>· '+state.calc.skipped+' skipped</small>':'');
+  $("statGrid").style.display="grid";
+  var wb=$("warnBox");
+  if(warnings.length){ wb.innerHTML=warnings.map(escapeHtml).join("<br>"); wb.className="warnbox show"; }
+  else wb.className="warnbox";
+  $("dlBtn").disabled=false;
+  $("statusLine").innerHTML="Toolpath ready — <b>"+paths.length+" path"+(paths.length===1?"":"s")+"</b>, "
+    +depths.length+" passes to "+fmtTrim(set.depth,2)+" mm deep. Check the dashed preview, then download.";
+  refreshAll(false);
+  return true;
+}
+function formatTime(min){
+  if(min<1) return Math.max(1,Math.round(min*60))+" sec";
+  var h=Math.floor(min/60), m=Math.round(min%60);
+  if(m===60){h++;m=0;}
+  return h>0?(h+" h "+m+" min"):(m+" min");
+}
+$("calcBtn").addEventListener("click",function(){
+  animateButton($("calcBtn"),"Calculating…","Toolpath Ready",calculate);
+});
+
+/* ---------- G-code ---------- */
+function buildGCode(){
+  var c=state.calc, set=c.settings, o=originPoint();
+  var modeName=c.mode==="inside"?"Inside":(c.mode==="outside"?"Outside":"On Line");
+  var L=[];
+  L.push("%");
+  L.push("(D-Cam 2D Toolpath)");
+  L.push("(G-Code (mm))");
+  L.push("(Tool: Ball Nose "+c.tool+" mm)");
+  L.push("(Cut mode: "+modeName+(c.mode==="online"?"":"  Offset: "+fmtTrim(c.tool/2,3)+" mm")+")");
+  L.push("(Total depth: "+fmtTrim(set.depth,3)+" mm  Stepdown: "+fmtTrim(set.step,3)+" mm  Passes: "+c.depths.length+")");
+  L.push("(Layout: "+fmtTrim(state.layoutW,3)+" x "+fmtTrim(state.layoutH,3)+" mm)");
+  var dbb=designBBox();
+  if(dbb) L.push("(Design size: "+fmtTrim(dbb.w,3)+" x "+fmtTrim(dbb.h,3)+" mm)");
+  L.push("(Origin: "+ORIGINS[state.origin].name+" of layout)");
+  L.push("G21 G90 G17");
+  L.push("G0 Z"+fmtTrim(set.safe,3));
+  L.push("M3 S"+Math.round(set.rpm));
+  function X(p){ return fmtTrim(p.x-o.x,3); }
+  function Y(p){ return fmtTrim(p.y-o.y,3); }
+  c.paths.forEach(function(path){
+    L.push("("+path.label+")");
+    var start=path.kind==="circle"?{x:path.cx+path.r,y:path.cy}:path.points[0];
+    if(path.closed){
+      L.push("G0 Z"+fmtTrim(set.safe,3));
+      L.push("G0 X"+X(start)+" Y"+Y(start));
+      c.depths.forEach(function(dz){
+        L.push("G1 Z"+fmtTrim(-dz,3)+" F"+Math.round(set.plunge));
+        if(path.kind==="circle"){
+          L.push("G2 X"+X(start)+" Y"+Y(start)+" I"+fmtTrim(-path.r,3)+" J0 F"+Math.round(set.feed));
+        }else{
+          for(var i=1;i<=path.points.length;i++){
+            var p=path.points[i%path.points.length];
+            L.push("G1 X"+X(p)+" Y"+Y(p)+(i===1?" F"+Math.round(set.feed):""));
+          }
+        }
+      });
+      L.push("G0 Z"+fmtTrim(set.safe,3));
+    }else{
+      c.depths.forEach(function(dz){
+        L.push("G0 Z"+fmtTrim(set.safe,3));
+        L.push("G0 X"+X(start)+" Y"+Y(start));
+        L.push("G1 Z"+fmtTrim(-dz,3)+" F"+Math.round(set.plunge));
+        for(var i=1;i<path.points.length;i++){
+          var p=path.points[i];
+          L.push("G1 X"+X(p)+" Y"+Y(p)+(i===1?" F"+Math.round(set.feed):""));
+        }
+        L.push("G0 Z"+fmtTrim(set.safe,3));
+      });
+    }
+  });
+  L.push("G0 Z"+fmtTrim(set.safe,3));
+  L.push("M5");
+  L.push("M30");
+  L.push("%");
+  return L.join("\r\n")+"\r\n";
+}
+function tapFilename(now){
+  function pad(n){ return (n<10?"0":"")+n; }
+  return "D-Cam 2D "+pad(now.getDate())+"-"+pad(now.getMonth()+1)+"-"+now.getFullYear()
+    +", "+pad(now.getHours())+"-"+pad(now.getMinutes())+".tap";
+}
+function downloadBlob(text,filename,type){
+  var blob=new Blob([text],{type:type||"text/plain"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+}
+$("dlBtn").addEventListener("click",function(){
+  if(!state.calc)return;
+  var name=tapFilename(new Date());
+  var text=buildGCode();
+  var doDl=function(){ downloadBlob(text,name,"text/plain"); $("statusLine").innerHTML="Downloaded <b>"+escapeHtml(name)+"</b>"; };
+  if(window.__dcamTapDownload){ window.__dcamTapDownload(name,doDl); }
+  else animateButton($("dlBtn"),"Preparing…","Downloaded",function(){ doDl(); return true; });
+});
+
+/* ---------- import ---------- */
+function loadDesign(shapes,label,fit){
+  state.shapes=[]; state.selectedIds=[];
+  addShapes(shapes);
+  state.fileLabel=label;
+  invalidateCalc("Design changed — calculate the toolpath.");
+  $("statusLine").textContent="Select tool and mode, then calculate the toolpath.";
+  refreshAll(fit!==false);
+}
+function importDXFFile(file){
+  if(!file)return;
+  if(!/\.dxf$/i.test(file.name)){
+    showModal("DXF File Only","Please choose a .dxf file.\nUnits are taken as mm.");
+    return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var result=parseDXF(String(reader.result||""));
+      if(!result.shapes.length){
+        showModal("Nothing Found","No line, polyline, circle, arc or spline shapes were found in this DXF.\nBlocks, text and dimensions are not imported.");
+        return;
+      }
+      pushUndo();
+      loadDesign(result.shapes,file.name,true);
+      var closed=result.shapes.filter(function(s){return s.closed;}).length;
+      $("statusLine").innerHTML="Imported <b>"+result.shapes.length+" shapes</b> ("+closed+" closed, "
+        +(result.shapes.length-closed)+" open)"+(result.ignored?". "+result.ignored+" unsupported items ignored.":".");
+    }catch(err){
+      showModal("Could Not Read DXF","This file could not be read as an ASCII DXF.\nExport it again as DXF (mm) and try once more.");
+    }
+  };
+  reader.onerror=function(){ showModal("Could Not Read File","The file could not be opened. Try again."); };
+  reader.readAsText(file);
+}
+$("dropWell").addEventListener("click",function(){ $("fileInput").click(); });
+$("dropWell").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fileInput").click();} });
+$("fileInput").addEventListener("change",function(){ importDXFFile(this.files[0]); this.value=""; });
+["dragenter","dragover"].forEach(function(ev){
+  document.addEventListener(ev,function(e){ e.preventDefault(); $("dropWell").classList.add("drag"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  document.addEventListener(ev,function(e){ e.preventDefault(); $("dropWell").classList.remove("drag"); });
+});
+document.addEventListener("drop",function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)importDXFFile(f);
+});
+$("clearBtn").addEventListener("click",function(){
+  if(!state.shapes.length)return;
+  pushUndo();
+  loadDesign([],"No DXF imported",false);
+});
+$("deleteBtn").addEventListener("click",deleteSelected);
+$("selectAllBtn").addEventListener("click",function(){
+  state.selectedIds=state.shapes.map(function(s){return s.id;});
+  refreshAll(false);
+});
+$("alignBtn").addEventListener("click",alignCentre);
+function doUndo(){
+  var snap=state.undoStack.pop();
+  if(!snap)return;
+  var data=JSON.parse(snap);
+  state.shapes=data.shapes; state.selectedIds=data.selectedIds||(data.selectedId?[data.selectedId]:[]); state.fileLabel=data.fileLabel;
+  state.shapes.forEach(function(s){ if(s.id>=state.nextId)state.nextId=s.id+1; });
+  invalidateCalc("Undone — calculate the toolpath again.");
+  refreshAll(false);
+}
+$("undoBtn").addEventListener("click",doUndo);
+
+/* ---------- tool / mode / origin controls ---------- */
+var sizeGrid=$("sizeGrid");
+TOOL_SIZES.forEach(function(d){
+  var b=document.createElement("button");
+  b.type="button"; b.className="sizebtn"+(d===state.tool?" active":"");
+  b.innerHTML="<b>"+d+"</b><span>mm</span>";
+  b.setAttribute("aria-label","Ball nose "+d+" mm");
+  b.addEventListener("click",function(){
+    state.tool=d;
+    sizeGrid.querySelectorAll(".sizebtn").forEach(function(el){el.classList.remove("active");});
+    b.classList.add("active");
+    drawTool();
+    invalidateCalc("Tool changed — calculate the toolpath again.");
+    refreshAll(false);
+  });
+  sizeGrid.appendChild(b);
+});
+$("modeSeg").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.mode=b.getAttribute("data-mode");
+    $("modeSeg").querySelectorAll("button").forEach(function(el){el.classList.remove("active");});
+    b.classList.add("active");
+    $("modeHint").textContent=MODE_HINTS[state.mode];
+    invalidateCalc("Cut mode changed — calculate the toolpath again.");
+    refreshAll(false);
+  });
+});
+$("modeHint").textContent=MODE_HINTS[state.mode];
+var originBox=$("originBox");
+[["tl",16,16],["tr",116,16],["c",66,48],["bl",16,80],["br",116,80]].forEach(function(cfg){
+  var b=document.createElement("button");
+  b.type="button"; b.className="odot"; b.setAttribute("data-origin",cfg[0]);
+  b.setAttribute("aria-label","Origin "+ORIGINS[cfg[0]].name);
+  b.style.left=cfg[1]+"px"; b.style.top=cfg[2]+"px";
+  b.innerHTML="<i></i>";
+  b.addEventListener("click",function(){
+    state.origin=cfg[0];
+    refreshOrigin(); draw();
+    if(state.calc)$("statusLine").innerHTML="Origin set to <b>"+ORIGINS[state.origin].name+"</b> — TAP file will use this zero.";
+  });
+  originBox.appendChild(b);
+});
+
+/* ---------- canvas interaction ---------- */
+var pointers=new Map(), dragStart=null, pinchStart=null, moved=false;
+cv.addEventListener("pointerdown",function(e){
+  cv.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(pointers.size===1){ dragStart={x:e.offsetX,y:e.offsetY,ox:view.ox,oy:view.oy}; moved=false; }
+  if(pointers.size===2){
+    var pts=Array.from(pointers.values());
+    pinchStart={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),scale:view.scale,
+      cx:(pts[0].x+pts[1].x)/2,cy:(pts[0].y+pts[1].y)/2,ox:view.ox,oy:view.oy};
+    moved=true;
+  }
+});
+cv.addEventListener("pointermove",function(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(pointers.size===2&&pinchStart){
+    var pts=Array.from(pointers.values());
+    var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    var ns=Math.max(0.02,Math.min(200,pinchStart.scale*d/Math.max(pinchStart.d,1)));
+    view.ox=pinchStart.cx-(pinchStart.cx-pinchStart.ox)*ns/pinchStart.scale;
+    view.oy=pinchStart.cy-(pinchStart.cy-pinchStart.oy)*ns/pinchStart.scale;
+    view.scale=ns; draw();
+  }else if(pointers.size===1&&dragStart){
+    var dx=e.offsetX-dragStart.x, dy=e.offsetY-dragStart.y;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    if(moved){ view.ox=dragStart.ox+dx; view.oy=dragStart.oy+dy; draw(); }
+  }
+});
+function endPointer(e){
+  var wasTap=pointers.size===1&&!moved;
+  pointers.delete(e.pointerId);
+  if(pointers.size<2)pinchStart=null;
+  if(pointers.size===0)dragStart=null;
+  if(wasTap) pickShape(e.offsetX,e.offsetY);
+}
+cv.addEventListener("pointerup",endPointer);
+cv.addEventListener("pointercancel",function(e){ pointers.delete(e.pointerId); pinchStart=null; dragStart=null; });
+cv.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var factor=e.deltaY<0?1.14:1/1.14;
+  zoomAt(e.offsetX,e.offsetY,factor);
+},{passive:false});
+function zoomAt(px,py,factor){
+  var ns=Math.max(0.02,Math.min(200,view.scale*factor));
+  view.ox=px-(px-view.ox)*ns/view.scale;
+  view.oy=py-(py-view.oy)*ns/view.scale;
+  view.scale=ns; draw();
+}
+$("zoomIn").addEventListener("click",function(){ var r=cv.getBoundingClientRect(); zoomAt(r.width/2,r.height/2,1.3); });
+$("zoomOut").addEventListener("click",function(){ var r=cv.getBoundingClientRect(); zoomAt(r.width/2,r.height/2,1/1.3); });
+$("zoomFit").addEventListener("click",fitView);
+function pickShape(px,py){
+  var w=toWorld(px,py), tol=Math.max(10/view.scale,0.4);
+  var best=null,bestD=Infinity;
+  state.shapes.forEach(function(s){
+    var d;
+    if(s.kind==="circle"){
+      d=Math.abs(Math.hypot(w.x-s.cx,w.y-s.cy)-s.r);
+    }else{
+      d=Infinity;
+      var pts=s.points,last=s.closed?pts.length:pts.length-1;
+      for(var i=0;i<last;i++) d=Math.min(d,distPtSeg(w,pts[i],pts[(i+1)%pts.length]));
+    }
+    if(d<bestD){bestD=d;best=s;}
+  });
+  if(best&&bestD<=tol){
+    var ix=state.selectedIds.indexOf(best.id);
+    if(ix>=0)state.selectedIds.splice(ix,1); else state.selectedIds.push(best.id);
+  }else{
+    state.selectedIds=[];
+  }
+  refreshAll(false);
+}
+
+/* ---------- init ---------- */
+drawTool();
+$("layoutWIn").value=state.layoutW;
+$("layoutHIn").value=state.layoutH;
+refreshAll(false);
+requestAnimationFrame(function(){ resizeCanvas(); fitView(); });
+var resizeTimer=null;
+window.__dcam2dResize=function(){resizeCanvas();fitView();};
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(resizeCanvas,120);
+});
+
+})();
+</script>
+</body>
 </html>
