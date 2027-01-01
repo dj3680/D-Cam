@@ -791,7 +791,6 @@
         </div>
       </div>
     </div>
-    <label class="recharge-mobile-label">Mobile number for payment receipt<input class="recharge-mobile" id="rechargeMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></label>
     <button class="recharge-btn" id="rechargeBtn"><svg class="ic"><use href="#i-coin"/></svg> Recharge Now</button>
     <p class="recharge-note" id="rechargeNote">Razorpay QR will open here. Payment is detected automatically and credits are added to your account.</p>
   </div>
@@ -3577,7 +3576,7 @@ var qrcode = function() {
   let selectedPack='200', selectedAmount=200;
   const rechargeOverlay=$('#rechargeOverlay');
   function showQR(){ /* Razorpay checkout shows its own QR; no created UPI QR. */ }
-  function openRecharge(){ const savedMobile=localStorage.getItem('dcam_mobile'); if(savedMobile&&$('#rechargeMobile')) $('#rechargeMobile').value=savedMobile;
+  function openRecharge(){ 
     $('#rechargeBalance').textContent=$('#credits').textContent+' credits';
     $('#closeConfirm').classList.remove('show');
     rechargeOverlay.classList.add('open');
@@ -3613,7 +3612,7 @@ var qrcode = function() {
       const order=await api('paymentOrder',{packId:selectedPack});
       if(order.mock){ note.textContent='Test mode: order created for Pack '+selectedAmount+'. Live payment opens after keys are connected.'; return; }
       await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://checkout.razorpay.com/v1/checkout.js'; s.onload=res; s.onerror=rej; document.body.appendChild(s); });
-      const mobile=($('#rechargeMobile').value||'').replace(/\D/g,'').slice(-10); if(mobile.length!==10){ note.textContent='Enter your 10-digit mobile number for payment receipt.'; $('#rechargeMobile').focus(); return; } localStorage.setItem('dcam_mobile',mobile);
+      const mobile=(accountMobile||localStorage.getItem('dcam_mobile')||'').replace(/\D/g,'').slice(-10); if(mobile.length!==10){ note.textContent='Mobile number is not saved with this account. Please sign in again and add mobile number.'; return; }
       const rzp=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,name:'D-Cam',description:'Pack '+selectedAmount,prefill:{email:localStorage.getItem('dcam_email')||'',contact:mobile},readonly:{email:true,contact:true},
         handler:async r=>{ try{ const v=await api('paymentVerify',r); setCredits(v.wallet); closeRecharge(); showPaymentResult(true,selectedAmount,selectedAmount); }
           catch(e){ try{ const s=await api('paymentStatus',{orderId:order.orderId}); setCredits(s.wallet); }catch{} showPaymentResult(false,selectedAmount,0); } },
@@ -3625,7 +3624,7 @@ var qrcode = function() {
 // ---------- Mobile number bonded with account (asked once) ----------
   let accountMobile=localStorage.getItem('dcam_mobile')||'';
   function ensureMobileAdded(mobile){
-    if(mobile){ accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile); const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; } return; }
+    if(mobile){ accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile); return; }
     $('#mobileOverlay').classList.add('open');
     setTimeout(()=>$('#bindMobileInput').focus(),150);
   }
@@ -3640,7 +3639,6 @@ var qrcode = function() {
     try{
       if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile,name,cityState});
       accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile);
-      const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; }
       btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
       await new Promise(r=>setTimeout(r,700));
       $('#mobileOverlay').classList.remove('open');
