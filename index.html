@@ -447,6 +447,15 @@
   .error-card h3{margin:0 0 10px;font-size:23px;letter-spacing:.5px}
   .error-card p{margin:0 0 22px;opacity:.78;font-size:15px;line-height:1.6}
   .error-ok{width:100%;height:54px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+
+  /* Admin notifications */
+  .admin-alert{position:relative;background:#f2f2f2;border-radius:16px;padding:14px 16px 14px 20px;margin:0 0 10px;text-align:left;box-shadow:6px 6px 14px #dcdcdc,-6px -6px 14px #ffffff}
+  .admin-alert.unread:before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:99px;background:#111}
+  .admin-alert.read{opacity:.55}
+  .admin-alert b{display:block;font-size:14px;margin-bottom:3px}
+  .admin-alert .alert-meta{font-size:12px;opacity:.65;margin-bottom:5px}
+  .admin-alert .alert-detail{font-size:13px;line-height:1.5;word-break:break-word;user-select:text}
+  .admin-alert button{margin-top:10px;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -724,6 +733,13 @@
         </div>
         <button class="primary" id="adminSave" style="margin-top:16px;width:100%">Save Admin Settings</button>
         <p class="note" id="adminNote"></p>
+        
+        <h3 style="letter-spacing:2px;margin-top:26px">NOTIFICATIONS <span id="adminAlertBadge"></span></h3>
+        <p class="note">Engine/token problems appear here with reason and time. Users only see a maintenance message.</p>
+        <div id="adminAlertsList"><p class="note">No notifications loaded yet.</p></div>
+        <button id="adminAlertsRefresh" style="margin-top:6px;width:100%;padding:13px;border-radius:14px;background:#eceef1;box-shadow:5px 5px 12px rgba(0,0,0,.14),-5px -5px 12px #fff;font-weight:700;letter-spacing:1px">Refresh Notifications</button>
+        <button id="adminAlertsReadAll" style="margin-top:10px;width:100%;padding:13px;border-radius:14px;background:#eceef1;box-shadow:5px 5px 12px rgba(0,0,0,.14),-5px -5px 12px #fff;font-weight:700;letter-spacing:1px">Mark All Read</button>
+        <p class="note" id="adminAlertsNote"></p>
         <h3 style="letter-spacing:2px;margin-top:26px">ADD CREDITS TO USER</h3>
         <p class="note">Add credits manually to any user by Gmail or mobile number. The user must have logged in to D-Cam once.</p>
         <div class="admin-grant-grid">
@@ -3590,7 +3606,7 @@ var qrcode = function() {
         toggles:{mirror:!!toggles['Exact mirror symmetry'],removeBackground:!!toggles['Background removal'],
           hdRestoration:!!toggles['HD restoration'],optimalSize:!!toggles['Optimal size'],
           backgroundCleanup:!!toggles['Background cleanup']}});
-      if(job.status==='failed') throw new Error(safeErrorMessage(job.error,'Relief generation failed. Credits refunded. Please try again.'));
+      if(job.status==='failed') throw new Error(safeErrorMessage(job.error,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
       setCredits(job.wallet);
       let st=null;
       for(let i=0;i<240;i++){
@@ -3599,7 +3615,7 @@ var qrcode = function() {
         if(st.status==='succeeded'||st.status==='failed') break;
         await new Promise(r=>setTimeout(r,1500));
       }
-      if(!st||st.status!=='succeeded') throw new Error(safeErrorMessage(st&&st.error,'Relief generation failed. Credits refunded. Please try again.'));
+      if(!st||st.status!=='succeeded') throw new Error(safeErrorMessage(st&&st.error,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
       bumpProgress(90);
       if(!st.resultUrl) throw new Error('Could not download relief');
       const res=await fetch(st.resultUrl);
@@ -3616,7 +3632,7 @@ var qrcode = function() {
       $('#dims').textContent='Relief ready '+c.width+' x '+c.height+' px. Tune sliders live, then download.';
       await finishProgress();
     }catch(e){
-      showAppError('Relief Generation Failed', safeErrorMessage(e,'Relief generation failed. Credits refunded. Please try again.'));
+      showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
       try{ const me=await api('me'); setCredits(me.wallet); }catch{}
     }finally{
       stopProgress(); $('#generate').disabled=false;
@@ -3815,9 +3831,9 @@ var qrcode = function() {
     const m=String((message&&message.message)||message||'').trim();
     if(/token verification failed/i.test(m)) return 'Token verification failed. Please check the token and try again.';
     if(/token[^.]{0,40}(empty|missing|cannot be empty|required)|\u4e0d\u80fd\u4e3a\u7a7a/i.test(m))
-      return 'Relief service is not ready yet. Please try again later.';
-    if(/sculptok|oss upload|\/image\/|\/draw\/|https?:\/\//i.test(m) || /[^\x00-\x7F]/.test(m))
-      return fallback||'Relief generation failed. Credits refunded. Please try again.';
+      return 'Server under maintenance. Please try again after some time. Your credits have been refunded.';
+    if(/sculpt[o]k|oss upload|points? (insufficient|not enough)|balance (out|insufficient)|\/image\/|\/draw\/|https?:\/\//i.test(m) || /[^\x00-\x7F]/.test(m))
+      return fallback||'Server under maintenance. Please try again after some time. Your credits have been refunded.';
     return m||fallback||'Something went wrong. Please try again.';
   }
   function showAppError(title, message){
@@ -3982,6 +3998,7 @@ var qrcode = function() {
     document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage)').style.display='none';
     $$('nav button').forEach(x=>x.classList.remove('active'));
     $('#adminPage').classList.add('open');
+    loadAdminAlerts();
   };
   $('#adminAddPack').onclick=async()=>{
     const btn=$('#adminAddPack'), original=btn.innerHTML;
@@ -4009,6 +4026,61 @@ var qrcode = function() {
       $('#adminNote').textContent='Saved. New prices and discount now apply for all users.';
       await new Promise(res=>setTimeout(res,900));
     }catch(e){ $('#adminNote').textContent=e.message; }
+    btn.disabled=false; btn.innerHTML=original;
+  };
+
+
+// ---------- Admin notifications (engine/token alerts, admin only) ----------
+  const ALERT_REASONS={token_empty:'Token empty / missing',token_balance_out:'Token balance out',token_invalid:'Token invalid / expired',engine_error:'Engine error',checkin_failed:'Daily check-in failed',token_verify_failed:'Token verification failed',relief_failed:'Relief generation failed'};
+  function escapeHtmlText(s){ const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
+  function renderAdminAlerts(alerts){
+    const list=$('#adminAlertsList'); if(!list) return;
+    const unread=(alerts||[]).filter(a=>!a.read).length;
+    $('#adminAlertBadge').textContent=unread?('('+unread+' unread)'):'';
+    if(!alerts||!alerts.length){ list.innerHTML='<p class="note">No notifications. Everything is working.</p>'; return; }
+    list.innerHTML=alerts.map(a=>{
+      const when=a.at?new Date(a.at).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+      const title=ALERT_REASONS[a.reason]||ALERT_REASONS[a.kind]||'Notification';
+      return '<div class="admin-alert '+(a.read?'read':'unread')+'"><b>'+escapeHtmlText(title)+'</b>'
+        +'<div class="alert-meta">'+escapeHtmlText(when)+(a.userEmail?' · '+escapeHtmlText(a.userEmail):'')+'</div>'
+        +'<div class="alert-detail">'+escapeHtmlText(a.detail)+'</div>'
+        +(a.read?'':'<button class="admin-alert-read" data-id="'+escapeHtmlText(a.id)+'">Mark Read</button>')
+        +'</div>';
+    }).join('');
+    $$('#adminAlertsList .admin-alert-read').forEach(b=>b.onclick=async()=>{
+      const original=b.innerHTML; b.disabled=true;
+      b.innerHTML='<span class="btn-spinner"></span> Marking...';
+      try{ const r=await api('adminAlertRead',{id:b.dataset.id});
+        b.innerHTML='<span class="btn-tick">&#10003;</span> Read';
+        await new Promise(res=>setTimeout(res,500)); renderAdminAlerts(r.alerts);
+      }catch(e){ $('#adminAlertsNote').textContent=safeErrorMessage(e,'Could not mark read. Please try again.'); b.disabled=false; b.innerHTML=original; }
+    });
+  }
+  async function loadAdminAlerts(btn){
+    const original=btn?btn.innerHTML:'';
+    if(btn){ btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Loading...'; }
+    try{
+      await ensureLogin();
+      const r=await api('adminAlerts');
+      renderAdminAlerts(r.alerts);
+      $('#adminAlertsNote').textContent='';
+      if(btn){ btn.innerHTML='<span class="btn-tick">&#10003;</span> Loaded'; await new Promise(res=>setTimeout(res,600)); }
+    }catch(e){
+      $('#adminAlertsNote').textContent='Notifications will appear here after the server update. ('+safeErrorMessage(e,'Please try again.')+')';
+      if(btn) btn.innerHTML='<span class="btn-tick">&#10003;</span> Checked';
+      await new Promise(res=>setTimeout(res,600));
+    }
+    if(btn){ btn.disabled=false; btn.innerHTML=original; }
+  }
+  $('#adminAlertsRefresh').onclick=()=>loadAdminAlerts($('#adminAlertsRefresh'));
+  $('#adminAlertsReadAll').onclick=async()=>{
+    const btn=$('#adminAlertsReadAll'), original=btn.innerHTML;
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Marking...';
+    try{ await ensureLogin(); const r=await api('adminAlertRead',{all:true});
+      renderAdminAlerts(r.alerts);
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> All Read';
+    }catch(e){ $('#adminAlertsNote').textContent=safeErrorMessage(e,'Could not mark read. Please try again.'); btn.innerHTML='<span class="btn-tick">&#10003;</span> Checked'; }
+    await new Promise(res=>setTimeout(res,700));
     btn.disabled=false; btn.innerHTML=original;
   };
 
@@ -4392,7 +4464,7 @@ var qrcode = function() {
   async function chargeDownload(kind,amount){
     if(credits<amount){ showAppError('Not Enough Credits','Not enough credits. Please recharge.'); return false; }
     try{ await ensureLogin(); const r=await api('chargeDownload',{kind}); setCredits(r.wallet); return true; }
-    catch(e){ showAppError('Relief Generation Failed', safeErrorMessage(e,'Relief generation failed. Credits refunded. Please try again.')); return false; }
+    catch(e){ showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.')); return false; }
   }
   async function doJaliDownload(){
     if($('#jaliDownloadDxf').dataset.locked) return;
