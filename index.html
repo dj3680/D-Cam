@@ -174,7 +174,7 @@
   .confirm-btn{cursor:pointer;border:none;border-radius:22px;padding:11px 24px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;background:#e9e9e9;box-shadow:6px 6px 13px #c6c6c6,-6px -6px 13px #fff}
   .confirm-btn.dark{background:#111;color:#fff}
   .confirm-btn:active{box-shadow:inset 5px 5px 11px #c6c6c6,inset -5px -5px 11px #fff}
-  body.popup-open{overflow:hidden!important}
+  body.popup-open,html.popup-open{overflow:hidden!important;height:100%}
   .recharge-overlay{overscroll-behavior:contain}
 
   /* Close confirmation: sub popup over the recharge popup */
@@ -3641,6 +3641,17 @@ var qrcode = function() {
     }catch(e){ note.textContent=e.message; }
     btn.disabled=false; btn.innerHTML=original;
   };
+
+// ---------- Popup scroll lock: background never scrolls while any popup is open ----------
+  (function(){
+    function syncPopupLock(){
+      const open=document.querySelector('[class*="overlay"].open');
+      document.body.classList.toggle('popup-open',!!open);
+      document.documentElement.classList.toggle('popup-open',!!open);
+    }
+    new MutationObserver(syncPopupLock).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+    syncPopupLock();
+  })();
 // ---------- Payment result popup + Admin ----------
   const ADMIN_EMAIL='dineshjangradjsp@gmail.com';
   let payAutoClose=null;
