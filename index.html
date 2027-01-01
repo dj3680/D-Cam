@@ -446,7 +446,7 @@
   </div>
   <div class="head-right">
     <button class="gauge" id="adminNavBtn" title="Admin" style="display:none;cursor:pointer;border:0;font-family:inherit"><svg class="ic"><use href="#i-user"/></svg> Admin</button>
-    <div class="gauge" id="creditsBtn" title="Recharge credits"><svg class="ic"><use href="#i-coin"/></svg> Credits <b id="credits">200</b></div>
+    <div class="gauge" id="creditsBtn" title="Recharge credits"><svg class="ic"><use href="#i-coin"/></svg> Credits <b id="credits">--</b></div>
     <button class="account-btn"><svg class="ic"><use href="#i-user"/></svg> Account</button>
     <div class="account-menu" id="accountMenu">
       <div class="account-email" id="accountEmail">Not logged in</div>
@@ -574,7 +574,7 @@
   <section class="panel">
     <h2><span class="num"><svg class="ic"><use href="#i-orders"/></svg></span> My Orders</h2>
     <div class="body">
-      <p class="plans-balance">Current balance: <b id="ordersBalance">200 credits</b></p>
+      <p class="plans-balance">Current balance: <b id="ordersBalance">-- credits</b></p>
       <div class="orders-tabs seg" id="ordersTabs">
         <button class="active" data-tab="all">All</button>
         <button data-tab="downloads">Downloads</button>
@@ -588,7 +588,7 @@
   <section class="panel">
     <h2><span class="num"><svg class="ic"><use href="#i-plans"/></svg></span> Plans</h2>
     <div class="body">
-      <p class="plans-balance">Current balance: <b id="plansBalance">200 credits</b></p>
+      <p class="plans-balance">Current balance: <b id="plansBalance">-- credits</b></p>
       <div class="plans-grid">
         <div class="plan-card">
           <h3>PACK</h3>
@@ -774,7 +774,7 @@
   <div class="recharge-card">
     <button class="recharge-close" id="rechargeClose" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></svg></button>
     <h3><svg class="ic"><use href="#i-coin"/></svg> Recharge Credits</h3>
-    <p class="recharge-balance">Current balance <b id="rechargeBalance">200 credits</b> &middot; Basic 50 credits &middot; High 100 credits</p>
+    <p class="recharge-balance">Current balance <b id="rechargeBalance">-- credits</b> &middot; Basic 50 credits &middot; High 100 credits</p>
     <div class="pack-grid" id="packGrid">
       <button class="pack" data-pack="100" data-amount="100"><svg class="ic"><use href="#i-std"/></svg>Pack<span class="price">&#8377;100</span><small>100 credits</small></button>
       <button class="pack active" data-pack="200" data-amount="200"><svg class="ic"><use href="#i-coin"/></svg>Pack<span class="price">&#8377;200</span><small>200 credits</small></button>
@@ -3187,7 +3187,7 @@ var qrcode = function() {
   const API='https://script.google.com/macros/s/AKfycbxC_g1x1uTIAYOV5LOs7_mGEGSeJpHRzX1WPn4DF0cG6CeRQvVt9LJxKkMfLGpSEj9v/exec'; // Apps Script Web App (dtechnologies.co@gmail.com)
   let token=localStorage.getItem('dcam_token')||'', originalFile=null, reliefBase=null;
   async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(d.error); return d; }
-  function setCredits(w){ if(!w) return; credits=w.available; $('#credits').textContent=credits;
+  function setCredits(w){ if(!w) return; credits=w.available; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
