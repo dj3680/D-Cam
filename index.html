@@ -3606,6 +3606,8 @@ var qrcode = function() {
 
   $('#rechargeBtn').onclick=async()=>{
     const note=$('#rechargeNote');
+    const rbtn=$('#rechargeBtn'), rOriginal=rbtn.innerHTML;
+    rbtn.disabled=true; rbtn.innerHTML='<span class="btn-spinner"></span> Opening Payment...';
     try{
       note.textContent='Opening secure payment...';
       await ensureLogin();
@@ -3617,8 +3619,8 @@ var qrcode = function() {
         handler:async r=>{ try{ const v=await api('paymentVerify',r); setCredits(v.wallet); closeRecharge(); showPaymentResult(true,selectedAmount,selectedAmount); }
           catch(e){ try{ const s=await api('paymentStatus',{orderId:order.orderId}); setCredits(s.wallet); }catch{} showPaymentResult(false,selectedAmount,0); } },
         modal:{ondismiss:async()=>{ try{ const s=await api('paymentStatus',{orderId:order.orderId}); setCredits(s.wallet); }catch{} }}});
-      rzp.open();
-    }catch(e){ note.textContent=e.message; }
+      rzp.open(); rbtn.disabled=false; rbtn.innerHTML=rOriginal;
+    }catch(e){ note.textContent=e.message; rbtn.disabled=false; rbtn.innerHTML=rOriginal; }
   };
 
 // ---------- Mobile number bonded with account (asked once) ----------
@@ -3710,13 +3712,15 @@ var qrcode = function() {
       const h3=card.querySelector('h3'); if(h3) h3.textContent=pk.popular?'PACK · POPULAR':'PACK';
     });
     // Recharge popup packs (order in grid: 100,200,1000,500 by data-pack id)
-    $$('#packGrid .pack').forEach(btn=>{
-      const pk=packs.find(x=>String(x.id)===btn.dataset.pack)||packs[0]; if(!pk) return;
+    const gridOrder=[0,1,3,2];
+    $$('#packGrid .pack').forEach((btn,gi)=>{
+      const pk=packs[gridOrder[gi]]||packs[0]; if(!pk) return;
+      btn.dataset.pack=pk.id;
       const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
       const off=mrp>price?Math.round((1-price/mrp)*100):0;
       btn.dataset.amount=price;
       btn.innerHTML='<svg class="ic"><use href="#i-coin"/></svg>Pack<span class="price">&#8377;'+price+'</span>'+(off>0?'<small><s>&#8377;'+mrp+'</s> · '+off+'% OFF</small>':'')+'<small>'+pk.credits+' credits</small>';
-      if(btn.classList.contains('active')) selectedAmount=price;
+      if(btn.classList.contains('active')){ selectedAmount=price; selectedPack=pk.id; }
     });
     // Admin fields reflect saved config
     packs.forEach((pk,i)=>{
