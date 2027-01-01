@@ -4923,7 +4923,8 @@ let hindiAlign='center';
       });
     }
     dxf+='0\nENDSEC\n0\nEOF\n';
-    downloadBlob(new Blob([dxf],{type:'application/dxf'}),'hindi-single-line-text.dxf');
+    const _hd=new Date(),_hp=n=>String(n).padStart(2,'0');
+    downloadBlob(new Blob([dxf],{type:'application/dxf'}),'D-Cam Single line vector '+_hp(_hd.getDate())+'-'+_hp(_hd.getMonth()+1)+'-'+_hd.getFullYear()+' '+_hp(_hd.getHours())+'-'+_hp(_hd.getMinutes())+'.dxf');
   };
   renderHindi();
 </script>
