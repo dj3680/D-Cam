@@ -316,6 +316,12 @@
   .order-card h3{margin:0 0 4px;font-size:16px}
   .order-card p{margin:0;font-size:13px;opacity:.7}
   .order-credits{font-weight:800;font-size:17px;white-space:nowrap}
+  .order-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .order-dl{border:none;cursor:pointer;padding:10px 18px;border-radius:14px;background:#111;color:#fff;font-weight:700;letter-spacing:.5px;font-family:inherit}
+  .order-dl:disabled{opacity:.6;cursor:default}
+  .fixed-dims{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fixed-dims .fixed-box{padding:14px 16px;border-radius:18px;background:#e9e9e9;box-shadow:inset 5px 5px 10px #d4d4d4,inset -5px -5px 10px #ffffff;font-size:15px;font-weight:700;text-align:center;white-space:nowrap}
+  .fixed-dims label{display:block;margin-bottom:8px}
   .orders-empty{text-align:center;padding:50px 20px;opacity:.65}
   .orders-tabs{display:flex;gap:10px;margin-top:14px}
 
@@ -599,19 +605,11 @@
     <section class="panel">
       <h2><span class="num">3</span> Relief Tuning</h2>
       <div class="body">
-        <div class="num-row">
-          <div><label>Width (mm)</label><input type="number" id="widthMm" value="600"></div>
-          <div><label>Height (mm)</label><input type="number" id="heightMm" value="900"></div>
+        <div class="fixed-dims">
+          <div><label>Output PNG dimensions</label><div class="fixed-box" id="outDims">-- x -- px</div></div>
+          <div><label>Relief depth (Z)</label><div class="fixed-box" id="zVal">1.0 mm</div></div>
         </div>
         <div style="height:16px"></div>
-        <div class="slider-row">
-          <div class="top"><span class="lbl"><svg class="ic"><use href="#i-depth"/></svg>Relief depth (Z)</span><span class="readout" id="zVal">10.0 mm</span></div>
-          <input type="range" id="z" min="1" max="40" step="0.5" value="10" oninput="document.getElementById('zVal').textContent=(+this.value).toFixed(1)+' mm'">
-        </div>
-        <div class="slider-row">
-          <div class="top"><span class="lbl"><svg class="ic"><use href="#i-base"/></svg>Base thickness</span><span class="readout" id="baseVal">3.0 mm</span></div>
-          <input type="range" id="base" min="0" max="15" step="0.5" value="3" oninput="document.getElementById('baseVal').textContent=(+this.value).toFixed(1)+' mm'">
-        </div>
         <div class="slider-row">
           <div class="top"><span class="lbl"><svg class="ic"><use href="#i-crease"/></svg>Crease strength</span><span class="readout" id="creaseVal">50</span></div>
           <input type="range" id="crease" min="0" max="100" value="50" oninput="document.getElementById('creaseVal').textContent=this.value">
@@ -636,7 +634,7 @@
           <button data-fmt="stl"><svg class="ic"><use href="#i-cube"/></svg>STL<small>3D model</small></button>
         </div>
         <button class="download" id="download" disabled><svg class="ic"><use href="#i-create"/></svg> Download</button>
-        <p class="note">Export size follows the width, height and depth set above. Check the shaded preview at full size before carving.</p>
+        <p class="note">Export uses the actual output PNG dimensions shown above, with Z fixed at 1 mm. Check the shaded preview at full size before carving.</p>
       </div>
     </section>
   </div>
@@ -3302,7 +3300,7 @@ var qrcode = function() {
   let credits=0, creditsKnown=false, cost=50, workType='General Work', fmt='png';
   // --- D-Cam server wiring (visual design unchanged) ---
   const API='https://script.google.com/macros/s/AKfycbxC_g1x1uTIAYOV5LOs7_mGEGSeJpHRzX1WPn4DF0cG6CeRQvVt9LJxKkMfLGpSEj9v/exec'; // Apps Script Web App (dtechnologies.co@gmail.com)
-  let token=localStorage.getItem('dcam_token')||'', originalFile=null, reliefBase=null;
+  let token=localStorage.getItem('dcam_token')||'', originalFile=null, reliefBase=null, currentReliefJobId=null;
   async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(safeErrorMessage(d.error,'Something went wrong. Please try again.')); return d; }
   function setCredits(w){ if(!w) return; credits=w.available; creditsKnown=true; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
@@ -3447,7 +3445,7 @@ var qrcode = function() {
   drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0]; if(f) load(f)});
   file.onchange=()=>{if(file.files[0]) load(file.files[0])};
 
-  function load(f){ originalFile=f; reliefBase=null;
+  function load(f){ originalFile=f; reliefBase=null; currentReliefJobId=null; const od=$('#outDims'); if(od) od.textContent='-- x -- px';
     const url=URL.createObjectURL(f);
     const im=new Image();
     im.onload=()=>{
@@ -3457,7 +3455,6 @@ var qrcode = function() {
       srcCanvas.getContext('2d').drawImage(im,0,0,srcCanvas.width,srcCanvas.height);
       img.src=url; img.style.display='block'; img.style.filter='none'; empty.style.display='none';
       $('#dims').textContent=im.naturalWidth+' x '+im.naturalHeight+' px  ·  '+f.name;
-      $('#heightMm').value=Math.round($('#widthMm').value*im.naturalHeight/im.naturalWidth);
       $('#generate').disabled=false; relief=null; $('#download').disabled=true;
       setView('Original');
       setStatus('Design loaded. Choose work type and generate.');
@@ -3479,7 +3476,7 @@ var qrcode = function() {
     document.querySelector('main:not(#hindiPage):not(#jaliPage):not(#plansPage):not(#ordersPage):not(#adminPage)').style.display=(isHindi||isJali||isPlans||isOrders)?'none':'';
     if(isHindi) renderHindi();
     if(isJali) renderJali();
-    if(isOrders) renderOrders();
+    if(isOrders){ serverOrders=null; renderOrders(); }
     if(isPlans){ loadConfig(); $('#plansBalance').textContent=(typeof credits!=='undefined'?credits:0)+' credits'; }
   });
   $$('#exportGrid button').forEach(b=>b.onclick=()=>{
@@ -3493,12 +3490,9 @@ var qrcode = function() {
     el.addEventListener('change',update);
     update();
   };
-  bind('#z','#zVal',v=>(+v).toFixed(1)+' mm');
-  bind('#base','#baseVal',v=>(+v).toFixed(1)+' mm');
   bind('#crease','#creaseVal',v=>v);
   bind('#smooth','#smoothVal',v=>v);
   bind('#cut','#cutVal',v=>v);
-  $('#widthMm').oninput=()=>{ if(srcCanvas) $('#heightMm').value=Math.round($('#widthMm').value*srcCanvas.height/srcCanvas.width); };
 
   // ---------- Relief processing (local engine) ----------
   function process(charge){
@@ -3544,6 +3538,7 @@ var qrcode = function() {
     }
     for(let i=0;i<a.length;i++) a[i]=Math.max(0,Math.min(1,a[i]));
     relief={w,h,data:a};
+    const od=$('#outDims'); if(od) od.textContent=w+' x '+h+' px';
     showView(currentView);
     $('#download').disabled=false;
     // credits are charged by the server only on successful generation
@@ -3716,6 +3711,7 @@ var qrcode = function() {
     const data=new Float32Array(c.width*c.height);
     for(let i=0;i<data.length;i++) data[i]=px2[i*4]/255;
     reliefBase={w:c.width,h:c.height,data};
+    if(jobId) currentReliefJobId=jobId;
     if(wallet) setCredits(wallet);
     stopGenAnim(true);
     process(false); setView('Wood');
@@ -3730,7 +3726,7 @@ var qrcode = function() {
     if(!token) return;
     if(!jobId){
       // Fallback for jobs created before pending-job storage existed:
-      // ask server for latest running/succeeded job (24h), once each.
+      // ask server for most recent job (12h history), once each.
       try{
         const latest=await api('jobLatest');
         if(latest&&latest.job&&latest.job.jobId&&
@@ -3891,8 +3887,8 @@ var qrcode = function() {
     const {w,h,data}=relief;
     const step=Math.max(1,Math.ceil(Math.max(w,h)/320));
     const cols=Math.floor((w-1)/step), rows=Math.floor((h-1)/step);
-    const W=+$('#widthMm').value||600, H=+$('#heightMm').value||900;
-    const Z=+$('#z').value||10, base=+$('#base').value||0;
+    const W=w, H=h; // actual output PNG dimensions
+    const Z=1, base=0; // Z fixed at 1 mm
     const tris=cols*rows*2;
     const buf=new ArrayBuffer(84+tris*50), dv=new DataView(buf);
     dv.setUint32(80,tris,true);
@@ -3919,6 +3915,7 @@ var qrcode = function() {
     const reliefName='D-Cam 3D '+_p(_d.getDate())+'-'+_p(_d.getMonth()+1)+'-'+_d.getFullYear()+' '+_p(_d.getHours())+'-'+_p(_d.getMinutes())+'.'+(fmt==='tiff'?'tiff':fmt);
     triggerDownload(blob,reliefName);
     setStatus('Downloaded '+reliefName+' — '+(blob.size/1024).toFixed(0)+' KB.');
+    if(currentReliefJobId){ const jid=currentReliefJobId; api('jobDownloaded',{jobId:jid}).catch(()=>{}); }
   };
 
 // ---------- Credits recharge popup ----------
@@ -4231,7 +4228,7 @@ var qrcode = function() {
 
 
 // ---------- Admin notifications (engine/token alerts, admin only) ----------
-  const ALERT_REASONS={token_empty:'Token empty / missing',token_balance_out:'Token balance out',token_invalid:'Token invalid / expired',engine_error:'Engine error',checkin_failed:'Daily check-in failed',token_verify_failed:'Token verification failed',relief_failed:'Relief generation failed'};
+  const ALERT_REASONS={token_empty:'Token empty / missing',token_balance_out:'Token balance out',token_invalid:'Token invalid / expired',engine_error:'Engine error',checkin_failed:'Daily check-in failed',token_verify_failed:'Token verification failed',relief_failed:'Relief generation failed',low_balance:'Engine balance low'};
   function escapeHtmlText(s){ const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
   function renderAdminAlerts(alerts){
     const list=$('#adminAlertsList'); if(!list) return;
@@ -4472,19 +4469,76 @@ var qrcode = function() {
       date:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
     try{ localStorage.setItem('dcamOrders',JSON.stringify(orders.slice(0,100))); }catch(e){}
   }
-  function renderOrders(){
-    $('#ordersBalance').textContent=(typeof credits!=='undefined'?credits:0)+' credits';
+  let serverOrders=null, ordersLoading=false;
+  function fmtOrderDate(v){
+    const d=v?new Date(v):null;
+    return d&&!isNaN(d)?d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  }
+  function escOrder(t){ const d=document.createElement('div'); d.textContent=String(t==null?'':t); return d.innerHTML; }
+  async function renderOrders(){
+    $('#ordersBalance').textContent=(creditsKnown?credits:'--')+' credits';
     const tab=document.querySelector('#ordersTabs button.active').dataset.tab;
-    const orders=getOrders().filter(o=>tab==='all'||o.type===tab);
     const list=$('#ordersList');
-    if(!orders.length){
-      list.innerHTML='<div class="orders-empty">No orders yet.<br>Your downloads and payments will appear here.</div>';
+    if(!serverOrders && !ordersLoading && token){
+      ordersLoading=true;
+      list.innerHTML='<div class="orders-empty">Loading your orders...</div>';
+      try{
+        const r=await api('orders');
+        serverOrders=r; if(r.wallet) setCredits(r.wallet);
+      }catch(e){ serverOrders={jobs:[],payments:[]}; }
+      ordersLoading=false;
+    }
+    const items=[];
+    const jobs=(serverOrders&&serverOrders.jobs)||[];
+    // Most recent succeeded depth map only: 12h downloadable history.
+    const latestDone=jobs.filter(j=>j.status==='succeeded')
+      .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))[0];
+    jobs.forEach(j=>{
+      const created=new Date(j.createdAt).getTime();
+      const expiresAt=j.expiresAt?new Date(j.expiresAt).getTime():created+12*60*60*1000;
+      const historyAvailable=!!(latestDone&&j.id===latestDone.id&&!j.downloaded&&Date.now()<expiresAt);
+      items.push({type:'downloads',when:created,title:'Depth Map',
+        detail:(j.status==='succeeded'?(j.downloaded?'Downloaded':(historyAvailable?'Not downloaded · available till '+fmtOrderDate(expiresAt):'Not downloaded · history expired'))
+          :j.status==='running'?'Generating...':'Generation failed')+' · '+fmtOrderDate(j.createdAt),
+        creditsChange:-(+j.cost||0),job:j,historyAvailable});
+    });
+    ((serverOrders&&serverOrders.payments)||[]).forEach(x=>{
+      items.push({type:'payments',when:new Date(x.createdAt).getTime()||0,
+        title:'Pack '+(x.credits||''),
+        detail:(x.status==='paid'?'Payment successful':'Payment '+x.status)+' · '+fmtOrderDate(x.paidAt||x.createdAt),
+        creditsChange:x.status==='paid'?(+x.credits||0):0});
+    });
+    getOrders().forEach(o=>items.push({type:o.type||'downloads',when:Date.parse(o.date)||0,
+      title:o.title,detail:o.detail+' · '+o.date,creditsChange:o.creditsChange}));
+    const shown=items.filter(o=>tab==='all'||o.type===tab).sort((a,b)=>b.when-a.when);
+    if(!shown.length){
+      list.innerHTML='<div class="orders-empty">No orders yet.<br>Your depth maps, downloads and payments will appear here.</div>';
       return;
     }
-    list.innerHTML=orders.map(o=>
-      '<div class="order-card"><div><h3>'+o.title+'</h3><p>'+o.detail+' · '+o.date+'</p></div>'+
-      '<div class="order-credits">'+(o.creditsChange>0?'+':'')+o.creditsChange+' credits</div></div>'
+    list.innerHTML=shown.map((o,i)=>
+      '<div class="order-card"><div><h3>'+escOrder(o.title)+'</h3><p>'+escOrder(o.detail)+'</p></div>'+
+      '<div class="order-side"><div class="order-credits">'+(o.creditsChange>0?'+':'')+o.creditsChange+' credits</div>'+
+      (o.historyAvailable?'<button class="order-dl" data-job="'+escOrder(o.job.id)+'">Download</button>':'')+
+      '</div></div>'
     ).join('');
+    $$('#ordersList .order-dl').forEach(b=>b.onclick=async()=>{
+      const original=b.innerHTML; b.disabled=true;
+      b.innerHTML='<span class="btn-spinner"></span> Downloading...';
+      try{
+        const job=jobs.filter(j=>j.id===b.dataset.job)[0];
+        const blob=await reliefBlob(job&&job.resultUrl,b.dataset.job);
+        const d=new Date(),pp=n=>String(n).padStart(2,'0');
+        const name='D-Cam 3D '+pp(d.getDate())+'-'+pp(d.getMonth()+1)+'-'+d.getFullYear()+' '+pp(d.getHours())+'-'+pp(d.getMinutes())+'.png';
+        triggerDownload(blob,name);
+        try{ await api('jobDownloaded',{jobId:b.dataset.job}); }catch(e){}
+        if(job) job.downloaded=true;
+        b.innerHTML='<span class="btn-tick">&#10003;</span> Downloaded';
+        setTimeout(()=>renderOrders(),900);
+      }catch(e){
+        b.disabled=false; b.innerHTML=original;
+        showAppError('Download Failed','Could not download the depth map. Please try again.');
+      }
+    });
   }
   $$('#ordersTabs button').forEach(b=>b.onclick=()=>{
     $$('#ordersTabs button').forEach(x=>x.classList.remove('active'));
