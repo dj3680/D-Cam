@@ -799,11 +799,13 @@
 
 <div class="recharge-overlay" id="mobileOverlay" style="z-index:120">
   <div class="recharge-card" style="max-width:380px">
-    <h3>Mobile Number</h3>
-    <p class="recharge-note" style="margin:8px 0 4px">Enter your mobile number once. It will be saved with this account for payment receipts and support.</p>
+    <h3>Complete Your Profile</h3>
+    <p class="recharge-note" style="margin:8px 0 4px">Enter your details once. They will be saved with this account for payment receipts and support.</p>
+    <label class="recharge-mobile-label">Name<input class="recharge-mobile" id="bindNameInput" type="text" maxlength="80" placeholder="Your full name" autocomplete="name"></label>
     <label class="recharge-mobile-label">Mobile number<input class="recharge-mobile" id="bindMobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></label>
+    <label class="recharge-mobile-label">City &amp; State (optional)<input class="recharge-mobile" id="bindCityStateInput" type="text" maxlength="120" placeholder="City, State" autocomplete="address-level2"></label>
     <p class="recharge-note" id="bindMobileNote" style="color:#c0392b;min-height:16px"></p>
-    <button class="recharge-btn" id="bindMobileBtn">Add Mobile Number</button>
+    <button class="recharge-btn" id="bindMobileBtn">Save Details</button>
   </div>
 </div>
 <div class="splash-overlay" id="splashOverlay">
@@ -3622,15 +3624,18 @@ var qrcode = function() {
     setTimeout(()=>$('#bindMobileInput').focus(),150);
   }
   $('#bindMobileBtn').onclick=async()=>{
+    const name=($('#bindNameInput').value||'').trim();
+    const cityState=($('#bindCityStateInput').value||'').trim();
     const mobile=($('#bindMobileInput').value||'').replace(/\D/g,'').slice(-10);
     const note=$('#bindMobileNote'), btn=$('#bindMobileBtn'), original=btn.innerHTML;
+    if(!name){ note.textContent='Enter your name.'; $('#bindNameInput').focus(); return; }
     if(!/^[6-9]\d{9}$/.test(mobile)){ note.textContent='Enter a valid 10-digit mobile number.'; return; }
-    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Adding...';
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Saving...';
     try{
-      if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile});
+      if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile,name,cityState});
       accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile);
       const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; }
-      btn.innerHTML='<span class="btn-tick">&#10003;</span> Added';
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
       await new Promise(r=>setTimeout(r,700));
       $('#mobileOverlay').classList.remove('open');
     }catch(e){ note.textContent=e.message; }
