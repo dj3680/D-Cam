@@ -3193,7 +3193,7 @@ var qrcode = function() {
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
-    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileAdded(me.user&&me.user.mobile); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
+    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileAdded(me.user); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
     showLogin();
     return new Promise((res,rej)=>{ loginResolver={res,rej}; });
   }
@@ -3275,7 +3275,7 @@ var qrcode = function() {
       await new Promise(r=>setTimeout(r,650));
       confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal;
       $('#otpOverlay').classList.remove('open');
-      hideLogin(); ensureMobileAdded(login.user&&login.user.mobile);
+      hideLogin(); ensureMobileAdded(login.user);
       if(loginResolver){ loginResolver.res(); loginResolver=null; }
     }catch(e){ confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal; showWrongOtp('Wrong OTP. Please try again.'); }
   };
@@ -3616,7 +3616,7 @@ var qrcode = function() {
       const order=await api('paymentOrder',{packId:selectedPack});
       if(order.mock){ note.textContent='Test mode: order created for Pack '+selectedAmount+'. Live payment opens after keys are connected.'; return; }
       await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://checkout.razorpay.com/v1/checkout.js'; s.onload=res; s.onerror=rej; document.body.appendChild(s); });
-      const mobile=(accountMobile||localStorage.getItem('dcam_mobile')||'').replace(/\D/g,'').slice(-10); if(mobile.length!==10){ note.textContent='Mobile number is not saved with this account. Please sign in again and add mobile number.'; return; }
+      const mobile=String(accountMobile||localStorage.getItem('dcam_mobile')||'').replace(/\D/g,'').slice(-10); if(mobile.length!==10){ note.textContent='Mobile number is not saved with this account. Please sign in again and add mobile number.'; return; }
       const rzp=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,name:'D-Cam',description:'Pack '+selectedAmount,prefill:{email:localStorage.getItem('dcam_email')||'',contact:mobile},readonly:{email:true,contact:true},
         handler:async r=>{ try{ const v=await api('paymentVerify',r); setCredits(v.wallet); closeRecharge(); showPaymentResult(true,selectedAmount,selectedAmount); }
           catch(e){ try{ const s=await api('paymentStatus',{orderId:order.orderId}); setCredits(s.wallet); }catch{} showPaymentResult(false,selectedAmount,0); } },
@@ -3627,10 +3627,15 @@ var qrcode = function() {
 
 // ---------- Mobile number bonded with account (asked once) ----------
   let accountMobile=localStorage.getItem('dcam_mobile')||'';
-  function ensureMobileAdded(mobile){
-    if(mobile){ accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile); return; }
+  function ensureMobileAdded(userOrMobile){
+    const mobile=typeof userOrMobile==='object'&&userOrMobile?userOrMobile.mobile:userOrMobile;
+    const name=userOrMobile&&userOrMobile.name;
+    if(mobile&&name){ accountMobile=String(mobile); localStorage.setItem('dcam_mobile',String(mobile)); return; }
+    if(mobile) $('#bindMobileInput').value=String(mobile);
+    if(name) $('#bindNameInput').value=name;
+    if(userOrMobile&&userOrMobile.cityState) $('#bindCityStateInput').value=userOrMobile.cityState;
     $('#mobileOverlay').classList.add('open');
-    setTimeout(()=>$('#bindMobileInput').focus(),150);
+    setTimeout(()=>$('#bindNameInput').focus(),150);
   }
   $('#bindMobileBtn').onclick=async()=>{
     const name=($('#bindNameInput').value||'').trim();
@@ -3642,7 +3647,7 @@ var qrcode = function() {
     btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Saving...';
     try{
       if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile,name,cityState});
-      accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile);
+      accountMobile=String(mobile); localStorage.setItem('dcam_mobile',mobile);
       btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
       await new Promise(r=>setTimeout(r,700));
       $('#mobileOverlay').classList.remove('open');
@@ -3717,7 +3722,7 @@ var qrcode = function() {
       pg.innerHTML=packs.map((pk,i)=>{
         const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
         const off=mrp>price?Math.round((1-price/mrp)*100):0;
-        return '<button class="pack'+(i===1||packs.length===1?' active':'')+'" data-pack="'+pk.id+'" data-amount="'+price+'"><svg class="ic"><use href="#i-coin"/></svg>Pack<span class="price">&#8377;'+price+'</span>'+(off>0?'<small><s>&#8377;'+mrp+'</s> · '+off+'% OFF</small>':'')+'<small>'+pk.credits+' credits</small></button>';
+        return '<button class="pack'+(String(pk.id)===String(selectedPack)||(!selectedPack&&(i===1||packs.length===1))?' active':'')+'" data-pack="'+pk.id+'" data-amount="'+price+'"><svg class="ic"><use href="#i-coin"/></svg>Pack<span class="price">&#8377;'+price+'</span>'+(off>0?'<small><s>&#8377;'+mrp+'</s> · '+off+'% OFF</small>':'')+'<small>'+pk.credits+' credits</small></button>';
       }).join('');
       $$('#packGrid .pack').forEach(b=>b.onclick=()=>{ $$('#packGrid .pack').forEach(x=>x.classList.remove('active')); b.classList.add('active'); selectedPack=b.dataset.pack; selectedAmount=+b.dataset.amount; });
       const act=$('#packGrid .pack.active'); if(act){ selectedPack=act.dataset.pack; selectedAmount=+act.dataset.amount; }
