@@ -401,6 +401,20 @@
 .admin-pack-row input::-webkit-outer-spin-button,.admin-pack-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .admin-pack-remove{width:44px;height:44px;border-radius:12px;font-size:18px}
 #adminAddPack{padding:13px;border-radius:14px;background:#eceef1;box-shadow:5px 5px 12px rgba(0,0,0,.14),-5px -5px 12px #fff;font-weight:700;letter-spacing:1px}
+
+  /* Download completed popup */
+  .dl-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:460;padding:18px;overscroll-behavior:contain}
+  .dl-overlay.open{display:flex}
+  .dl-card{position:relative;background:#f2f2f2;border-radius:26px;padding:36px 30px 30px;width:min(430px,94vw);text-align:center;box-shadow:16px 16px 34px rgba(0,0,0,.28),-10px -10px 26px rgba(255,255,255,.55);box-sizing:border-box}
+  .dl-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#f2f2f2;box-shadow:5px 5px 12px #d9d9d9,-5px -5px 12px #ffffff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .dl-icon{width:104px;height:104px;margin:2px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f2f2f2;box-shadow:inset 9px 9px 18px #d9d9d9,inset -9px -9px 18px #ffffff;animation:otpPop .4s ease}
+  .dl-icon svg{width:56px!important;height:56px!important;stroke:#111!important}
+  .dl-card h3{margin:0 0 8px;font-size:23px;letter-spacing:.5px}
+  .dl-card p{margin:0 0 16px;opacity:.72;font-size:14px;line-height:1.6}
+  .dl-path{background:#f2f2f2;border-radius:14px;padding:13px 15px;margin:0 0 20px;font-size:13.5px;font-weight:700;word-break:break-all;box-shadow:inset 6px 6px 13px #d9d9d9,inset -6px -6px 13px #ffffff;user-select:text}
+  .dl-open{width:100%;display:flex;align-items:center;justify-content:center;gap:9px}
+  .dl-open svg{width:20px;height:20px;flex:none}
+  .dl-note{margin:12px 0 0!important;font-size:12.5px!important}
 </style>
 </head>
 <body>
@@ -439,6 +453,8 @@
     <symbol id="i-cutoff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><path d="M9.2 8.8L20 19M9.2 15.2L20 5"/></g></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></g></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 19.5h16"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
     <symbol id="i-relief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><path d="M7 16c2-4 3.5-6 5-6s2.5 2.5 5 3"/></g></symbol>
   </defs>
 </svg>
@@ -835,6 +851,19 @@
       <button id="downloadConfirmCancel">Cancel</button>
       <button class="primary" id="downloadConfirmYes">Download</button>
     </div>
+  </div>
+</div>
+<div class="dl-overlay" id="downloadDoneOverlay">
+  <div class="dl-card">
+    <button class="dl-close" id="downloadDoneClose" aria-label="Close">&#10005;</button>
+    <div class="dl-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 19.5h16"/></svg>
+    </div>
+    <h3>Download Completed</h3>
+    <p>Your file has been saved in the D-Cam folder inside Downloads.</p>
+    <div class="dl-path" id="downloadDonePath">Downloads/D-Cam/</div>
+    <button class="primary dl-open" id="downloadOpenFolder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Open D-Cam Folder</button>
+    <p class="dl-note" id="downloadDoneNote"></p>
   </div>
 </div>
 <div class="offline-overlay" id="offlineOverlay">
@@ -3566,11 +3595,7 @@ var qrcode = function() {
   $('#download').onclick=()=>{
     if(!relief) return;
     const blob=fmt==='png'?png16():fmt==='tiff'?tiff16():stl();
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='dcam_relief.'+(fmt==='tiff'?'tiff':fmt);
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    triggerDownload(blob,'dcam_relief.'+(fmt==='tiff'?'tiff':fmt));
     setStatus('Downloaded dcam_relief.'+(fmt==='tiff'?'tiff':fmt)+' — '+(blob.size/1024).toFixed(0)+' KB.');
   };
 
@@ -3665,6 +3690,51 @@ var qrcode = function() {
     new MutationObserver(syncPopupLock).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
     syncPopupLock();
   })();
+
+// ---------- Download completed popup (all downloads -> Downloads/D-Cam) ----------
+  function showDownloadCompleted(filename, realPath){
+    const overlay=$('#downloadDoneOverlay'); if(!overlay) return;
+    $('#downloadDonePath').textContent = realPath || ('Downloads/D-Cam/'+filename);
+    $('#downloadDoneNote').textContent='';
+    overlay.classList.add('open');
+    document.body.classList.add('popup-open');
+    document.documentElement.classList.add('popup-open');
+  }
+  function triggerDownload(blob, name){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    showDownloadCompleted(name);
+  }
+  $('#downloadDoneClose').onclick=()=>{
+    $('#downloadDoneOverlay').classList.remove('open');
+  };
+  $('#downloadOpenFolder').onclick=async()=>{
+    const btn=$('#downloadOpenFolder'), original=btn.innerHTML;
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Opening...';
+    if(window.chrome && window.chrome.webview && window.chrome.webview.postMessage){
+      window.chrome.webview.postMessage({type:'openDownloadFolder'});
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Folder Opened';
+    } else {
+      // Plain browser cannot open a local folder; point to the exact path.
+      $('#downloadDoneNote').textContent='In the D-Cam app this opens the folder directly. In a browser, open your Downloads folder, then the D-Cam folder inside it.';
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> See Path Above';
+    }
+    await new Promise(r=>setTimeout(r,800));
+    btn.disabled=false; btn.innerHTML=original;
+  };
+  // Shell (WebView2) reports the real saved path when the download completes.
+  if(window.chrome && window.chrome.webview && window.chrome.webview.addEventListener){
+    window.chrome.webview.addEventListener('message', e=>{
+      let d=e.data;
+      if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(_){ return; } }
+      if(d && d.type==='downloadComplete' && d.path){
+        const name=String(d.path).split(/[\\/]/).pop();
+        showDownloadCompleted(name, d.path);
+      }
+    });
+  }
+
 // ---------- Payment result popup + Admin ----------
   const ADMIN_EMAIL='dineshjangradjsp@gmail.com';
   let payAutoClose=null;
@@ -4165,9 +4235,7 @@ var qrcode = function() {
       }
     }
     dxf+='0\nENDSEC\n0\nEOF\n';
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([dxf],{type:'application/dxf'}));
-    a.download='jali-panel.dxf'; a.click(); URL.revokeObjectURL(a.href);
+    triggerDownload(new Blob([dxf],{type:'application/dxf'}),'jali-panel.dxf');
   };
 // ---------- Hindi Single Line Text page ----------
   const hindiPage=$('#hindiPage'), mainPage=document.querySelector('main:not(#hindiPage):not(#jaliPage)');
@@ -4561,7 +4629,7 @@ let hindiAlign='center';
   $$('#hindiAlign button').forEach(b=>b.onclick=()=>{ $$('#hindiAlign button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); hindiAlign=b.dataset.align; renderHindi(); });
   $$('#hindiStyle button').forEach(b=>b.onclick=()=>{ $$('#hindiStyle button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderHindi(); });
   $$('#hindiFonts button').forEach(b=>b.onclick=()=>{ $$('#hindiFonts button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); hindiFont=+b.dataset.font; renderHindi(); });
-  function downloadBlob(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+  function downloadBlob(blob,name){ triggerDownload(blob,name); }
   async function doHindiDownload(){
     if($('#hindiDownloadDxf').dataset.locked) return;
     if(!hindiPathsMm.length){ alert('Select Single Line style first.'); return; }
