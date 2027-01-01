@@ -3327,7 +3327,7 @@ var qrcode = function() {
     if(isHindi) renderHindi();
     if(isJali) renderJali();
     if(isOrders) renderOrders();
-    if(isPlans) $('#plansBalance').textContent=(typeof credits!=='undefined'?credits:0)+' credits';
+    if(isPlans){ loadConfig(); $('#plansBalance').textContent=(typeof credits!=='undefined'?credits:0)+' credits'; }
   });
   $$('#exportGrid button').forEach(b=>b.onclick=()=>{
     $$('#exportGrid button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); fmt=b.dataset.fmt;
@@ -3576,7 +3576,7 @@ var qrcode = function() {
   let selectedPack='200', selectedAmount=200;
   const rechargeOverlay=$('#rechargeOverlay');
   function showQR(){ /* Razorpay checkout shows its own QR; no created UPI QR. */ }
-  function openRecharge(){ 
+  function openRecharge(){ loadConfig(); 
     $('#rechargeBalance').textContent=$('#credits').textContent+' credits';
     $('#closeConfirm').classList.remove('show');
     rechargeOverlay.classList.add('open');
@@ -3688,6 +3688,62 @@ var qrcode = function() {
   }
   // outside click never closes payment popup
   $('#payOverlay').addEventListener('click',e=>{ e.stopPropagation(); });
+
+// ---------- Admin config: prices, MRP/discount, credit costs apply everywhere ----------
+  let appConfig=null;
+  function renderConfig(cfg){
+    if(!cfg||!cfg.packs) return; appConfig=cfg;
+    const packs=[...cfg.packs].sort((a,b)=>a.pricePaise-b.pricePaise);
+    // Plans page cards
+    $$('.plan-card').forEach((card,i)=>{
+      const pk=packs[i]; if(!pk) return;
+      const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
+      const off=mrp>price?Math.round((1-price/mrp)*100):0;
+      card.querySelector('.plan-price').innerHTML='&#8377;'+price;
+      const mrpEl=card.querySelector('.plan-mrp');
+      if(mrpEl) mrpEl.innerHTML=off>0?'<s>&#8377;'+mrp+'</s><span class="plan-off">'+off+'% OFF</span>':'';
+      const lim=card.querySelector('.plan-limited'); if(lim) lim.style.display=off>0?'':'none';
+      card.querySelector('.plan-credits').textContent=pk.credits+' credits';
+      const buy=card.querySelector('.plan-buy');
+      buy.dataset.pack=pk.id; buy.innerHTML='Buy Pack &#8377;'+price;
+      card.classList.toggle('popular',!!pk.popular);
+      const h3=card.querySelector('h3'); if(h3) h3.textContent=pk.popular?'PACK · POPULAR':'PACK';
+    });
+    // Recharge popup packs (order in grid: 100,200,1000,500 by data-pack id)
+    $$('#packGrid .pack').forEach(btn=>{
+      const pk=packs.find(x=>String(x.id)===btn.dataset.pack)||packs[0]; if(!pk) return;
+      const price=Math.round(pk.pricePaise/100), mrp=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
+      const off=mrp>price?Math.round((1-price/mrp)*100):0;
+      btn.dataset.amount=price;
+      btn.innerHTML='<svg class="ic"><use href="#i-coin"/></svg>Pack<span class="price">&#8377;'+price+'</span>'+(off>0?'<small><s>&#8377;'+mrp+'</s> · '+off+'% OFF</small>':'')+'<small>'+pk.credits+' credits</small>';
+      if(btn.classList.contains('active')) selectedAmount=price;
+    });
+    // Admin fields reflect saved config
+    packs.forEach((pk,i)=>{
+      const pf=$('#admPack'+(i+1)), mf=$('#admMrp'+(i+1));
+      if(pf) pf.value=Math.round(pk.pricePaise/100);
+      if(mf) mf.value=Math.round((pk.mrpPaise||pk.pricePaise*2)/100);
+    });
+    if(cfg.pricing){
+      if($('#admRelief')) $('#admRelief').value=cfg.pricing.relief;
+      if($('#admJali')) $('#admJali').value=cfg.pricing.jali;
+      if($('#admHindi')) $('#admHindi').value=cfg.pricing.hindi;
+      cost=cfg.pricing.relief;
+      const gb=$('#generateBtn'); if(gb) gb.innerHTML='<svg class="ic"><use href="#i-spark"/></svg> Generate Relief · '+cost+' Credits';
+      const jb=$('#jaliDownloadDxf'); if(jb&&!jb.dataset.locked) jb.innerHTML='<svg class="ic"><use href="#i-download"/></svg> Download DXF · '+cfg.pricing.jali+' Credits';
+      const hb=$('#hindiDownloadDxf'); if(hb&&!hb.dataset.locked) hb.innerHTML='<svg class="ic"><use href="#i-download"/></svg> Download DXF · '+cfg.pricing.hindi+' Credits';
+    }
+  }
+  async function loadConfig(){
+    try{
+      if(typeof api==='function'&&localStorage.getItem('dcam_token')){
+        const r=await api('plans'); renderConfig({packs:r.packs,pricing:r.pricing}); return;
+      }
+    }catch(e){}
+    try{ const local=JSON.parse(localStorage.getItem('dcam_admin_config')||'null');
+      if(local&&local.packs) renderConfig({packs:local.packs.map((pr,i)=>({id:String([100,200,500,1000][i]),pricePaise:pr*100,mrpPaise:(local.mrp[i]||pr*2)*100,credits:[100,200,500,1000][i],popular:i===2})),pricing:{relief:local.relief,jali:local.jali,hindi:local.hindi}});
+    }catch(e){}
+  }
   function refreshAdmin(){
     const email=(localStorage.getItem('dcam_email')||'').toLowerCase();
     $('#adminNavBtn').style.display=(email===ADMIN_EMAIL)?'':'none';
@@ -3700,25 +3756,38 @@ var qrcode = function() {
     $('#adminPage').classList.add('open');
   };
   $('#adminSave').onclick=async()=>{
+    const btn=$('#adminSave'), original=btn.innerHTML;
     const prices=[+$('#admPack1').value,+$('#admPack2').value,+$('#admPack3').value,+$('#admPack4').value];
-    const cfg={packs:prices.map((pr,i)=>({id:String(pr),name:'Pack',pricePaise:pr*100,credits:pr,validityDays:30,popular:i===2})),
+    const mrps=[+$('#admMrp1').value,+$('#admMrp2').value,+$('#admMrp3').value,+$('#admMrp4').value];
+    const creditsList=[100,200,500,1000];
+    const cfg={packs:prices.map((pr,i)=>({id:String(creditsList[i]),name:'Pack',pricePaise:pr*100,mrpPaise:mrps[i]*100,credits:creditsList[i],validityDays:30,popular:i===2})),
       pricing:{relief:+$('#admRelief').value,jali:+$('#admJali').value,hindi:+$('#admHindi').value}};
-    try{ await ensureLogin(); await api('adminConfig',{config:cfg});
-      localStorage.setItem('dcam_admin_config',JSON.stringify({packs:prices,mrp:[+$('#admMrp1').value,+$('#admMrp2').value,+$('#admMrp3').value,+$('#admMrp4').value],relief:cfg.pricing.relief,jali:cfg.pricing.jali,hindi:cfg.pricing.hindi}));
-      $('#adminNote').textContent='Saved. New prices now apply for all users.';
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Saving...';
+    try{ await ensureLogin(); const r=await api('adminConfig',{config:cfg});
+      localStorage.setItem('dcam_admin_config',JSON.stringify({packs:prices,mrp:mrps,relief:cfg.pricing.relief,jali:cfg.pricing.jali,hindi:cfg.pricing.hindi}));
+      renderConfig((r&&r.config)||cfg);
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
+      $('#adminNote').textContent='Saved. New prices and discount now apply for all users.';
+      await new Promise(res=>setTimeout(res,900));
     }catch(e){ $('#adminNote').textContent=e.message; }
+    btn.disabled=false; btn.innerHTML=original;
   };
 
   $('#adminTokenSave').onclick=async()=>{
     const t=$('#admToken').value.trim();
     if(!t){ $('#adminTokenNote').textContent='Paste the new token first.'; return; }
     $('#admToken').value='';
+    const btn=$('#adminTokenSave'), original=btn.innerHTML;
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Renewing...';
     $('#adminTokenNote').textContent='Verifying token on server...';
     try{ await ensureLogin(); const r=await api('adminRenewToken',{newToken:t});
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Renewed';
       $('#adminTokenNote').textContent='Token renewed and verified. Points balance: '+(r.pointCount??'checked')+'.';
+      await new Promise(res=>setTimeout(res,900));
     }catch(e){ $('#adminTokenNote').textContent='Token not accepted: '+e.message; }
+    btn.disabled=false; btn.innerHTML=original;
   };
-  refreshAdmin();
+  refreshAdmin(); loadConfig();
 // Hindi download stays disabled until something is typed
   (function(){
     const btn=$('#hindiDownloadDxf'), box=$('#hindiText');
