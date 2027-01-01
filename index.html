@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>D-Cam — CNC Relief Studio</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -741,6 +741,12 @@
         <svg id="jaliSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200"></svg>
       </div>
       <p class="hindi-dims" id="jaliDims"></p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2><span class="num">3</span> Download</h2>
+    <div class="body">
+      <p class="note">Exact millimetre DXF for ArtCAM. Saved automatically in the D-Cam folder inside Downloads.</p>
       <button class="primary hindi-dxf-btn" id="jaliDownloadDxf"><svg class="ic"><use href="#i-download"/></svg> Download DXF · 20 Credits</button>
     </div>
   </section>
@@ -777,6 +783,12 @@
         <div id="hindiText" contenteditable="true" spellcheck="false"></div>
       </div>
       <p class="hindi-dims" id="hindiDims"></p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2><span class="num">3</span> Download</h2>
+    <div class="body">
+      <p class="note">Single line DXF for ArtCAM. Saved automatically in the D-Cam folder inside Downloads.</p>
       <button class="primary hindi-dxf-btn" id="hindiDownloadDxf"><svg class="ic"><use href="#i-download"/></svg> Download DXF · 50 Credits</button>
     </div>
   </section>
@@ -3690,6 +3702,18 @@ var qrcode = function() {
     new MutationObserver(syncPopupLock).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
     syncPopupLock();
   })();
+
+
+// ---------- Zoom restricted (app stays at 100%) ----------
+  document.addEventListener('wheel', e=>{ if(e.ctrlKey) e.preventDefault(); }, {passive:false});
+  document.addEventListener('keydown', e=>{
+    if((e.ctrlKey||e.metaKey) && ['+','-','=','0','_'].includes(e.key)) e.preventDefault();
+  });
+  ['gesturestart','gesturechange','gestureend'].forEach(ev=>
+    document.addEventListener(ev, e=>e.preventDefault(), {passive:false}));
+  document.addEventListener('touchmove', e=>{
+    if(e.touches && e.touches.length>1) e.preventDefault();
+  }, {passive:false});
 
 // ---------- Download completed popup (all downloads -> Downloads/D-Cam) ----------
   function showDownloadCompleted(filename, realPath){
