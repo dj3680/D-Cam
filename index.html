@@ -586,9 +586,9 @@
     </div>
     <div class="stage-bar">
       <div class="views" id="views">
-        <button class="active"><svg class="ic"><use href="#i-photo"/></svg>Original</button>
-        <button><svg class="ic"><use href="#i-height"/></svg>Height Map</button>
+        <button><svg class="ic"><use href="#i-height"/></svg>Depth Map</button>
         <button><svg class="ic"><use href="#i-wood"/></svg>Wood</button>
+        <button class="active"><svg class="ic"><use href="#i-photo"/></svg>Original</button>
       </div>
       <div class="dims" id="dims">—</div>
     </div>
@@ -3306,6 +3306,17 @@ var qrcode = function() {
   async function api(action,body={}){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})}); const d=await r.json().catch(()=>({})); if(d&&d.error) throw new Error(safeErrorMessage(d.error,'Something went wrong. Please try again.')); return d; }
   function setCredits(w){ if(!w) return; credits=w.available; creditsKnown=true; $('#credits').textContent=credits; ['#rechargeBalance','#plansBalance','#ordersBalance'].forEach(s=>{const el=$(s); if(el) el.textContent=credits+' credits';});
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
+  // Canonical Generate button state. Never capture innerHTML at click
+  // time: the generic click animation may already have replaced it with
+  // a spinner, and restoring that capture left the button stuck on
+  // "Generating..." after completion.
+  function restoreGenerateButton(){
+    const genBtn=$('#generate'); if(!genBtn) return;
+    genBtn.disabled=!srcCanvas;
+    genBtn.classList.remove('btn-busy');
+    genBtn.innerHTML='<svg class="ic"><use href="#i-generate"/></svg> Generate Relief';
+    if(creditsKnown) $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>';
+  }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
     if(token){
@@ -3566,7 +3577,7 @@ var qrcode = function() {
     for(let y=0;y<h;y++) for(let x=0;x<w;x++){
       const i=y*w+x, v0=data[i];
       let r,g,b;
-      if(v==='Height Map'){ r=g=b=v0*255; }
+      if(v==='Depth Map'){ r=g=b=v0*255; }
       else{
         const gx=(data[y*w+Math.min(w-1,x+1)]-data[y*w+Math.max(0,x-1)]);
         const gy=(data[Math.min(h-1,y+1)*w+x]-data[Math.max(0,y-1)*w+x]);
@@ -3708,6 +3719,7 @@ var qrcode = function() {
     if(wallet) setCredits(wallet);
     stopGenAnim(true);
     process(false); setView('Wood');
+    restoreGenerateButton();
     $('#dims').textContent='Relief ready '+c.width+' x '+c.height+' px. Tune sliders live, then download.';
   }
   // If a generation was interrupted (app closed / result not received),
@@ -3727,6 +3739,7 @@ var qrcode = function() {
       }catch(e){}
     }
     if(!jobId) return;
+    restoreGenerateButton();
     try{
       for(let i=0;i<240;i++){
         const st=await api('jobStatus',{jobId});
@@ -3735,7 +3748,7 @@ var qrcode = function() {
           try{ localStorage.removeItem('dcam_pending_job'); localStorage.setItem('dcam_recovered_job',jobId); }catch(e){}
           return;
         }
-        if(st.status==='failed'){ try{ localStorage.removeItem('dcam_pending_job'); }catch(e){} return; }
+        if(st.status==='failed'){ try{ localStorage.removeItem('dcam_pending_job'); }catch(e){} restoreGenerateButton(); return; }
         await new Promise(r=>setTimeout(r,3000));
       }
     }catch(e){ /* keep pending job; next app open retries */ }
@@ -3758,7 +3771,7 @@ var qrcode = function() {
   }
   $('#generate').onclick=async()=>{
     if(!srcCanvas) return;
-    const genBtn=$('#generate'), genOriginal=genBtn.innerHTML;
+    const genBtn=$('#generate');
     genBtn.disabled=true; genBtn.innerHTML='<span class="btn-spinner"></span> Checking credits...';
     try{
       await ensureLogin();
@@ -3766,7 +3779,7 @@ var qrcode = function() {
       try{ const me=await api('me'); setCredits(me.wallet); cacheAccountUser(me.user); }catch(e){}
       try{ await loadConfig(); }catch(e){}
       if(creditsKnown && credits<cost){
-        genBtn.disabled=false; genBtn.innerHTML=genOriginal;
+        restoreGenerateButton();
         showInsufficientCredits(cost);
         return;
       }
@@ -3820,7 +3833,7 @@ var qrcode = function() {
       if(isInsufficientCredits(e)) showInsufficientCredits(cost);
       else showAppError('Server Under Maintenance', safeErrorMessage(e,'Server under maintenance. Please try again after some time. Your credits have been refunded.'));
     }finally{
-      stopProgress(); genBtn.disabled=false; genBtn.innerHTML=genOriginal;
+      stopProgress(); restoreGenerateButton();
     }
   };
 
@@ -4399,7 +4412,7 @@ var qrcode = function() {
   });
 // ---------- Generate / Download button click animation ----------
   (function(){
-    const targets=['#generate','#download'];
+    const targets=['#download']; // #generate excluded: its handler owns spinner + restore
     targets.forEach(sel=>{
       const btn=$(sel); if(!btn) return;
       btn.addEventListener('click',()=>{
