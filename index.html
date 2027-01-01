@@ -800,10 +800,10 @@
 <div class="recharge-overlay" id="mobileOverlay" style="z-index:120">
   <div class="recharge-card" style="max-width:380px">
     <h3>Mobile Number</h3>
-    <p class="recharge-note" style="margin:8px 0 4px">Enter your mobile number once. It will be bonded with this account for payment receipts and support.</p>
+    <p class="recharge-note" style="margin:8px 0 4px">Enter your mobile number once. It will be saved with this account for payment receipts and support.</p>
     <label class="recharge-mobile-label">Mobile number<input class="recharge-mobile" id="bindMobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></label>
     <p class="recharge-note" id="bindMobileNote" style="color:#c0392b;min-height:16px"></p>
-    <button class="recharge-btn" id="bindMobileBtn">Bond Mobile Number</button>
+    <button class="recharge-btn" id="bindMobileBtn">Add Mobile Number</button>
   </div>
 </div>
 <div class="splash-overlay" id="splashOverlay">
@@ -3190,7 +3190,7 @@ var qrcode = function() {
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
-    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileBonded(me.user&&me.user.mobile); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
+    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileAdded(me.user&&me.user.mobile); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
     showLogin();
     return new Promise((res,rej)=>{ loginResolver={res,rej}; });
   }
@@ -3266,7 +3266,7 @@ var qrcode = function() {
       await new Promise(r=>setTimeout(r,650));
       confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal;
       $('#otpOverlay').classList.remove('open');
-      hideLogin(); ensureMobileBonded(login.user&&login.user.mobile);
+      hideLogin(); ensureMobileAdded(login.user&&login.user.mobile);
       if(loginResolver){ loginResolver.res(); loginResolver=null; }
     }catch(e){ confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal; showWrongOtp('Wrong OTP. Please try again.'); }
   };
@@ -3616,7 +3616,7 @@ var qrcode = function() {
 
 // ---------- Mobile number bonded with account (asked once) ----------
   let accountMobile=localStorage.getItem('dcam_mobile')||'';
-  function ensureMobileBonded(mobile){
+  function ensureMobileAdded(mobile){
     if(mobile){ accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile); const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; } return; }
     $('#mobileOverlay').classList.add('open');
     setTimeout(()=>$('#bindMobileInput').focus(),150);
@@ -3625,12 +3625,12 @@ var qrcode = function() {
     const mobile=($('#bindMobileInput').value||'').replace(/\D/g,'').slice(-10);
     const note=$('#bindMobileNote'), btn=$('#bindMobileBtn'), original=btn.innerHTML;
     if(!/^[6-9]\d{9}$/.test(mobile)){ note.textContent='Enter a valid 10-digit mobile number.'; return; }
-    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Bonding...';
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Adding...';
     try{
       if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile});
       accountMobile=mobile; localStorage.setItem('dcam_mobile',mobile);
       const rm=$('#rechargeMobile'); if(rm){ rm.value=mobile; rm.readOnly=true; }
-      btn.innerHTML='<span class="btn-tick">&#10003;</span> Bonded';
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Added';
       await new Promise(r=>setTimeout(r,700));
       $('#mobileOverlay').classList.remove('open');
     }catch(e){ note.textContent=e.message; }
