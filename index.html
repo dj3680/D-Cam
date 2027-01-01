@@ -3303,7 +3303,21 @@ var qrcode = function() {
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
-    if(token){ try{ const me=await api('me'); setCredits(me.wallet); cacheAccountUser(me.user); ensureMobileAdded(me.user); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
+    if(token){
+      // Only a real invalid-session reply logs the user out. A transient
+      // network/backend-deploy error keeps the token: retry a few times,
+      // then show the app with the cached account (next action re-checks).
+      for(let attempt=0;attempt<4;attempt++){
+        try{ const me=await api('me'); setCredits(me.wallet); cacheAccountUser(me.user); ensureMobileAdded(me.user); hideLogin(); return; }
+        catch(e){
+          if(/login required|invalid session|session (invalid|expired)|unauthorized/i.test((e&&e.message)||'')){
+            token=''; localStorage.removeItem('dcam_token'); break;
+          }
+          if(attempt<3) await new Promise(r=>setTimeout(r,3000));
+          else { showAccountEmail(); hideLogin(); return; }
+        }
+      }
+    }
     showLogin();
     return new Promise((res,rej)=>{ loginResolver={res,rej}; });
   }
