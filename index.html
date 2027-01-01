@@ -94,10 +94,23 @@
   .views button.active svg *{stroke:#fff}
   .views button:active{box-shadow:inset 6px 6px 13px #c6c6c6,inset -6px -6px 13px #fff}
   .dims{font-size:13px;color:#222}
-  .progress{height:22px;margin:18px 20px 0;border-radius:14px;display:none;overflow:hidden;background:#e9e9e9;
+  .progress{position:relative;height:26px;margin:18px 20px 0;border-radius:14px;display:none;overflow:hidden;background:#e9e9e9;
     box-shadow:inset 6px 6px 13px #c6c6c6,inset -6px -6px 13px #fff}
-  .progress i{display:block;height:100%;width:0;transition:width .3s;border-radius:14px;background:#111;
+  .progress i{display:block;height:100%;width:0;transition:width .25s linear;border-radius:14px;
+    background:repeating-linear-gradient(45deg,#111 0 14px,#3a3a3a 14px 28px);background-size:40px 100%;
+    animation:progressStripes .8s linear infinite;
     box-shadow:inset 0 3px 6px rgba(255,255,255,.35)}
+  .progress::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);
+    background-size:220% 100%;animation:progressShimmer 1.6s linear infinite}
+  .progress span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;
+    font-size:13px;font-weight:800;letter-spacing:1.5px;color:#fff;mix-blend-mode:difference;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  @keyframes progressStripes{from{background-position:0 0}to{background-position:40px 0}}
+  @keyframes progressShimmer{from{background-position:180% 0}to{background-position:-80% 0}}
+  .admin-grant-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+  .admin-grant-grid label{font-size:12px;letter-spacing:1px}
+  .admin-grant-grid input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #ccc;background:#fff;font-family:inherit}
+  @media(max-width:560px){.admin-grant-grid{grid-template-columns:1fr}}
   .slider-row{margin-bottom:20px}
   .slider-row .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:11px}
   .slider-row .top .lbl{display:flex;align-items:center;gap:11px}
@@ -189,7 +202,7 @@
 
   /* Account menu */
   .head-right{position:relative}
-  .account-menu{position:absolute;top:calc(100% + 14px);right:0;width:230px;border-radius:24px;background:#e9e9e9;border:1px solid #c9c9c9;box-shadow:10px 10px 22px #c6c6c6,-8px -8px 18px #fff;padding:12px;display:none;z-index:90}
+  .account-menu{position:absolute;top:calc(100% + 14px);right:0;width:max-content;min-width:280px;max-width:min(92vw,360px);border-radius:24px;background:#e9e9e9;border:1px solid #c9c9c9;box-shadow:10px 10px 22px #c6c6c6,-8px -8px 18px #fff;padding:12px;display:none;z-index:90}
   .account-menu.open{display:block}
   .account-menu button{width:100%;display:flex;align-items:center;gap:12px;cursor:pointer;border:none;border-radius:18px;background:#e9e9e9;padding:14px 16px;font-size:14px;letter-spacing:1px;text-align:left}
   .account-menu button:hover{box-shadow:inset 5px 5px 11px #c6c6c6,inset -5px -5px 11px #fff}
@@ -219,7 +232,9 @@
   .otp-input{width:100%;padding:16px;font-size:24px;letter-spacing:10px;text-align:center;border:none;border-radius:18px;background:#e9e9e9;box-shadow:inset 6px 6px 13px #c6c6c6,inset -6px -6px 13px #fff;outline:none}
   .otp-back{margin-top:16px;cursor:pointer;border:none;background:none;font-size:13px;letter-spacing:1px;color:#111;text-decoration:underline}
 
-  .account-email{padding:8px 16px 12px;font-size:13.5px;font-weight:600;letter-spacing:.5px;word-break:break-all;border-bottom:1px solid #d4d4d4;margin-bottom:8px}
+  .account-email{padding:8px 16px 2px;font-size:13px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+  .account-name{padding:8px 16px 0;font-size:15px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+  .account-mobile{padding:2px 16px 12px;font-size:13px;font-weight:600;letter-spacing:.5px;white-space:nowrap;border-bottom:1px solid #d4d4d4;margin-bottom:8px}
   .account-menu a{width:100%;display:flex;align-items:center;gap:12px;cursor:pointer;border:none;border-radius:18px;background:#e9e9e9;padding:14px 16px;font-size:14px;letter-spacing:1px;text-align:left;color:#111;text-decoration:none;box-sizing:border-box}
   .account-menu a:hover{box-shadow:inset 5px 5px 11px #c6c6c6,inset -5px -5px 11px #fff}
 
@@ -472,7 +487,9 @@
     <div class="gauge" id="creditsBtn" title="Recharge credits"><svg class="ic"><use href="#i-coin"/></svg> Credits <b id="credits">--</b></div>
     <button class="account-btn"><svg class="ic"><use href="#i-user"/></svg> Account</button>
     <div class="account-menu" id="accountMenu">
+      <div class="account-name" id="accountName" style="display:none"></div>
       <div class="account-email" id="accountEmail">Not logged in</div>
+      <div class="account-mobile" id="accountMobile" style="display:none"></div>
       <a id="helpBtn" href="tg://resolve?domain=dj3680&text=Hi%2C%20I%27ve%20have%20some%20queries%20regarding%20D-Cam."><svg class="ic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.3c.3-1.4 1.3-2.1 2.6-2.1 1.4 0 2.4.9 2.4 2.1 0 1.7-2.4 1.9-2.4 3.4"/><path d="M12 17h.01" stroke-width="2.4"/></g></svg> Help</a>
       <button id="logoutBtn"><svg class="ic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 4h5v16h-5"/><path d="M3 12h11M10 7l5 5-5 5"/></g></svg> Logout</button>
     </div>
@@ -527,7 +544,7 @@
   <!-- CENTER -->
   <section class="panel">
     <h2><span class="num">2</span> Relief Preview</h2>
-    <div class="progress" id="progress"><i></i></div>
+    <div class="progress" id="progress"><i></i><span id="progressPct">0%</span></div>
     <div class="stage" id="stage">
       <div class="empty" id="empty">
         <svg><use href="#i-relief"/></svg>
@@ -690,6 +707,14 @@
         </div>
         <button class="primary" id="adminSave" style="margin-top:16px;width:100%">Save Admin Settings</button>
         <p class="note" id="adminNote"></p>
+        <h3 style="letter-spacing:2px;margin-top:26px">ADD CREDITS TO USER</h3>
+        <p class="note">Add credits manually to any user by Gmail or mobile number. The user must have logged in to D-Cam once.</p>
+        <div class="admin-grant-grid">
+          <div><label>User Gmail or Mobile</label><input id="admGrantTarget" type="text" placeholder="user@gmail.com or 9876543210" autocomplete="off"></div>
+          <div><label>Credits</label><input id="admGrantCredits" type="number" min="1" placeholder="100"></div>
+        </div>
+        <button class="primary" id="adminGrantBtn" style="margin-top:12px;width:100%">Add Credits</button>
+        <p class="note" id="adminGrantNote"></p>
         <h3 style="letter-spacing:2px;margin-top:26px">RENEW TOKEN</h3>
         <p class="note">Paste the new token here. It is saved securely on the server only and never shown to users.</p>
         <input id="admToken" type="password" placeholder="Paste new token" autocomplete="off"
@@ -3234,7 +3259,7 @@ var qrcode = function() {
     $('#costLine').innerHTML='Cost <b>'+cost+' credits</b> &middot; balance after <b>'+(credits-cost)+'</b>'; }
   let loginResolver=null, loginStep='email';
   async function ensureLogin(){
-    if(token){ try{ const me=await api('me'); setCredits(me.wallet); if(me.user&&me.user.email){ localStorage.setItem('dcam_email',me.user.email); } ensureMobileAdded(me.user); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
+    if(token){ try{ const me=await api('me'); setCredits(me.wallet); cacheAccountUser(me.user); ensureMobileAdded(me.user); return; }catch{ token=''; localStorage.removeItem('dcam_token'); } }
     showLogin();
     return new Promise((res,rej)=>{ loginResolver={res,rej}; });
   }
@@ -3257,12 +3282,23 @@ var qrcode = function() {
     accountMenu.classList.remove('open');
     openHelpExternal();
   });
-  function showAccountEmail(){ const e=localStorage.getItem('dcam_email'); $('#accountEmail').textContent=e||'Not logged in'; }
+  function cacheAccountUser(user){ if(!user) return;
+    if(user.email) localStorage.setItem('dcam_email',user.email);
+    if(user.name) localStorage.setItem('dcam_name',user.name);
+    if(user.mobile) localStorage.setItem('dcam_mobile',String(user.mobile));
+    showAccountEmail();
+  }
+  function showAccountEmail(){
+    const e=localStorage.getItem('dcam_email'), n=localStorage.getItem('dcam_name'), m=localStorage.getItem('dcam_mobile');
+    $('#accountEmail').textContent=e||'Not logged in';
+    const nameEl=$('#accountName'); nameEl.textContent=n||''; nameEl.style.display=n?'':'none';
+    const mobEl=$('#accountMobile'); mobEl.textContent=m?('+91 '+m):''; mobEl.style.display=m?'':'none';
+  }
   showAccountEmail();
   // login gate: no home screen without logging in
   if(!localStorage.getItem('dcam_email')) showLogin();
 
-  $('#logoutBtn').onclick=()=>{ accountMenu.classList.remove('open'); token=''; localStorage.removeItem('dcam_token'); localStorage.removeItem('dcam_email'); localStorage.removeItem('dcam_mobile'); loginStep='email'; $('#otpCode').value=''; $('#otpOverlay').classList.remove('open'); $('#loginNote').textContent='You have been logged out. Login to continue.'; showLogin(); };
+  $('#logoutBtn').onclick=()=>{ accountMenu.classList.remove('open'); token=''; localStorage.removeItem('dcam_token'); localStorage.removeItem('dcam_email'); localStorage.removeItem('dcam_mobile'); localStorage.removeItem('dcam_name'); loginStep='email'; $('#otpCode').value=''; $('#otpOverlay').classList.remove('open'); $('#loginNote').textContent='You have been logged out. Login to continue.'; showLogin(); };
   $('#loginBtn').onclick=async()=>{
     const email=$('#loginEmail').value.trim(), note=$('#loginNote'), loginBtn=$('#loginBtn');
     if(!/^[^@\s]+@gmail\.com$/i.test(email)||email.toLowerCase()==='dtechnologies.co@gmail.com'){
@@ -3316,7 +3352,7 @@ var qrcode = function() {
       await new Promise(r=>setTimeout(r,650));
       confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal;
       $('#otpOverlay').classList.remove('open');
-      hideLogin(); ensureMobileAdded(login.user);
+      hideLogin(); cacheAccountUser(login.user); ensureMobileAdded(login.user);
       if(loginResolver){ loginResolver.res(); loginResolver=null; }
     }catch(e){ confirmBtn.disabled=false; confirmBtn.innerHTML=confirmOriginal; showWrongOtp('Wrong OTP. Please try again.'); }
   };
@@ -3482,10 +3518,39 @@ var qrcode = function() {
     img.src=c.toDataURL(); img.style.filter='none';
   }
 
+  // ---------- Relief progress: continuous stripes/shimmer + % counting ----------
+  let progressTimer=null, progressValue=0;
+  function renderProgress(){
+    const bar=$('#progress');
+    bar.querySelector('i').style.width=progressValue+'%';
+    $('#progressPct').textContent=Math.round(progressValue)+'%';
+  }
+  function startProgress(){
+    const bar=$('#progress'); bar.style.display='block'; progressValue=0; renderProgress();
+    clearInterval(progressTimer);
+    progressTimer=setInterval(()=>{
+      // Estimated progress: counts up smoothly, slows near the cap,
+      // never passes 95% until the real result arrives.
+      progressValue=Math.min(95,progressValue+Math.max(.15,(95-progressValue)*.018));
+      renderProgress();
+    },120);
+  }
+  function bumpProgress(target){ progressValue=Math.max(progressValue,Math.min(95,target)); renderProgress(); }
+  async function finishProgress(){
+    clearInterval(progressTimer); progressTimer=null; progressValue=100;
+    const bar=$('#progress'); bar.querySelector('i').style.width='100%';
+    $('#progressPct').innerHTML='&#10003; 100%';
+    await new Promise(r=>setTimeout(r,800));
+    bar.style.display='none'; progressValue=0; renderProgress();
+  }
+  function stopProgress(){
+    clearInterval(progressTimer); progressTimer=null;
+    $('#progress').style.display='none'; progressValue=0; renderProgress();
+  }
+
   $('#generate').onclick=async()=>{
     if(!srcCanvas) return;
-    const bar=$('#progress'), fill=bar.querySelector('i');
-    bar.style.display='block'; fill.style.width='8%'; $('#generate').disabled=true; $('#stage').classList.add('expanded');
+    startProgress(); bumpProgress(8); $('#generate').disabled=true; $('#stage').classList.add('expanded');
     try{
       await ensureLogin();
       const fileToSend=originalFile||await new Promise(r=>srcCanvas.toBlob(r,'image/png'));
@@ -3502,12 +3567,12 @@ var qrcode = function() {
       let st=null;
       for(let i=0;i<240;i++){
         st=await api('jobStatus',{jobId:job.jobId});
-        fill.style.width=(st.status==='running'?55:25)+'%';
+        bumpProgress(st.status==='running'?55:25);
         if(st.status==='succeeded'||st.status==='failed') break;
         await new Promise(r=>setTimeout(r,1500));
       }
       if(!st||st.status!=='succeeded') throw new Error((st&&st.error)||'Generation failed — no credits charged');
-      fill.style.width='90%';
+      bumpProgress(90);
       if(!st.resultUrl) throw new Error('Could not download relief');
       const res=await fetch(st.resultUrl);
       if(!res.ok) throw new Error('Could not download relief');
@@ -3521,11 +3586,12 @@ var qrcode = function() {
       setCredits(st.wallet);
       process(false); setView('Wood');
       $('#dims').textContent='Relief ready '+c.width+' x '+c.height+' px. Tune sliders live, then download.';
+      await finishProgress();
     }catch(e){
       alert(e.message);
       try{ const me=await api('me'); setCredits(me.wallet); }catch{}
     }finally{
-      bar.style.display='none'; fill.style.width='0'; $('#generate').disabled=false;
+      stopProgress(); $('#generate').disabled=false;
     }
   };
 
@@ -3667,7 +3733,7 @@ var qrcode = function() {
   function ensureMobileAdded(userOrMobile){
     const mobile=typeof userOrMobile==='object'&&userOrMobile?userOrMobile.mobile:userOrMobile;
     const name=userOrMobile&&userOrMobile.name;
-    if(mobile&&name){ accountMobile=String(mobile); localStorage.setItem('dcam_mobile',String(mobile)); return; }
+    if(mobile&&name){ accountMobile=String(mobile); cacheAccountUser({name,mobile}); return; }
     if(mobile) $('#bindMobileInput').value=String(mobile);
     if(name) $('#bindNameInput').value=name;
     if(userOrMobile&&userOrMobile.cityState) $('#bindCityStateInput').value=userOrMobile.cityState;
@@ -3684,7 +3750,7 @@ var qrcode = function() {
     btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Saving...';
     try{
       if(typeof api==='function' && localStorage.getItem('dcam_token')) await api('bindMobile',{mobile,name,cityState});
-      accountMobile=String(mobile); localStorage.setItem('dcam_mobile',mobile);
+      accountMobile=String(mobile); cacheAccountUser({name,mobile});
       btn.innerHTML='<span class="btn-tick">&#10003;</span> Saved';
       await new Promise(r=>setTimeout(r,700));
       $('#mobileOverlay').classList.remove('open');
@@ -3879,6 +3945,27 @@ var qrcode = function() {
       $('#adminNote').textContent='Saved. New prices and discount now apply for all users.';
       await new Promise(res=>setTimeout(res,900));
     }catch(e){ $('#adminNote').textContent=e.message; }
+    btn.disabled=false; btn.innerHTML=original;
+  };
+
+  $('#adminGrantBtn').onclick=async()=>{
+    const target=$('#admGrantTarget').value.trim();
+    const credits=Math.round(+$('#admGrantCredits').value);
+    const note=$('#adminGrantNote');
+    if(!target){ note.textContent='Enter the user Gmail or mobile number.'; $('#admGrantTarget').focus(); return; }
+    if(!(credits>0)){ note.textContent='Enter how many credits to add.'; $('#admGrantCredits').focus(); return; }
+    const btn=$('#adminGrantBtn'), original=btn.innerHTML;
+    btn.disabled=true; btn.innerHTML='<span class="btn-spinner"></span> Adding Credits...';
+    note.textContent='';
+    try{
+      if(typeof api!=='function') throw new Error('Preview only — open the installed D-Cam app (admin login) to add credits to a user.');
+      await ensureLogin();
+      const r=await api('adminGrant',{target,credits});
+      btn.innerHTML='<span class="btn-tick">&#10003;</span> Credits Added';
+      note.textContent=credits+' credits added to '+r.user.email+'. New balance: '+r.wallet.available+' credits.';
+      $('#admGrantCredits').value='';
+      await new Promise(res=>setTimeout(res,1000));
+    }catch(e){ note.textContent=e.message; }
     btn.disabled=false; btn.innerHTML=original;
   };
 
